@@ -1,0 +1,515 @@
+@using ChipRoyale.Engine.Ai
+@using ChipRoyale.Engine.Cards
+@using ChipRoyale.Engine.Economy
+@using ChipRoyale.Engine.Tournament
+@using ChipRoyale.Client.Services
+@inject PlayerService Player
+
+<div class="lobby">
+    <div class="lobby-hero">
+        <div class="hero-cards" aria-hidden="true">
+            <PlayingCard Card="@(new Card(Rank.Ace, Suit.Spades))" Size="lg" Class="hero-card hc1" Deal="false" />
+            <PlayingCard Card="@(new Card(Rank.King, Suit.Hearts))" Size="lg" Class="hero-card hc2" Deal="false" />
+            <PlayingCard Card="@(new Card(Rank.Queen, Suit.Diamonds))" Size="lg" Class="hero-card hc3" Deal="false" />
+        </div>
+        <h1 class="logo">Chip <span>Royale</span></h1>
+        <p class="tagline">@L("Lobby.Tagline")</p>
+        <div class="hero-links">
+            <a class="tool" href="lernen">@L("Lobby.Learn")</a>
+            <a class="tool" href="shop">@L("Lobby.Shop")</a>
+            <a class="tool" href="rangliste">@(Player.OfflineEdition ? L("Lobby.Records") : L("Lobby.Leaderboard"))</a>
+            <a class="tool" href="statistik">@L("Lobby.Stats")</a>
+            <button type="button" class="tool" @onclick="() => showRankings = true">@L("Lobby.HandRankings")</button>
+            <LanguageSwitch />
+        </div>
+    </div>
+
+    <div class="lobby-panel">
+        <div class="profile">
+            <div class="avatar @Player.HeroLook.AvatarClass" style="--hue:45">@Player.HeroLook.Avatar</div>
+            <div class="profile-main">
+                @if (editingName)
+                {
+                    <form class="name-edit" @onsubmit="SaveNameAsync" @onsubmit:preventDefault="true">
+                        <input @bind="nameDraft" maxlength="20" aria-label="@L("Lobby.NameAria")" autofocus />
+                        <button type="submit" class="preset">@L("Common.Save")</button>
+                        <button type="button" class="preset" @onclick="() => { editingName = false; nameError = null; }">@L("Common.Cancel")</button>
+                    </form>
+                    @if (nameError is not null)
+                    {
+                        <div class="form-error">@nameError</div>
+                    }
+                }
+                else
+                {
+                    <div class="profile-name">
+                        @Player.DisplayName
+                        <button type="button" class="icon-btn" title="@L("Lobby.Rename")" @onclick="StartRename">✏️</button>
+                    </div>
+                }
+                <div class="profile-stats">
+                    <span class="bankroll">● @L("Lobby.Chips", Player.Bankroll.Chips)</span>
+                    <span>@L("Lobby.Run", Player.Bankroll.Run)</span>
+                    <span>@L("Lobby.Record", Player.Bankroll.BestPeak)</span>
+                    <span class="crowns">👑 @Player.Bankroll.Crowns.ToString("N0")</span>
+                </div>
+            </div>
+            <div class="profile-links">
+                @if (Player.OfflineEdition)
+                {
+                }
+                else if (Player.IsLoggedIn)
+                {
+                    <button type="button" class="preset" title="@Player.Email" @onclick="LogoutAsync">@L("Account.Logout")</button>
+                }
+                else
+                {
+                    <a class="preset" href="login">@L("Lobby.Login")</a>
+                    <a class="preset" href="register">@L("Lobby.Register")</a>
+                }
+            </div>
+        </div>
+        @if (Player.OfflineEdition)
+        {
+            <SaveGame />
+        }
+        else
+        {
+            <ConnectionStatus />
+        }
+        @if (Player.DailyAvailable)
+        {
+            <button type="button" class="daily-banner" @onclick="() => showDaily = true">
+                <span class="daily-gift">🎁</span>
+                <span><b>@L("Daily.Ready")</b><small>@L("Daily.ReadyText", Player.Casino.StreakFor(DateOnly.FromDateTime(DateTime.Now)))</small></span>
+                <span class="daily-go">@L("Daily.Spin") →</span>
+            </button>
+        }
+        else if (Player.Casino.DailyStreak > 0)
+        {
+            <p class="daily-done">🎁 @L("Daily.Done", Player.Casino.DailyStreak == 1 ? L("Daily.OneDay") : L("Daily.Days", Player.Casino.DailyStreak))</p>
+        }
+        @foreach (var notice in Notices)
+        {
+            <p class="note highlight">@notice</p>
+        }
+
+        <div class="game-picker" role="tablist" aria-label="@L("Game.Pick")">
+            @foreach (var (kind, icon) in Games)
+            {
+                var g = kind;
+                <button type="button" role="tab" aria-selected="@(game == g)" class="game-tile @(game == g ? "on" : "")" @onclick="() => SelectGame(g)">
+                    <span class="gt-icon">@icon</span>
+                    <span class="gt-name">@L($"Game.{g}")</span>
+                </button>
+            }
+        </div>
+        @if (game == GameKind.Poker)
+        {
+            <div class="mode-switch">
+                <button type="button" class="tab @(!sitAndGo ? "on" : "")" @onclick="() => sitAndGo = false">@L("Lobby.Mode.Cash")</button>
+                <button type="button" class="tab @(sitAndGo ? "on" : "")" @onclick="() => sitAndGo = true">@L("Lobby.Mode.Sng")</button>
+            </div>
+        }
+        else
+        {
+            <p class="game-intro">@L($"Game.{game}.Intro")</p>
+        }
+
+        @if (IsCasino)
+        {
+            <section>
+                <h2>@L($"Game.{game}.Tables")</h2>
+                <div class="stake-grid bj-grid">
+                    @foreach (var s in CasinoList)
+                    {
+                        var table = s;
+                        var open = Player.Bankroll.CanSit(table);
+                        <button type="button" class="choice compact stake-choice @(stake == table ? "selected" : "") @(open ? "" : "locked")"
+                                disabled="@(!open)" @onclick="() => SelectStake(table)">
+                            <span class="choice-icon">@LevelIcon(table)</span>
+                            <span class="choice-title">@Roster.StakeName(table)</span>
+                            <span class="choice-text">@(table.NoLimit ? L("Casino.BetsNoLimit", table.SmallBlind) : L("Bj.Lobby.Bets", table.SmallBlind, table.BigBlind))</span>
+                            <span class="choice-text">@(table.IsPractice ? L("Lobby.NothingLost") : !open ? L("Lobby.LockedFrom", table.MinBuyIn) : table.NoLimit ? L("Lobby.BuyInNoLimit", table.MinBuyIn) : L("Lobby.BuyInRange", table.MinBuyIn, table.MaxBuyIn))</span>
+                            @if (table.NoLimit)
+                            {
+                                <span class="nolimit-badge">∞ @L("Casino.NoLimit")</span>
+                            }
+                        </button>
+                    }
+                </div>
+            </section>
+            <section>
+                <h2>Buy-in</h2>
+                @if (stake.IsPractice)
+                {
+                    <p class="note">@L("Lobby.PracticeNote", stake.MinBuyIn)</p>
+                }
+                else
+                {
+                    <div class="buyin">
+                        <button type="button" class="preset" @onclick="() => buyIn = stake.MinBuyIn">Min</button>
+                        <input type="range" class="raise-slider" min="@stake.MinBuyIn" max="@MaxBuyIn" step="@stake.SmallBlind"
+                               value="@buyIn" @oninput="OnBuyIn" style="--p:@BuyInPercent%" aria-label="Buy-in" />
+                        <button type="button" class="preset" @onclick="() => buyIn = MaxBuyIn">Max</button>
+                        <span class="buyin-value">● @buyIn.ToString("N0")</span>
+                    </div>
+                    <p class="note">@L("Bj.Lobby.BuyInNote", buyIn / stake.SmallBlind, Player.Bankroll.Chips - buyIn)</p>
+                }
+                <p class="note">@L($"Game.{game}.Rules")</p>
+            </section>
+        }
+        else if (sitAndGo)
+        {
+            <section>
+                <h2>@L("Sng.Title")</h2>
+                <div class="sng-grid">
+                    @foreach (var t in SitAndGoTiers.All)
+                    {
+                        var tier = t;
+                        var open = Player.Bankroll.CanEnterTournament(tier.BuyIn);
+                        <button type="button" class="choice compact @(this.tier == tier ? "selected" : "") @(open ? "" : "locked")"
+                                disabled="@(!open)" @onclick="() => this.tier = tier">
+                            <span class="choice-icon">@TierIcon(tier)</span>
+                            <span class="choice-title">@L($"Sng.Tier.{tier.Id}")</span>
+                            <span class="choice-text">@(open ? L("Sng.BuyIn", tier.BuyIn) : L("Lobby.LockedFrom", tier.BuyIn))</span>
+                            <span class="sng-prizes"><span>1. @tier.Prize(1).ToString("N0")</span><span>2. @tier.Prize(2).ToString("N0")</span></span>
+                        </button>
+                    }
+                </div>
+                <p class="note">@L("Sng.Rules", tier.Players, tier.StartingStack, tier.HandsPerLevel)</p>
+            </section>
+        }
+        else
+        {
+            <section>
+            <h2>@L("Lobby.Table")</h2>
+            <div class="stake-grid">
+                @foreach (var s in TableStakes.All)
+                {
+                    var stake = s;
+                    var open = Player.Bankroll.CanSit(stake);
+                    <button type="button" class="choice compact stake-choice @(this.stake == stake ? "selected" : "") @(open ? "" : "locked")"
+                            disabled="@(!open)" @onclick="() => SelectStake(stake)">
+                        <span class="choice-icon">@StakeIcon(stake)</span>
+                        <span class="choice-title">@Roster.StakeName(stake)</span>
+                        <span class="choice-text">@(stake.IsPractice ? L("Lobby.Free") : L("Lobby.Blinds", stake.SmallBlind, stake.BigBlind))</span>
+                        <span class="choice-text">@(stake.IsPractice ? L("Lobby.NothingLost") : !open ? L("Lobby.LockedFrom", stake.MinBuyIn) : stake.NoLimit ? L("Lobby.BuyInNoLimit", stake.MinBuyIn) : L("Lobby.BuyInRange", stake.MinBuyIn, stake.MaxBuyIn))</span>
+                        @if (stake.NoLimit)
+                        {
+                            <span class="nolimit-badge">∞ @L("Casino.NoLimit")</span>
+                        }
+                    </button>
+                }
+            </div>
+            </section>
+
+            <section>
+            <h2>Buy-in</h2>
+            @if (stake.IsPractice)
+            {
+                <p class="note">@L("Lobby.PracticeNote", stake.MinBuyIn)</p>
+            }
+            else
+            {
+                <div class="buyin">
+                    <button type="button" class="preset" @onclick="() => buyIn = stake.MinBuyIn">Min</button>
+                    <input type="range" class="raise-slider" min="@stake.MinBuyIn" max="@MaxBuyIn" step="@stake.BigBlind"
+                           value="@buyIn" @oninput="OnBuyIn" style="--p:@BuyInPercent%" aria-label="Buy-in" />
+                    <button type="button" class="preset" @onclick="() => buyIn = MaxBuyIn">Max</button>
+                    <span class="buyin-value">● @buyIn.ToString("N0")</span>
+                </div>
+                <p class="note">@L("Lobby.BuyInNote", buyIn / stake.BigBlind, Player.Bankroll.Chips - buyIn)</p>
+            }
+            </section>
+
+        }
+
+        @if (!IsCasino)
+        {
+        <section>
+            <h2>@L("Lobby.Difficulty")</h2>
+            <div class="choice-grid three">
+                @foreach (var (d, icon) in Levels)
+                {
+                    var locked = !sitAndGo && stake.IsPractice && d != Difficulty.Easy;
+                    <button type="button" class="choice @(EffectiveDifficulty == d ? "selected" : "") @(locked ? "locked" : "")"
+                            disabled="@locked" @onclick="() => difficulty = d">
+                        <span class="choice-icon">@icon</span>
+                        <span class="choice-title">@Roster.DifficultyName(d)</span>
+                        <span class="choice-text">@L($"Difficulty.{d}.Text")</span>
+                    </button>
+                }
+            </div>
+        </section>
+
+        }
+
+        @if (!sitAndGo && !IsCasino)
+        {
+        <section>
+            <h2>@L("Lobby.Opponents")</h2>
+            <div class="seat-picker">
+                @for (var n = 1; n <= 5; n++)
+                {
+                    var count = n;
+                    <button type="button" class="seat-dot @(opponents >= count ? "on" : "")" @onclick="() => opponents = count"
+                            aria-label="@L("Lobby.OpponentsCount", count)">@count</button>
+                }
+                <span class="seat-picker-label">@L(opponents == 1 ? "Lobby.HeadsUp" : "Lobby.OpponentsCount", opponents)</span>
+            </div>
+        </section>
+
+        }
+
+        @if (!IsCasino)
+        {
+            <section>
+                <h2>@L("Lobby.Speed")</h2>
+                <div class="seat-picker speed-picker">
+                    @foreach (var (factor, key) in Speeds)
+                    {
+                        var f = factor;
+                        <button type="button" class="preset @(speed == f ? "on" : "")" @onclick="() => speed = lastSpeed = f">@L(key)</button>
+                    }
+                    <span class="seat-picker-label">@L("Lobby.SpeedNote")</span>
+                </div>
+            </section>
+        }
+
+        @if (error is not null)
+        {
+            <p class="form-error">@error</p>
+        }
+        <button type="button" class="play-btn" @onclick="Start">
+            <span>@(sitAndGo ? L("Sng.Start", tier.BuyIn) : stake.IsPractice ? (IsCasino ? L($"Game.{game}.Practice") : L("Lobby.StartPractice")) : L("Lobby.BuyInButton", buyIn))</span>
+        </button>
+    </div>
+</div>
+
+@if (showRankings)
+{
+    <HandRankings OnClose="() => showRankings = false" />
+}
+
+@if (showDaily)
+{
+    <DailyBonusWheel OnClose="() => showDaily = false" />
+}
+
+@code {
+    [Parameter] public EventCallback<GameSettings> OnStart { get; set; }
+
+    /// <summary>Extra message, e.g. the result of the last table.</summary>
+    [Parameter] public string? Notice { get; set; }
+
+    private Difficulty difficulty = Difficulty.Easy;
+    private int opponents = 3;
+    private TableStake stake = TableStakes.Find("pub")!;
+    private int buyIn;
+    private bool showRankings;
+    private bool showDaily;
+    private bool editingName;
+    private string nameDraft = "";
+    private string? nameError;
+    private string? error;
+
+    /// <summary>Preselect the practice table (e.g. coming from the tutorial).</summary>
+    [Parameter] public bool Practice { get; set; }
+
+    private static readonly (Difficulty, string)[] Levels =
+    [
+        (Difficulty.Easy, "🍀"),
+        (Difficulty.Medium, "🎯"),
+        (Difficulty.Hard, "🔥"),
+    ];
+
+    private Difficulty EffectiveDifficulty => !sitAndGo && stake.IsPractice ? Difficulty.Easy : difficulty;
+
+    private bool sitAndGo;
+    /// <summary>Selected game; the last one is remembered for the next visit of the lobby.</summary>
+    private GameKind game = lastGame;
+    private static GameKind lastGame = GameKind.Poker;
+
+    private bool IsCasino => game != GameKind.Poker;
+
+    private static readonly (double Factor, string Key)[] Speeds = [(1.0, "Lobby.Speed.Normal"), (0.55, "Lobby.Speed.Fast"), (0.3, "Lobby.Speed.Turbo")];
+    private static double lastSpeed = 1.0;
+    private double speed = lastSpeed;
+
+    private static readonly (GameKind Kind, string Icon)[] Games =
+    [
+        (GameKind.Poker, "♠️"),
+        (GameKind.Blackjack, "🂡"),
+        (GameKind.Roulette, "🎡"),
+        (GameKind.Slots, "🎰"),
+        (GameKind.VideoPoker, "🃏"),
+    ];
+
+    /// <summary>Last chosen poker table (the other games select their own tables).</summary>
+    private TableStake? pokerStake;
+
+    private IReadOnlyList<TableStake> CasinoList => game switch
+    {
+        GameKind.Blackjack => BlackjackTables.All,
+        GameKind.Roulette => [.. CasinoTables.For(CasinoTables.Roulette)],
+        GameKind.Slots => [.. CasinoTables.For(CasinoTables.Slots)],
+        GameKind.VideoPoker => [.. CasinoTables.For(CasinoTables.VideoPoker)],
+        _ => [],
+    };
+
+    private void SelectGame(GameKind g)
+    {
+        if (g == game) return;
+        if (game == GameKind.Poker) pokerStake = stake;
+        game = lastGame = g;
+        sitAndGo = false;
+        error = null;
+        if (g == GameKind.Poker)
+        {
+            SelectStake(pokerStake ?? DefaultPokerStake());
+            return;
+        }
+        SelectStake(DefaultCasinoTable());
+    }
+
+    /// <summary>The most expensive table with at least 5 minimum buy-ins, else the cheapest open one, else practice.</summary>
+    private TableStake DefaultCasinoTable() =>
+        CasinoList.LastOrDefault(t => !t.IsPractice && Player.Bankroll.Chips >= t.MinBuyIn * 5)
+        ?? CasinoList.FirstOrDefault(t => !t.IsPractice && Player.Bankroll.CanSit(t))
+        ?? CasinoList.First(t => t.IsPractice);
+
+    private TableStake DefaultPokerStake()
+    {
+        var affordable = TableStakes.Real.Where(s => Player.Bankroll.Chips >= s.MinBuyIn * 5).ToList();
+        return affordable.Count > 0 ? affordable[^1] : TableStakes.Real.FirstOrDefault(Player.Bankroll.CanSit) ?? TableStakes.Practice;
+    }
+
+    private static string LevelIcon(TableStake s) => s.Id[(s.Id.LastIndexOf('-') + 1)..] switch
+    {
+        "practice" => "🎓",
+        "pub" => "🍺",
+        "casino" => "🎰",
+        _ => "👑",
+    };
+    private SitAndGoConfig tier = SitAndGoTiers.All[0];
+
+    private static string TierIcon(SitAndGoConfig t) => t.Id switch
+    {
+        "bronze" => "🥉",
+        "silver" => "🥈",
+        _ => "🥇",
+    };
+
+    private int MaxBuyIn => Math.Max(stake.MinBuyIn, Player.Bankroll.MaxBuyInFor(stake));
+
+    private string BuyInPercent => MaxBuyIn <= stake.MinBuyIn ? "100"
+        : ((buyIn - stake.MinBuyIn) * 100.0 / (MaxBuyIn - stake.MinBuyIn)).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+
+    private IEnumerable<string> Notices
+    {
+        get
+        {
+            if (Player.StartedNewRun)
+                yield return L("Lobby.NewRun", Player.Bankroll.Run, TableStakes.StartingChips);
+            if (Player.ReturnedFromTable > 0)
+                yield return L("Lobby.Returned", Player.ReturnedFromTable);
+            if (Notice is not null)
+                yield return Notice;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        // Start at the most expensive table the player can afford comfortably (at least 5 min buy-ins).
+        var affordable = TableStakes.Real.Where(s => Player.Bankroll.Chips >= s.MinBuyIn * 5).ToList();
+        stake = affordable.Count > 0 ? affordable[^1]
+            : TableStakes.Real.FirstOrDefault(Player.Bankroll.CanSit) ?? TableStakes.Practice;
+        if (Practice)
+        {
+            stake = TableStakes.Practice;
+            game = lastGame = GameKind.Poker;
+        }
+        // Default tournament: the most expensive one that costs at most a fifth of the chips.
+        tier = SitAndGoTiers.All.LastOrDefault(t => t.BuyIn * 5 <= Player.Bankroll.Chips) ?? SitAndGoTiers.All[0];
+        if (IsCasino)
+        {
+            pokerStake = stake;
+            stake = DefaultCasinoTable();
+        }
+        SelectStake(stake);
+    }
+
+    private void SelectStake(TableStake s)
+    {
+        stake = s;
+        error = null;
+        if (s.IsPractice)
+        {
+            buyIn = s.MinBuyIn;
+            return;
+        }
+        var unit = TableStakes.Find(s.Id) is null ? s.SmallBlind : s.BigBlind;
+        var half = Player.Bankroll.Chips / 2 / unit * unit;
+        buyIn = Math.Clamp(half, s.MinBuyIn, MaxBuyIn);
+    }
+
+    private void OnBuyIn(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var v))
+            buyIn = Math.Clamp(v, stake.MinBuyIn, MaxBuyIn);
+    }
+
+    private static string StakeIcon(TableStake s) => s.Id switch
+    {
+        "practice" => "🎓",
+        "pub" => "🍺",
+        "casino" => "🎰",
+        "highroller" => "💎",
+        _ => "👑",
+    };
+
+    private async Task LogoutAsync()
+    {
+        await Player.LogoutAsync();
+        OnInitialized();
+    }
+
+    private void StartRename()
+    {
+        nameDraft = Player.DisplayName;
+        nameError = null;
+        editingName = true;
+    }
+
+    private async Task SaveNameAsync()
+    {
+        nameError = await Player.RenameAsync(nameDraft);
+        if (nameError is null) editingName = false;
+    }
+
+    private async Task Start()
+    {
+        if (sitAndGo)
+        {
+            if (!Player.Bankroll.CanEnterTournament(tier.BuyIn))
+            {
+                error = L("Lobby.NotEnough");
+                return;
+            }
+            await OnStart.InvokeAsync(GameSettings.ForSitAndGo(EffectiveDifficulty, tier) with { Speed = speed });
+            return;
+        }
+        if (!Player.Bankroll.CanSit(stake))
+        {
+            error = L("Lobby.NotEnough");
+            return;
+        }
+        if (IsCasino)
+        {
+            await OnStart.InvokeAsync(new GameSettings(Difficulty.Easy, 0, stake, stake.IsPractice ? stake.MinBuyIn : buyIn, Game: game));
+            return;
+        }
+        await OnStart.InvokeAsync(new GameSettings(EffectiveDifficulty, opponents, stake, buyIn, Speed: speed));
+    }
+}

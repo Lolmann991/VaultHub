@@ -22,7 +22,7 @@ function buildWeb(p, src, dir) {
   const base = `${site.base}${p.slug}/`;
   const env = { ...process.env, VAULT_BASE_PATH: base, PUBLIC_URL: base.replace(/\/$/, ''), BASE_URL: base, NODE_ENV: 'production' };
   const run = cmd => { console.log(`  $ ${cmd}`); execSync(cmd, { cwd: dir, env, stdio: 'inherit' }); };
-  run(fs.existsSync(path.join(dir, 'package-lock.json')) ? 'npm ci --no-audit --no-fund --include=dev' : 'npm install --no-audit --no-fund --include=dev');
+  if (fs.existsSync(path.join(dir, 'package.json'))) run(fs.existsSync(path.join(dir, 'package-lock.json')) ? 'npm ci --no-audit --no-fund --include=dev' : 'npm install --no-audit --no-fund --include=dev');
   const b = p.build ?? {};
   if (b.command) run(b.command.replaceAll('{base}', base));
   else if (b.vite) run(`npm run build -- --base=${base}`);
@@ -48,7 +48,7 @@ for (const p of projects) {
       if (p.runtime === 'node-build') {
         const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-build-'));
         try { copyDir(buildWeb(p, dir, tmp), target, ['.DS_Store']); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-      } else copyDir(dir, target, [...SKIP, 'vault.json']);
+      } else copyDir(path.join(dir, p.root ?? '.'), target, [...SKIP, 'vault.json']);
     } catch (e) {
       err(`${p.slug}: ${e.message}`); failed++; placeholder(p, e.message);
     }
@@ -60,7 +60,7 @@ for (const p of projects) {
   const t = spawnSync('tar', ['-czf', path.join(dl, `${p.slug}.tar.gz`), ...ex, '-C', dir, '.']);
   if (t.status) { err(`${p.slug}: tar fehlgeschlagen`); failed++; }
   if (has('zip')) {
-    const z = spawnSync('zip', ['-qr', path.join(dl, `${p.slug}.zip`), '.', '-x', ...[...SKIP, 'dist', 'build', 'out'].flatMap(x => [`${x}/*`, `*/${x}/*`, x])], { cwd: dir });
+    const z = spawnSync('zip', ['-qr', path.join(dl, `${p.slug}.zip`), '.', '-x', ...[...SKIP.flatMap(x => [`${x}/*`, `*/${x}/*`, x, `*/${x}`]), 'dist/*', 'build/*', 'out/*']], { cwd: dir });
     if (z.status) { err(`${p.slug}: zip fehlgeschlagen`); failed++; }
   } else console.warn('  zip nicht installiert, ZIP-Archiv übersprungen');
 

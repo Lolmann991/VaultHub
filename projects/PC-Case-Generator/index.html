@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PC-Gehäuse planen: Komponenten in 3D platzieren, Schraublöcher automatisch, JSON für die KI exportieren." />
+  <meta name="theme-color" content="#eceef2" />
+  <title>PC-Case-Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Crect x='10' y='5' width='12' height='22' rx='2' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='11' r='2.5' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="src/ui/style.css" />
+  <script>
+    // Theme vor dem ersten Rendern setzen (kein Aufblitzen)
+    (function () {
+      var t = localStorage.getItem('pcg:theme');
+      if (!t || t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="labels"></div>
+  <div class="drop-hint" id="drop-hint">Hier ablegen</div>
+
+  <header id="toolbar" class="glass">
+    <div class="title">
+      <div class="logo" aria-hidden="true"></div>
+      <input id="project-name" aria-label="Projektname" spellcheck="false" />
+    </div>
+    <button class="btn icon" id="tb-left" title="Bibliothek ein/aus (⌥1)"></button>
+    <button class="btn" id="tb-file" title="Datei"></button>
+    <div class="tb-sep"></div>
+    <button class="btn icon" id="tb-undo" title="Rückgängig (⌘Z)"></button>
+    <button class="btn icon" id="tb-redo" title="Wiederholen (⇧⌘Z)"></button>
+    <div class="tb-sep"></div>
+    <div id="tb-mode"></div>
+    <div id="tb-space"></div>
+    <button class="btn" id="tb-snap" title="Einrasten"></button>
+    <div class="spacer"></div>
+    <button class="btn" id="tb-layers" title="Ebenen"></button>
+    <button class="btn icon" id="tb-palette" title="Befehle (⌘K)"></button>
+    <button class="btn icon" id="tb-theme" title="Darstellung"></button>
+    <button class="btn icon" id="tb-help" title="Tastenkürzel (?)"></button>
+    <button class="btn primary" id="tb-export" title="JSON für die KI exportieren (⌘E)"></button>
+    <button class="btn icon" id="tb-right" title="Inspektor ein/aus (⌥2)"></button>
+  </header>
+
+  <aside id="left" class="panel glass" aria-label="Bibliothek und Szene">
+    <div class="panel-head">
+      <label class="search" id="lib-search-wrap"><input id="lib-search" placeholder="Komponenten suchen" aria-label="Komponenten suchen" /></label>
+    </div>
+    <div class="scroll">
+      <div id="library"></div>
+      <div id="scene-tree"></div>
+    </div>
+  </aside>
+
+  <aside id="right" class="panel glass" aria-label="Inspektor">
+    <div class="tabs" id="tabs"></div>
+    <div class="scroll"><div class="form" id="inspector"></div></div>
+  </aside>
+
+  <div id="viewbar" class="glass"></div>
+  <div id="stats" class="glass"></div>
+  <button id="issues-btn" class="glass" title="Prüfung anzeigen"></button>
+  <div id="toasts" aria-live="polite"></div>
+
+  <input type="file" id="file-json" accept=".json,application/json" hidden />
+  <input type="file" id="file-stl" accept=".stl" multiple hidden />
+  <input type="file" id="file-presets" accept=".json,application/json" hidden />
+
+  <noscript>Diese Seite braucht JavaScript.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

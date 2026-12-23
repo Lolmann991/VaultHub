@@ -10,7 +10,7 @@ const type = p.kind === 'web' ? s.web : p.kind === 'program' ? s.program : s.oth
 const led = p.status !== 'done' ? p.status : p.kind === 'web' ? 'web' : '';
 ---
 <a class:list={['locker', { big }]} href={fachUrl(lang, p.slug)}
-  data-title={loc(p.title, lang).toLowerCase()} data-kind={p.kind}
+  data-title={loc(p.title, lang).toLowerCase()} data-kind={p.kind} data-example={p.example ? '1' : '0'}
   data-text={[loc(p.title, lang), loc(p.description, lang), ...p.tags, p.slug, s.status[p.status], type].join(' ').toLowerCase()}
   data-updated={p.updated} data-created={p.created}>
   <span class="cavity" aria-hidden="true"></span>

@@ -28,6 +28,11 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             projects/*/package-lock.json
+      # Nur für Projekte, die mit .NET gebaut werden (z. B. Blazor)
+      - if: hashFiles('projects/*/vault-build.sh') != ''
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
       - run: npm ci
       # Adresse aus dem Repo-Namen: <name>.github.io liegt auf /, alles andere auf /<repo>/
       - name: Adresse bestimmen

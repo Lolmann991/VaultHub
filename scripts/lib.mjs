@@ -13,8 +13,8 @@ export const RESERVED = new Set(['en', 'fach', 'ueber-mich', 'about', 'run', 'dl
 
 // Gibt eine Fehlermeldung zurück, wenn ein Ordnername nicht als Adresse taugt, sonst null.
 export function checkSlug(slug) {
-  if (RESERVED.has(slug)) return `"${slug}" ist ein reservierter Name (belegt von der Hauptseite). Bitte Ordner umbenennen.`;
-  if (!/^[a-z0-9][a-z0-9._-]*$/.test(slug)) return `"${slug}": Ordnernamen bitte nur aus Kleinbuchstaben, Ziffern, Punkt, - und _ bilden (wird Teil der URL).`;
+  if (RESERVED.has(slug.toLowerCase())) return `"${slug}" ist ein reservierter Name (belegt von der Hauptseite). Bitte Ordner umbenennen.`;
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(slug)) return `"${slug}": Ordnernamen bitte nur aus Buchstaben ohne Umlaute, Ziffern, Punkt, - und _ bilden (wird Teil der URL).`;
   return null;
 }
 
@@ -106,7 +106,7 @@ export function detect(dir, cfg = {}) {
         vite: has('vite'),
       };
     }
-    if (!tags.length) t('HTML');
+    if (!tags.length && !cfg.tags?.length) t('HTML');
   }
   if (kind === 'web' && runtime === 'static' && all.some(f => f.endsWith('.js'))) t('JavaScript');
   return { kind, runtime, build, port, tags, pkg };
@@ -123,7 +123,7 @@ export function meta(dir, slug, cfg, det) {
   const pretty = slug.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const loc = v => (v && typeof v === 'object') ? v : (v ? { de: v, en: v } : null);
   const title = loc(cfg.title) ?? loc(htmlTitle || mdTitle || det.pkg?.displayName || pretty);
-  const description = loc(cfg.description) ?? loc(det.pkg?.description || htmlDesc || mdPara?.replace(/\s+/g, ' ').slice(0, 220) || '');
+  const description = loc(cfg.description) ?? loc(det.pkg?.description || htmlDesc || mdPara?.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]+/g, '').replace(/\s+/g, ' ').slice(0, 220) || '');
   return { title, description, readme };
 }
 

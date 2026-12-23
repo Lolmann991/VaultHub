@@ -1,0 +1,21 @@
+{
+  "icon": "briefcase",
+  "title": "KONZERN",
+  "description": {
+    "de": "Idle-Wirtschaftsspiel ab 1978: vom Junior-Sachbearbeiter nach oben, gespielt am Firmen-PC in einem 3D-Büro.",
+    "en": "Idle business game starting in 1978: work your way up from junior clerk, played on the company PC in a 3D office."
+  },
+  "tags": [
+    "Spiel",
+    "3D",
+    "Three.js"
+  ],
+  "created": "2026-11-27T12:23:27+00:00",
+  "updated": "2026-12-04T18:26:39+00:00",
+  "links": [
+    {
+      "label": "Altes Repo",
+      "url": "https://github.com/Lolmann991/officegame"
+    }
+  ]
+}

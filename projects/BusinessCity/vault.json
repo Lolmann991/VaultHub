@@ -1,0 +1,22 @@
+{
+  "icon": "buildings",
+  "pinned": true,
+  "title": "BusinessCity",
+  "description": {
+    "de": "Immobilien-Brettspiel in 3D gegen drei Computergegner, mit Rebirth-System und Idle-Einnahmen.",
+    "en": "3D property board game against three computer opponents, with a rebirth system and idle income."
+  },
+  "tags": [
+    "Spiel",
+    "3D",
+    "Three.js"
+  ],
+  "created": "2026-12-18T09:20:26+01:00",
+  "updated": "2026-12-21T12:37:18+01:00",
+  "links": [
+    {
+      "label": "Altes Repo",
+      "url": "https://github.com/Lolmann991/BusinessCity"
+    }
+  ]
+}

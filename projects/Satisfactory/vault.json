@@ -1,0 +1,25 @@
+{
+  "type": "static",
+  "root": "uebersicht",
+  "icon": "factory",
+  "title": {
+    "de": "Neon Tower",
+    "en": "Neon Tower"
+  },
+  "description": {
+    "de": "Neon-Turm für Satisfactory aus 4 Blueprints: Plan mit Ansicht, Schnitt und allen Grundrissen. Die Blueprints stecken im ZIP.",
+    "en": "Neon tower for Satisfactory made of 4 blueprints: plan with elevation, section and all floor plans. The blueprints are in the ZIP."
+  },
+  "tags": [
+    "Satisfactory",
+    "Blueprints"
+  ],
+  "created": "2026-12-21T11:44:09+00:00",
+  "updated": "2026-12-22T09:36:30+00:00",
+  "links": [
+    {
+      "label": "Altes Repo",
+      "url": "https://github.com/Lolmann991/Satisfactory"
+    }
+  ]
+}

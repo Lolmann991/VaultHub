@@ -1,0 +1,932 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account.CheckEmail" xml:space="preserve"><value>Please check your email to confirm your account.</value></data>
+  <data name="Account.ConfirmEmail" xml:space="preserve"><value>Confirm email</value></data>
+  <data name="Account.ConfirmFailed" xml:space="preserve"><value>Error confirming your email.</value></data>
+  <data name="Account.ConfirmLink" xml:space="preserve"><value>Click here to confirm your account</value></data>
+  <data name="Account.ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Account.Confirmed" xml:space="preserve"><value>Thank you for confirming your email. You can log in now.</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Account.ErrorPrefix" xml:space="preserve"><value>Error: </value></data>
+  <data name="Account.Login" xml:space="preserve"><value>Log in</value></data>
+  <data name="Account.Login.External" xml:space="preserve"><value>Use another service to log in.</value></data>
+  <data name="Account.Login.Forgot" xml:space="preserve"><value>Forgot your password?</value></data>
+  <data name="Account.Login.Invalid" xml:space="preserve"><value>Error: Email or password is wrong. No account yet? Then register.</value></data>
+  <data name="Account.Login.Local" xml:space="preserve"><value>Use a local account to log in.</value></data>
+  <data name="Account.Login.Passkey" xml:space="preserve"><value>Log in with a passkey</value></data>
+  <data name="Account.Login.RegisterNew" xml:space="preserve"><value>Register as a new user</value></data>
+  <data name="Account.Login.Resend" xml:space="preserve"><value>Resend email confirmation</value></data>
+  <data name="Account.Login.Sub" xml:space="preserve"><value>Log in – your chips, crowns and records are waiting.</value></data>
+  <data name="Account.Login.Title" xml:space="preserve"><value>Welcome back!</value></data>
+  <data name="Account.Logout" xml:space="preserve"><value>Log out</value></data>
+  <data name="Account.Manage.Sub" xml:space="preserve"><value>Profile, email, password and security.</value></data>
+  <data name="Account.Manage.Title" xml:space="preserve"><value>Your account</value></data>
+  <data name="Account.NoEmailSender" xml:space="preserve"><value>This app does not have a real email sender yet. How to configure one:</value></data>
+  <data name="Account.NoServer" xml:space="preserve"><value>An account needs a server. Enter its address in the lobby via ⚙️ next to the connection status.</value></data>
+  <data name="Account.Or" xml:space="preserve"><value>OR</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Account.PasswordHint" xml:space="preserve"><value>At least 6 characters.</value></data>
+  <data name="Account.Perk.Board" xml:space="preserve"><value>Get on the leaderboard with your own name</value></data>
+  <data name="Account.Perk.Chips" xml:space="preserve"><value>Chips and run records are saved</value></data>
+  <data name="Account.Perk.Shop" xml:space="preserve"><value>Collect crowns and buy styles in the shop</value></data>
+  <data name="Account.PlayAsGuest" xml:space="preserve"><value>Play without an account</value></data>
+  <data name="Account.Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Account.Register.Button" xml:space="preserve"><value>Create account</value></data>
+  <data name="Account.Register.Create" xml:space="preserve"><value>Create a new account.</value></data>
+  <data name="Account.Register.External" xml:space="preserve"><value>Use another service to register.</value></data>
+  <data name="Account.Register.Sub" xml:space="preserve"><value>Free account in 10 seconds. You start with 1,000 chips.</value></data>
+  <data name="Account.Register.Title" xml:space="preserve"><value>Take a seat</value></data>
+  <data name="Account.RegisterConfirmation" xml:space="preserve"><value>Register confirmation</value></data>
+  <data name="Account.RememberMe" xml:space="preserve"><value>Stay logged in</value></data>
+  <data name="Account.ServerNote" xml:space="preserve"><value>Server: {0}</value></data>
+  <data name="Account.ServerOffline" xml:space="preserve"><value>The server can't be reached right now. You can keep playing offline – your progress is then saved in this browser.</value></data>
+  <data name="Account.SessionExpired" xml:space="preserve"><value>Your login has expired. Please log in again.</value></data>
+  <data name="Account.WouldBeEmailed" xml:space="preserve"><value>Normally this would be emailed:</value></data>
+  <data name="Ach.Unlocked" xml:space="preserve"><value>Achievement unlocked</value></data>
+  <data name="Ach.allrounder.Text" xml:space="preserve"><value>Play all five casino games.</value></data>
+  <data name="Ach.allrounder.Title" xml:space="preserve"><value>All-rounder</value></data>
+  <data name="Ach.big-pot.Text" xml:space="preserve"><value>Win a pot of at least 5,000 chips.</value></data>
+  <data name="Ach.big-pot.Title" xml:space="preserve"><value>Big fish</value></data>
+  <data name="Ach.bj-double.Text" xml:space="preserve"><value>Win a doubled blackjack hand.</value></data>
+  <data name="Ach.bj-double.Title" xml:space="preserve"><value>Double trouble</value></data>
+  <data name="Ach.bj-natural.Text" xml:space="preserve"><value>Get an ace and a ten in blackjack.</value></data>
+  <data name="Ach.bj-natural.Title" xml:space="preserve"><value>Natural</value></data>
+  <data name="Ach.bj-rounds-100.Text" xml:space="preserve"><value>Play 100 rounds of blackjack.</value></data>
+  <data name="Ach.bj-rounds-100.Title" xml:space="preserve"><value>Blackjack regular</value></data>
+  <data name="Ach.bj-split.Text" xml:space="preserve"><value>Split in blackjack and win every hand.</value></data>
+  <data name="Ach.bj-split.Title" xml:space="preserve"><value>Split decision</value></data>
+  <data name="Ach.busted.Text" xml:space="preserve"><value>Go broke once. Happens to the best.</value></data>
+  <data name="Ach.busted.Title" xml:space="preserve"><value>Lesson learned</value></data>
+  <data name="Ach.collector.Text" xml:space="preserve"><value>Own 10 shop items.</value></data>
+  <data name="Ach.collector.Title" xml:space="preserve"><value>Collector</value></data>
+  <data name="Ach.daily-7.Text" xml:space="preserve"><value>Collect the daily bonus seven days in a row.</value></data>
+  <data name="Ach.daily-7.Title" xml:space="preserve"><value>Regular</value></data>
+  <data name="Ach.first-win.Text" xml:space="preserve"><value>Win your first pot.</value></data>
+  <data name="Ach.first-win.Title" xml:space="preserve"><value>First pot</value></data>
+  <data name="Ach.full-house.Text" xml:space="preserve"><value>Win a pot with a full house or better.</value></data>
+  <data name="Ach.full-house.Title" xml:space="preserve"><value>Full house</value></data>
+  <data name="Ach.hands-100.Text" xml:space="preserve"><value>Play 100 hands.</value></data>
+  <data name="Ach.hands-100.Title" xml:space="preserve"><value>Regular</value></data>
+  <data name="Ach.hands-500.Text" xml:space="preserve"><value>Play 500 hands.</value></data>
+  <data name="Ach.hands-500.Title" xml:space="preserve"><value>Card shark</value></data>
+  <data name="Ach.quads.Text" xml:space="preserve"><value>Win a pot with four of a kind or better.</value></data>
+  <data name="Ach.quads.Title" xml:space="preserve"><value>Four-leaf clover</value></data>
+  <data name="Ach.rich.Text" xml:space="preserve"><value>Own 10,000 chips in total.</value></data>
+  <data name="Ach.rich.Title" xml:space="preserve"><value>High earner</value></data>
+  <data name="Ach.roulette-straight.Text" xml:space="preserve"><value>Hit a single number in roulette (35 : 1).</value></data>
+  <data name="Ach.roulette-straight.Title" xml:space="preserve"><value>Bullseye</value></data>
+  <data name="Ach.roulette-zero.Text" xml:space="preserve"><value>Win in roulette when the zero comes up.</value></data>
+  <data name="Ach.roulette-zero.Title" xml:space="preserve"><value>Zero hero</value></data>
+  <data name="Ach.slots-bigwin.Text" xml:space="preserve"><value>Win 50 times your bet in one slot spin.</value></data>
+  <data name="Ach.slots-bigwin.Title" xml:space="preserve"><value>Big win</value></data>
+  <data name="Ach.slots-freespins.Text" xml:space="preserve"><value>Trigger free spins on the slot machine.</value></data>
+  <data name="Ach.slots-freespins.Title" xml:space="preserve"><value>Shooting stars</value></data>
+  <data name="Ach.slots-jackpot.Text" xml:space="preserve"><value>Five sevens on a line.</value></data>
+  <data name="Ach.slots-jackpot.Title" xml:space="preserve"><value>Jackpot!</value></data>
+  <data name="Ach.sng-cash.Text" xml:space="preserve"><value>Finish 1st or 2nd in a Sit &amp; Go.</value></data>
+  <data name="Ach.sng-cash.Title" xml:space="preserve"><value>In the money</value></data>
+  <data name="Ach.sng-win.Text" xml:space="preserve"><value>Win a Sit &amp; Go.</value></data>
+  <data name="Ach.sng-win.Title" xml:space="preserve"><value>Champion</value></data>
+  <data name="Ach.straight-flush.Text" xml:space="preserve"><value>Win a pot with a straight flush.</value></data>
+  <data name="Ach.straight-flush.Title" xml:space="preserve"><value>Rainbow</value></data>
+  <data name="Ach.student.Text" xml:space="preserve"><value>Finish all lessons.</value></data>
+  <data name="Ach.student.Title" xml:space="preserve"><value>Top student</value></data>
+  <data name="Ach.table-cleared.Text" xml:space="preserve"><value>Knock out every opponent at a cash table.</value></data>
+  <data name="Ach.table-cleared.Title" xml:space="preserve"><value>Table swept</value></data>
+  <data name="Ach.trendsetter.Text" xml:space="preserve"><value>Wear a bought item in every shop category.</value></data>
+  <data name="Ach.trendsetter.Title" xml:space="preserve"><value>Trendsetter</value></data>
+  <data name="Ach.vp-quads.Text" xml:space="preserve"><value>Draw four of a kind in video poker.</value></data>
+  <data name="Ach.vp-quads.Title" xml:space="preserve"><value>Four of a kind</value></data>
+  <data name="Ach.vp-royal.Text" xml:space="preserve"><value>A royal flush in video poker – 800 : 1!</value></data>
+  <data name="Ach.vp-royal.Title" xml:space="preserve"><value>Royal</value></data>
+  <data name="Action.AllIn" xml:space="preserve"><value>All-in!</value></data>
+  <data name="Action.Call" xml:space="preserve"><value>Calls {0:N0}</value></data>
+  <data name="Action.Check" xml:space="preserve"><value>Checks</value></data>
+  <data name="Action.Fold" xml:space="preserve"><value>Folds</value></data>
+  <data name="Action.Raise" xml:space="preserve"><value>Raises to {0:N0}</value></data>
+  <data name="Bj.Arc1" xml:space="preserve"><value>Blackjack pays 3 to 2</value></data>
+  <data name="Bj.Arc2" xml:space="preserve"><value>Dealer draws to 16 and stands on all 17s</value></data>
+  <data name="Bj.Broke.Practice" xml:space="preserve"><value>At the practice table you can simply refill.</value></data>
+  <data name="Bj.Broke.Text" xml:space="preserve"><value>Not enough for the minimum bet of {0:N0}. Back to the lobby?</value></data>
+  <data name="Bj.Broke.Title" xml:space="preserve"><value>Out of chips</value></data>
+  <data name="Bj.Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Bj.Deal" xml:space="preserve"><value>Deal · {0:N0}</value></data>
+  <data name="Bj.Dealer" xml:space="preserve"><value>Dealer</value></data>
+  <data name="Bj.DealerPlays" xml:space="preserve"><value>Dealer plays …</value></data>
+  <data name="Bj.Double" xml:space="preserve"><value>Double</value></data>
+  <data name="Bj.FinishRoundFirst" xml:space="preserve"><value>Finish the round first</value></data>
+  <data name="Bj.Hit" xml:space="preserve"><value>Hit</value></data>
+  <data name="Bj.Limits" xml:space="preserve"><value>Bets {0:N0}–{1:N0}</value></data>
+  <data name="Bj.Lobby.Bets" xml:space="preserve"><value>Bets {0:N0}–{1:N0}</value></data>
+  <data name="Bj.Lobby.BuyInNote" xml:space="preserve"><value>{0} minimum bets · you keep {1:N0} chips</value></data>
+  <data name="Bj.Lobby.Rules" xml:space="preserve"><value>6 decks · dealer stands on soft 17 · blackjack pays 3 : 2 · double on any two cards, also after splitting · up to 4 hands</value></data>
+  <data name="Bj.Lobby.StartPractice" xml:space="preserve"><value>Practice blackjack – free</value></data>
+  <data name="Bj.Lobby.Table" xml:space="preserve"><value>Blackjack table</value></data>
+  <data name="Bj.NextRound" xml:space="preserve"><value>Next round</value></data>
+  <data name="Bj.NoChips" xml:space="preserve"><value>Not enough chips for the minimum bet.</value></data>
+  <data name="Bj.Outcome.Blackjack" xml:space="preserve"><value>Blackjack +{0:N0}</value></data>
+  <data name="Bj.Outcome.Bust" xml:space="preserve"><value>Bust</value></data>
+  <data name="Bj.Outcome.Lose" xml:space="preserve"><value>Lost</value></data>
+  <data name="Bj.Outcome.Push" xml:space="preserve"><value>Push</value></data>
+  <data name="Bj.Outcome.Win" xml:space="preserve"><value>+{0:N0}</value></data>
+  <data name="Bj.PlaceBet" xml:space="preserve"><value>Place your bet</value></data>
+  <data name="Bj.Refill" xml:space="preserve"><value>Refill</value></data>
+  <data name="Bj.Result.Blackjack" xml:space="preserve"><value>Blackjack!</value></data>
+  <data name="Bj.Result.Bust" xml:space="preserve"><value>Bust</value></data>
+  <data name="Bj.Result.Lose" xml:space="preserve"><value>Dealer wins</value></data>
+  <data name="Bj.Result.Push" xml:space="preserve"><value>Push</value></data>
+  <data name="Bj.Result.PushText" xml:space="preserve"><value>Bet returned</value></data>
+  <data name="Bj.Result.Win" xml:space="preserve"><value>You win</value></data>
+  <data name="Bj.RoundNo" xml:space="preserve"><value>Round #{0}</value></data>
+  <data name="Bj.Shoe" xml:space="preserve"><value>Shoe</value></data>
+  <data name="Bj.ShoeTitle" xml:space="preserve"><value>Shoe: {0} cards left</value></data>
+  <data name="Bj.Shuffled" xml:space="preserve"><value>Reshuffled</value></data>
+  <data name="Bj.Split" xml:space="preserve"><value>Split</value></data>
+  <data name="Bj.StackTitle" xml:space="preserve"><value>Your chips at the table</value></data>
+  <data name="Bj.Stand" xml:space="preserve"><value>Stand</value></data>
+  <data name="Bj.Tip.Best" xml:space="preserve"><value>Best move</value></data>
+  <data name="Bj.Tip.Bust" xml:space="preserve"><value>Bust risk</value></data>
+  <data name="Bj.Tip.BustText" xml:space="preserve"><value>{0} with the next card</value></data>
+  <data name="Bj.Tip.Count" xml:space="preserve"><value>Count</value></data>
+  <data name="Bj.Tip.CountEven" xml:space="preserve"><value>neutral</value></data>
+  <data name="Bj.Tip.CountHigh" xml:space="preserve"><value>lots of high cards left – good for you</value></data>
+  <data name="Bj.Tip.CountLow" xml:space="preserve"><value>lots of small cards left – bet carefully</value></data>
+  <data name="Bj.Tip.CountText" xml:space="preserve"><value>Hi-Lo {0} (per deck {1})</value></data>
+  <data name="Bj.Tip.Dealer" xml:space="preserve"><value>Dealer</value></data>
+  <data name="Bj.Tip.DealerText" xml:space="preserve"><value>shows {0} – busts {1} of the time</value></data>
+  <data name="Bj.Tip.Kind.Hard" xml:space="preserve"><value>hard {0}</value></data>
+  <data name="Bj.Tip.Kind.Pair" xml:space="preserve"><value>pair – splitting pays</value></data>
+  <data name="Bj.Tip.Kind.Soft" xml:space="preserve"><value>soft {0} (ace counts 11)</value></data>
+  <data name="Bj.Tip.Shoe" xml:space="preserve"><value>Shoe</value></data>
+  <data name="Bj.Tip.ShoeText" xml:space="preserve"><value>{0} cards left of {1} decks</value></data>
+  <data name="Bj.Tips.Title" xml:space="preserve"><value>Tips: basic strategy, bust risk and card counting</value></data>
+  <data name="Board.Back" xml:space="preserve"><value>← Back to the game</value></data>
+  <data name="Board.DevTools" xml:space="preserve"><value>Changed with developer commands</value></data>
+  <data name="Board.Empty" xml:space="preserve"><value>Nobody on the list yet. Log in and play a round – then you're right at the top!</value></data>
+  <data name="Board.Hand" xml:space="preserve"><value>1 hand</value></data>
+  <data name="Board.Hands" xml:space="preserve"><value>{0:N0} hands</value></data>
+  <data name="Board.LoginLink" xml:space="preserve"><value>Log in</value></data>
+  <data name="Board.LoginText" xml:space="preserve"><value> to appear on the leaderboard.</value></data>
+  <data name="Board.Offline" xml:space="preserve"><value>The leaderboard is only available when the server is reachable.</value></data>
+  <data name="Board.PageTitle" xml:space="preserve"><value>Leaderboard – Chip Royale</value></data>
+  <data name="Board.Sub.Blackjack" xml:space="preserve"><value>biggest win · {0:N0} rounds · {1}× blackjack</value></data>
+  <data name="Board.Sub.Current" xml:space="preserve"><value>Run #{0} · record {1:N0}</value></data>
+  <data name="Board.Sub.Record" xml:space="preserve"><value>Now {0:N0} · {1}</value></data>
+  <data name="Board.Sub.Tables" xml:space="preserve"><value>won {0:N0} of {1}</value></data>
+  <data name="Board.Sub.Tournaments" xml:space="preserve"><value>{0:N0} tournaments played</value></data>
+  <data name="Board.Tab.Blackjack" xml:space="preserve"><value>Blackjack</value></data>
+  <data name="Board.Tab.Current" xml:space="preserve"><value>Current chips</value></data>
+  <data name="Board.Tab.Record" xml:space="preserve"><value>Best run</value></data>
+  <data name="Board.Tab.Tables" xml:space="preserve"><value>Tables cleaned out</value></data>
+  <data name="Board.Tab.Tournaments" xml:space="preserve"><value>Tournament wins</value></data>
+  <data name="Board.Title1" xml:space="preserve"><value>Leader</value></data>
+  <data name="Board.Title2" xml:space="preserve"><value>board</value></data>
+  <data name="Board.You" xml:space="preserve"><value> (you)</value></data>
+  <data name="Board.YourRank" xml:space="preserve"><value>You: rank {0} with {1:N0}</value></data>
+  <data name="Casino.BetsNoLimit" xml:space="preserve"><value>Bets from {0:N0}</value></data>
+  <data name="Casino.Limits" xml:space="preserve"><value>Bets {0:N0}–{1:N0}</value></data>
+  <data name="Casino.LimitsNoLimit" xml:space="preserve"><value>Bets from {0:N0} · no limit</value></data>
+  <data name="Casino.NoLimit" xml:space="preserve"><value>no limit</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Conn.Guest" xml:space="preserve"><value>Guest</value></data>
+  <data name="Conn.Guest.Text" xml:space="preserve"><value>Server connected – log in to save your progress in the database. Until then it is saved in this browser.</value></data>
+  <data name="Conn.Lost" xml:space="preserve"><value>Lost the connection to the server – what you play now is not saved. Click “Reconnect”.</value></data>
+  <data name="Conn.NoServer.Text" xml:space="preserve"><value>No server set up – you play offline, your progress is saved in this browser. Add your own server: ⚙️</value></data>
+  <data name="Conn.Offline" xml:space="preserve"><value>Offline mode</value></data>
+  <data name="Conn.Offline.Text" xml:space="preserve"><value>No server reachable – keep playing, your progress is saved in this browser.</value></data>
+  <data name="Conn.Online" xml:space="preserve"><value>Online</value></data>
+  <data name="Conn.Online.Text" xml:space="preserve"><value>Your progress is saved in the server's database.</value></data>
+  <data name="Conn.Retry" xml:space="preserve"><value>Reconnect</value></data>
+  <data name="Conn.Server" xml:space="preserve"><value>Server address</value></data>
+  <data name="Conn.ServerHint" xml:space="preserve"><value>Leave empty if the game comes from the server itself. For the server from the ZIP: http://localhost:5132</value></data>
+  <data name="Daily.Collect" xml:space="preserve"><value>Collect</value></data>
+  <data name="Daily.Days" xml:space="preserve"><value>{0} days</value></data>
+  <data name="Daily.Done" xml:space="preserve"><value>Daily bonus collected · streak: {0} · come back tomorrow</value></data>
+  <data name="Daily.OneDay" xml:space="preserve"><value>1 day</value></data>
+  <data name="Daily.Ready" xml:space="preserve"><value>Your daily bonus is waiting!</value></data>
+  <data name="Daily.ReadyText" xml:space="preserve"><value>Free chips – today is day {0} of your streak.</value></data>
+  <data name="Daily.Spin" xml:space="preserve"><value>Spin the wheel</value></data>
+  <data name="Daily.Streak" xml:space="preserve"><value>Day {0} in a row · streak bonus {1}</value></data>
+  <data name="Daily.Taken" xml:space="preserve"><value>You already collected today's daily bonus.</value></data>
+  <data name="Daily.Title" xml:space="preserve"><value>Daily bonus</value></data>
+  <data name="Daily.WithBonus" xml:space="preserve"><value>including a streak bonus of {0}</value></data>
+  <data name="DefaultName" xml:space="preserve"><value>Player{0}</value></data>
+  <data name="Dev.Close" xml:space="preserve"><value>Close (^ / F2 / Esc)</value></data>
+  <data name="Dev.Cmd.Clear" xml:space="preserve"><value>Clear the output</value></data>
+  <data name="Dev.Cmd.Close" xml:space="preserve"><value>Close the console</value></data>
+  <data name="Dev.Cmd.Help" xml:space="preserve"><value>This help</value></data>
+  <data name="Dev.Cmd.Server" xml:space="preserve"><value>Set the server address (none = no server)</value></data>
+  <data name="Dev.Cmd.Status" xml:space="preserve"><value>Show mode, server and account</value></data>
+  <data name="Dev.Help.Categories" xml:space="preserve"><value>Categories: {0}</value></data>
+  <data name="Dev.Help.Console" xml:space="preserve"><value>Console</value></data>
+  <data name="Dev.Help.Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Dev.Marked" xml:space="preserve"><value>Note: profiles changed with developer commands show 🛠 on the leaderboard.</value></data>
+  <data name="Dev.NoAccount" xml:space="preserve"><value>not logged in</value></data>
+  <data name="Dev.NotInGame" xml:space="preserve"><value>Leave the table or tournament first.</value></data>
+  <data name="Dev.OfflineEdition" xml:space="preserve"><value>The offline version does not use a server.</value></data>
+  <data name="Dev.ServerSet" xml:space="preserve"><value>Server: {0} → {1}</value></data>
+  <data name="Dev.Status" xml:space="preserve"><value>Mode: {0} · Server: {1} · Account: {2}</value></data>
+  <data name="Dev.Target.Local" xml:space="preserve"><value>Changes go to the profile in this browser</value></data>
+  <data name="Dev.Target.Server" xml:space="preserve"><value>Changes go to your account in the database</value></data>
+  <data name="Dev.Title" xml:space="preserve"><value>Developer console</value></data>
+  <data name="Dev.Welcome" xml:space="preserve"><value>Type commands – "help" lists them all. Open/close: ^ or F2 · Tab completes · ↑/↓ history.</value></data>
+  <data name="Difficulty.Easy" xml:space="preserve"><value>Easy</value></data>
+  <data name="Difficulty.Easy.Text" xml:space="preserve"><value>Generous opponents who pay off good hands. Tips are on.</value></data>
+  <data name="Difficulty.Hard" xml:space="preserve"><value>Hard</value></data>
+  <data name="Difficulty.Hard.Text" xml:space="preserve"><value>Tight-aggressive, bluff and read your play.</value></data>
+  <data name="Difficulty.Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Difficulty.Medium.Text" xml:space="preserve"><value>Count pot odds and bluff now and then.</value></data>
+  <data name="Error.Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="Error.Request" xml:space="preserve"><value>That didn't work. Please try again.</value></data>
+  <data name="Error.Text" xml:space="preserve"><value>An error has occurred.</value></data>
+  <data name="Game.Blackjack" xml:space="preserve"><value>Blackjack</value></data>
+  <data name="Game.Blackjack.Intro" xml:space="preserve"><value>Beat the dealer: closer to 21 than him without going over. Blackjack pays 3 : 2.</value></data>
+  <data name="Game.Blackjack.Practice" xml:space="preserve"><value>Practice blackjack – free</value></data>
+  <data name="Game.Blackjack.Rules" xml:space="preserve"><value>6 decks · dealer stands on soft 17 · blackjack pays 3 : 2 · double on any two cards, also after splitting · up to 4 hands</value></data>
+  <data name="Game.Blackjack.Tables" xml:space="preserve"><value>Blackjack table</value></data>
+  <data name="Game.Pick" xml:space="preserve"><value>Choose a game</value></data>
+  <data name="Game.Poker" xml:space="preserve"><value>Poker</value></data>
+  <data name="Game.Roulette" xml:space="preserve"><value>Roulette</value></data>
+  <data name="Game.Roulette.Intro" xml:space="preserve"><value>European roulette with a single zero: bet on numbers, colours or dozens and let the ball roll.</value></data>
+  <data name="Game.Roulette.Practice" xml:space="preserve"><value>Practice roulette – free</value></data>
+  <data name="Game.Roulette.Rules" xml:space="preserve"><value>Single zero (house edge 2.7 %) · number 35 : 1 · split 17 : 1 · street 11 : 1 · corner 8 : 1 · six line 5 : 1 · dozen/column 2 : 1 · even money 1 : 1</value></data>
+  <data name="Game.Roulette.Tables" xml:space="preserve"><value>Roulette table</value></data>
+  <data name="Game.Slots" xml:space="preserve"><value>Slots</value></data>
+  <data name="Game.Slots.Intro" xml:space="preserve"><value>Five reels, ten paylines, wilds, free spins – and a jackpot for five sevens.</value></data>
+  <data name="Game.Slots.Practice" xml:space="preserve"><value>Practice slots – free</value></data>
+  <data name="Game.Slots.Rules" xml:space="preserve"><value>Bet per spin · 10 paylines · 🃏 wild replaces all but ⭐ · 3+ ⭐ anywhere = 10 free spins with double wins · 5 × 7️⃣ = jackpot</value></data>
+  <data name="Game.Slots.Tables" xml:space="preserve"><value>Machine</value></data>
+  <data name="Game.VideoPoker" xml:space="preserve"><value>Video poker</value></data>
+  <data name="Game.VideoPoker.Intro" xml:space="preserve"><value>Jacks or Better: five cards, keep the good ones, swap the rest. A pair of jacks or better wins.</value></data>
+  <data name="Game.VideoPoker.Practice" xml:space="preserve"><value>Practice video poker – free</value></data>
+  <data name="Game.VideoPoker.Rules" xml:space="preserve"><value>9/6 Jacks or Better (99.5 % return with best play) · royal flush 800 : 1 · tips show the best cards to hold</value></data>
+  <data name="Game.VideoPoker.Tables" xml:space="preserve"><value>Machine</value></data>
+  <data name="Guest" xml:space="preserve"><value>Guest</value></data>
+  <data name="Hand.Describe.Flush" xml:space="preserve"><value>Flush, {0} high</value></data>
+  <data name="Hand.Describe.FourOfAKind" xml:space="preserve"><value>Four {0}</value></data>
+  <data name="Hand.Describe.FullHouse" xml:space="preserve"><value>Full house, {0} full of {1}</value></data>
+  <data name="Hand.Describe.HighCard" xml:space="preserve"><value>{0} high</value></data>
+  <data name="Hand.Describe.OnePair" xml:space="preserve"><value>Pair of {0}</value></data>
+  <data name="Hand.Describe.Straight" xml:space="preserve"><value>Straight, {0} high</value></data>
+  <data name="Hand.Describe.StraightFlush" xml:space="preserve"><value>Straight flush, {0} high</value></data>
+  <data name="Hand.Describe.ThreeOfAKind" xml:space="preserve"><value>Three {0}</value></data>
+  <data name="Hand.Describe.TwoPair" xml:space="preserve"><value>Two pair, {0} and {1}</value></data>
+  <data name="Hand.Flush" xml:space="preserve"><value>Flush</value></data>
+  <data name="Hand.FourOfAKind" xml:space="preserve"><value>Four of a kind</value></data>
+  <data name="Hand.FullHouse" xml:space="preserve"><value>Full house</value></data>
+  <data name="Hand.HighCard" xml:space="preserve"><value>High card</value></data>
+  <data name="Hand.OnePair" xml:space="preserve"><value>Pair</value></data>
+  <data name="Hand.Preflop.Offsuit" xml:space="preserve"><value>{0}-{1}</value></data>
+  <data name="Hand.Preflop.Suited" xml:space="preserve"><value>{0}-{1} suited</value></data>
+  <data name="Hand.RoyalFlush" xml:space="preserve"><value>Royal flush</value></data>
+  <data name="Hand.Straight" xml:space="preserve"><value>Straight</value></data>
+  <data name="Hand.StraightFlush" xml:space="preserve"><value>Straight flush</value></data>
+  <data name="Hand.ThreeOfAKind" xml:space="preserve"><value>Three of a kind</value></data>
+  <data name="Hand.TwoPair" xml:space="preserve"><value>Two pair</value></data>
+  <data name="HandRankings.Current" xml:space="preserve"><value>← that's what you have</value></data>
+  <data name="HandRankings.Flush" xml:space="preserve"><value>Five cards of one suit, in any order.</value></data>
+  <data name="HandRankings.FourOfAKind" xml:space="preserve"><value>Four cards of the same rank.</value></data>
+  <data name="HandRankings.FullHouse" xml:space="preserve"><value>Three of a kind plus a pair.</value></data>
+  <data name="HandRankings.HighCard" xml:space="preserve"><value>None of the above – the highest card decides.</value></data>
+  <data name="HandRankings.Intro" xml:space="preserve"><value>Higher beats lower. Your hand is always the best 5 cards out of your 2 cards and the 5 cards in the middle.</value></data>
+  <data name="HandRankings.OnePair" xml:space="preserve"><value>Two cards of the same rank.</value></data>
+  <data name="HandRankings.RoyalFlush" xml:space="preserve"><value>Ace to ten in one suit – the best hand there is.</value></data>
+  <data name="HandRankings.Straight" xml:space="preserve"><value>Five cards in a row, mixed suits. The ace also counts as 1.</value></data>
+  <data name="HandRankings.StraightFlush" xml:space="preserve"><value>Five cards in a row, all the same suit.</value></data>
+  <data name="HandRankings.ThreeOfAKind" xml:space="preserve"><value>Three cards of the same rank.</value></data>
+  <data name="HandRankings.Title" xml:space="preserve"><value>Hand rankings</value></data>
+  <data name="HandRankings.TwoPair" xml:space="preserve"><value>Two different pairs.</value></data>
+  <data name="IdentityError.DefaultError" xml:space="preserve"><value>Something went wrong. Please try again.</value></data>
+  <data name="IdentityError.DuplicateEmail" xml:space="preserve"><value>There is already an account for {0} – just log in.</value></data>
+  <data name="IdentityError.InvalidEmail" xml:space="preserve"><value>“{0}” is not a valid email address.</value></data>
+  <data name="IdentityError.InvalidToken" xml:space="preserve"><value>The link is invalid or has expired.</value></data>
+  <data name="IdentityError.PasswordMismatch" xml:space="preserve"><value>Wrong password.</value></data>
+  <data name="IdentityError.PasswordRequiresDigit" xml:space="preserve"><value>The password needs at least one digit.</value></data>
+  <data name="IdentityError.PasswordRequiresLower" xml:space="preserve"><value>The password needs a lowercase letter.</value></data>
+  <data name="IdentityError.PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>The password needs a special character.</value></data>
+  <data name="IdentityError.PasswordRequiresUniqueChars" xml:space="preserve"><value>The password needs at least {0} different characters.</value></data>
+  <data name="IdentityError.PasswordRequiresUpper" xml:space="preserve"><value>The password needs an uppercase letter.</value></data>
+  <data name="IdentityError.PasswordTooShort" xml:space="preserve"><value>The password must be at least {0} characters long.</value></data>
+  <data name="Item.av-alien" xml:space="preserve"><value>Alien</value></data>
+  <data name="Item.av-cowboy" xml:space="preserve"><value>Cowboy</value></data>
+  <data name="Item.av-default" xml:space="preserve"><value>Sunglasses</value></data>
+  <data name="Item.av-dragon" xml:space="preserve"><value>Dragon</value></data>
+  <data name="Item.av-frog" xml:space="preserve"><value>Frog</value></data>
+  <data name="Item.av-ghost" xml:space="preserve"><value>Ghost</value></data>
+  <data name="Item.av-king" xml:space="preserve"><value>Prince</value></data>
+  <data name="Item.av-lion" xml:space="preserve"><value>Lion</value></data>
+  <data name="Item.av-ninja" xml:space="preserve"><value>Ninja</value></data>
+  <data name="Item.av-octopus" xml:space="preserve"><value>Octopus</value></data>
+  <data name="Item.av-pixel" xml:space="preserve"><value>Pixel smiley</value></data>
+  <data name="Item.av-robot" xml:space="preserve"><value>Robot</value></data>
+  <data name="Item.av-unicorn" xml:space="preserve"><value>Unicorn</value></data>
+  <data name="Item.av-vampire" xml:space="preserve"><value>Vampire</value></data>
+  <data name="Item.av-wizard" xml:space="preserve"><value>Wizard</value></data>
+  <data name="Item.cb-aurora" xml:space="preserve"><value>Aurora</value></data>
+  <data name="Item.cb-bauhaus" xml:space="preserve"><value>Bauhaus</value></data>
+  <data name="Item.cb-circuit" xml:space="preserve"><value>Circuit board</value></data>
+  <data name="Item.cb-classic" xml:space="preserve"><value>Classic red</value></data>
+  <data name="Item.cb-emerald" xml:space="preserve"><value>Emerald</value></data>
+  <data name="Item.cb-galaxy" xml:space="preserve"><value>Galaxy</value></data>
+  <data name="Item.cb-gatsby" xml:space="preserve"><value>Art deco Gatsby</value></data>
+  <data name="Item.cb-harlequin" xml:space="preserve"><value>Harlequin</value></data>
+  <data name="Item.cb-lineart" xml:space="preserve"><value>Line art</value></data>
+  <data name="Item.cb-mandala" xml:space="preserve"><value>Mandala</value></data>
+  <data name="Item.cb-marble" xml:space="preserve"><value>Marble &amp; gold</value></data>
+  <data name="Item.cb-midnight" xml:space="preserve"><value>Midnight &amp; gold</value></data>
+  <data name="Item.cb-mosaic" xml:space="preserve"><value>Mosaic</value></data>
+  <data name="Item.cb-pixel-crown" xml:space="preserve"><value>Pixel crowns</value></data>
+  <data name="Item.cb-pixel-heart" xml:space="preserve"><value>Pixel hearts</value></data>
+  <data name="Item.cb-pixel-space" xml:space="preserve"><value>Pixel space</value></data>
+  <data name="Item.cb-royal" xml:space="preserve"><value>Royal blue</value></data>
+  <data name="Item.cb-sakura" xml:space="preserve"><value>Cherry blossom</value></data>
+  <data name="Item.cb-seigaiha" xml:space="preserve"><value>Japanese waves</value></data>
+  <data name="Item.cb-synthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="Item.cb-tartan" xml:space="preserve"><value>Tartan</value></data>
+  <data name="Item.cb-victorian" xml:space="preserve"><value>Victorian</value></data>
+  <data name="Item.charm-cactus" xml:space="preserve"><value>Cactus</value></data>
+  <data name="Item.charm-cat" xml:space="preserve"><value>Black cat</value></data>
+  <data name="Item.charm-clover" xml:space="preserve"><value>Clover</value></data>
+  <data name="Item.charm-coffee" xml:space="preserve"><value>Coffee</value></data>
+  <data name="Item.charm-crystal" xml:space="preserve"><value>Crystal ball</value></data>
+  <data name="Item.charm-dice" xml:space="preserve"><value>Dice</value></data>
+  <data name="Item.charm-dragon" xml:space="preserve"><value>Lucky dragon</value></data>
+  <data name="Item.charm-duck" xml:space="preserve"><value>Rubber duck</value></data>
+  <data name="Item.charm-mocktail" xml:space="preserve"><value>Mocktail</value></data>
+  <data name="Item.charm-none" xml:space="preserve"><value>None</value></data>
+  <data name="Item.charm-pig" xml:space="preserve"><value>Lucky pig</value></data>
+  <data name="Item.charm-trophy" xml:space="preserve"><value>Mini trophy</value></data>
+  <data name="Item.chips-classic" xml:space="preserve"><value>Classic</value></data>
+  <data name="Item.chips-gold" xml:space="preserve"><value>Gold rim</value></data>
+  <data name="Item.chips-neon" xml:space="preserve"><value>Neon</value></data>
+  <data name="Item.chips-pastel" xml:space="preserve"><value>Pastel</value></data>
+  <data name="Item.chips-pixel" xml:space="preserve"><value>Pixel chips</value></data>
+  <data name="Item.chips-ruby" xml:space="preserve"><value>Ruby</value></data>
+  <data name="Item.deck-classic" xml:space="preserve"><value>Classic</value></data>
+  <data name="Item.deck-fourcolor" xml:space="preserve"><value>Four colours (poker)</value></data>
+  <data name="Item.deck-gold" xml:space="preserve"><value>Black &amp; gold</value></data>
+  <data name="Item.deck-jumbo" xml:space="preserve"><value>Jumbo index</value></data>
+  <data name="Item.deck-neon" xml:space="preserve"><value>Neon</value></data>
+  <data name="Item.deck-noir" xml:space="preserve"><value>Noir</value></data>
+  <data name="Item.deck-pixel" xml:space="preserve"><value>Pixel deck</value></data>
+  <data name="Item.deck-vintage" xml:space="preserve"><value>Vintage parchment</value></data>
+  <data name="Item.felt-burgundy" xml:space="preserve"><value>Burgundy</value></data>
+  <data name="Item.felt-default" xml:space="preserve"><value>Casino green</value></data>
+  <data name="Item.felt-galaxy" xml:space="preserve"><value>Starry sky</value></data>
+  <data name="Item.felt-midnight" xml:space="preserve"><value>Midnight</value></data>
+  <data name="Item.felt-ocean" xml:space="preserve"><value>Ocean</value></data>
+  <data name="Item.felt-pixel" xml:space="preserve"><value>Pixel meadow</value></data>
+  <data name="Item.felt-purple" xml:space="preserve"><value>Royal purple</value></data>
+  <data name="Item.felt-sand" xml:space="preserve"><value>Desert sand</value></data>
+  <data name="Item.rail-gold" xml:space="preserve"><value>Gold leaf</value></data>
+  <data name="Item.rail-leather" xml:space="preserve"><value>Black leather</value></data>
+  <data name="Item.rail-marble" xml:space="preserve"><value>White marble</value></data>
+  <data name="Item.rail-neon" xml:space="preserve"><value>Neon rim</value></data>
+  <data name="Item.rail-oak" xml:space="preserve"><value>Light oak</value></data>
+  <data name="Item.rail-wood" xml:space="preserve"><value>Mahogany</value></data>
+  <data name="Item.room-casino" xml:space="preserve"><value>Casino</value></data>
+  <data name="Item.room-garden" xml:space="preserve"><value>Conservatory</value></data>
+  <data name="Item.room-montecarlo" xml:space="preserve"><value>Monte Carlo</value></data>
+  <data name="Item.room-saloon" xml:space="preserve"><value>Western saloon</value></data>
+  <data name="Item.room-space" xml:space="preserve"><value>Space station</value></data>
+  <data name="Item.room-vegas" xml:space="preserve"><value>Las Vegas by night</value></data>
+  <data name="Learn.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Learn.BestHand" xml:space="preserve"><value>Best hand: {0}</value></data>
+  <data name="Learn.Board" xml:space="preserve"><value>Community cards</value></data>
+  <data name="Learn.ClickSeat" xml:space="preserve"><value>Click a seat at the table.</value></data>
+  <data name="Learn.Compare.A" xml:space="preserve"><value>Hand A wins</value></data>
+  <data name="Learn.Compare.B" xml:space="preserve"><value>Hand B wins</value></data>
+  <data name="Learn.Compare.Result" xml:space="preserve"><value>Hand A: {0} · Hand B: {1}</value></data>
+  <data name="Learn.Compare.Split" xml:space="preserve"><value>Tie (split pot)</value></data>
+  <data name="Learn.Complete.All" xml:space="preserve"><value>You've finished all lessons. Time for the practice table!</value></data>
+  <data name="Learn.Complete.Text" xml:space="preserve"><value>Great! Continue with the next lesson – or try it right away at the practice table.</value></data>
+  <data name="Learn.Complete.Title" xml:space="preserve"><value>Lesson complete! 🎉</value></data>
+  <data name="Learn.Done" xml:space="preserve"><value>✓ done</value></data>
+  <data name="Learn.Finish" xml:space="preserve"><value>Finish lesson</value></data>
+  <data name="Learn.HandA" xml:space="preserve"><value>Hand A</value></data>
+  <data name="Learn.HandB" xml:space="preserve"><value>Hand B</value></data>
+  <data name="Learn.Intro" xml:space="preserve"><value>Four short lessons with real cards – then you're ready for the practice table.</value></data>
+  <data name="Learn.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Learn.NextLesson" xml:space="preserve"><value>Next lesson: {0}</value></data>
+  <data name="Learn.NoBoard" xml:space="preserve"><value>no cards in the middle yet</value></data>
+  <data name="Learn.Overview" xml:space="preserve"><value>← Overview</value></data>
+  <data name="Learn.PageTitle" xml:space="preserve"><value>Learn – Chip Royale</value></data>
+  <data name="Learn.Practice.Go" xml:space="preserve"><value>Go to the practice table</value></data>
+  <data name="Learn.Practice.Text" xml:space="preserve"><value>Play against very easy opponents – without risking real chips.</value></data>
+  <data name="Learn.Practice.Title" xml:space="preserve"><value>Practice table</value></data>
+  <data name="Learn.Repeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="Learn.Right" xml:space="preserve"><value>Correct!</value></data>
+  <data name="Learn.Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Learn.StepOf" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Learn.Steps" xml:space="preserve"><value>{0} steps</value></data>
+  <data name="Learn.Title1" xml:space="preserve"><value>Learn </value></data>
+  <data name="Learn.Title2" xml:space="preserve"><value>poker</value></data>
+  <data name="Learn.Wrong" xml:space="preserve"><value>Not quite – try again.</value></data>
+  <data name="Learn.YourCards" xml:space="preserve"><value>Your cards</value></data>
+  <data name="Learn.blinds.Summary" xml:space="preserve"><value>Forced bets, who pays them and who acts first.</value></data>
+  <data name="Learn.blinds.Title" xml:space="preserve"><value>Blinds &amp; dealer button</value></data>
+  <data name="Learn.blinds.s1" xml:space="preserve"><value>So every hand is worth something, there are two forced bets – the blinds.
+D is the dealer button. To its left the small blind (SB) pays a small bet, the next player the big blind (BB) – usually twice as much.</value></data>
+  <data name="Learn.blinds.s2" xml:space="preserve"><value>After every hand the button moves one seat to the left. That way everyone pays the blinds in turn.</value></data>
+  <data name="Learn.blinds.s3" xml:space="preserve"><value>The button is here. Click the player who pays the big blind.</value></data>
+  <data name="Learn.blinds.s3.Explain" xml:space="preserve"><value>The big blind sits two seats to the left of the button.</value></data>
+  <data name="Learn.blinds.s4" xml:space="preserve"><value>Blinds 10/20. How much do you have to pay at least before the flop to play?</value></data>
+  <data name="Learn.blinds.s4.0" xml:space="preserve"><value>10</value></data>
+  <data name="Learn.blinds.s4.1" xml:space="preserve"><value>20</value></data>
+  <data name="Learn.blinds.s4.2" xml:space="preserve"><value>40</value></data>
+  <data name="Learn.blinds.s4.Explain" xml:space="preserve"><value>To play you have to pay at least the big blind – 20 here.</value></data>
+  <data name="Learn.blinds.s5" xml:space="preserve"><value>Before the flop the player to the left of the big blind starts. The blinds act last – they've already put something in.
+The numbers show the order.</value></data>
+  <data name="Learn.blinds.s6" xml:space="preserve"><value>Who has to act first before the flop here?</value></data>
+  <data name="Learn.blinds.s6.Explain" xml:space="preserve"><value>The seat directly left of the big blind – “under the gun” – starts before the flop. Here that's you!</value></data>
+  <data name="Learn.blinds.s7" xml:space="preserve"><value>Special case heads-up (only two players): the button pays the small blind. It acts first before the flop and last after it.</value></data>
+  <data name="Learn.positions.Summary" xml:space="preserve"><value>Why acting last is an advantage.</value></data>
+  <data name="Learn.positions.Title" xml:space="preserve"><value>Positions</value></data>
+  <data name="Learn.positions.s1" xml:space="preserve"><value>After the flop the first player left of the button always starts. The button acts last.
+Acting last is a big advantage: you see what everyone else does before you decide.</value></data>
+  <data name="Learn.positions.s2" xml:space="preserve"><value>That's why seats are grouped into positions:
+Early – right after the blinds. You need strong hands here.
+Late – just before and on the button. You can play more hands here.
+Blinds – first to act after the flop, a tough spot.</value></data>
+  <data name="Learn.positions.s3" xml:space="preserve"><value>Who acts last after the flop?</value></data>
+  <data name="Learn.positions.s3.Explain" xml:space="preserve"><value>The button – where the D is.</value></data>
+  <data name="Learn.positions.s4" xml:space="preserve"><value>And who acts first after the flop if everyone is still in?</value></data>
+  <data name="Learn.positions.s4.Explain" xml:space="preserve"><value>The small blind to the left of the button starts after the flop.</value></data>
+  <data name="Learn.positions.s5" xml:space="preserve"><value>You're in early position with 7♣ 2♦ – the weakest starting hand. What's usually right?</value></data>
+  <data name="Learn.positions.s5.0" xml:space="preserve"><value>Fold</value></data>
+  <data name="Learn.positions.s5.1" xml:space="preserve"><value>Call</value></data>
+  <data name="Learn.positions.s5.2" xml:space="preserve"><value>Raise</value></data>
+  <data name="Learn.positions.s5.Explain" xml:space="preserve"><value>With weak cards in early position, better fold – many players after you can still raise.</value></data>
+  <data name="Learn.positions.s6" xml:space="preserve"><value>You're on the button and everyone before you folded. You have A♥ K♥. What's a good idea?</value></data>
+  <data name="Learn.positions.s6.0" xml:space="preserve"><value>Raise</value></data>
+  <data name="Learn.positions.s6.1" xml:space="preserve"><value>Fold</value></data>
+  <data name="Learn.positions.s6.2" xml:space="preserve"><value>Just call</value></data>
+  <data name="Learn.positions.s6.Explain" xml:space="preserve"><value>Strong hand and the best position: raise! That builds the pot and puts you in control.</value></data>
+  <data name="Learn.positions.s7" xml:space="preserve"><value>Done – you now know the basics!
+At the practice table you can try everything risk-free. The tips show your chance of winning.</value></data>
+  <data name="Learn.ranking.Summary" xml:space="preserve"><value>Which hand beats which? With exercises to compare.</value></data>
+  <data name="Learn.ranking.Title" xml:space="preserve"><value>Hand rankings</value></data>
+  <data name="Learn.ranking.s1" xml:space="preserve"><value>In Texas Hold'em you get 2 cards of your own. Up to 5 community cards lie in the middle and belong to everyone.
+Your hand is always the best 5 cards out of those 7. The glowing cards show your best hand.</value></data>
+  <data name="Learn.ranking.s2" xml:space="preserve"><value>These are all the hands – from strongest to weakest. The rarer a hand, the more it's worth.
+No need to memorise them right away: in the game you'll always find the list under “🃏 Hands”.</value></data>
+  <data name="Learn.ranking.s3" xml:space="preserve"><value>Who wins? Think about the best 5 cards each player can make with the cards in the middle.</value></data>
+  <data name="Learn.ranking.s4" xml:space="preserve"><value>Straight against flush – which is worth more?</value></data>
+  <data name="Learn.ranking.s5" xml:space="preserve"><value>Both have a pair of aces. What decides now?</value></data>
+  <data name="Learn.ranking.s5.Explain" xml:space="preserve"><value>With the same hand the highest side card – the “kicker” – decides: king beats queen.</value></data>
+  <data name="Learn.ranking.s6" xml:space="preserve"><value>And here? Look closely at the middle.</value></data>
+  <data name="Learn.ranking.s6.Explain" xml:space="preserve"><value>The best hand is entirely in the middle: an ace-high straight. Both play it – the pot is split.</value></data>
+  <data name="Learn.ranking.s7" xml:space="preserve"><value>Last question: which is stronger?</value></data>
+  <data name="Learn.ranking.s7.0" xml:space="preserve"><value>Full house</value></data>
+  <data name="Learn.ranking.s7.1" xml:space="preserve"><value>Flush</value></data>
+  <data name="Learn.ranking.s7.2" xml:space="preserve"><value>Both equally strong</value></data>
+  <data name="Learn.ranking.s7.Explain" xml:space="preserve"><value>A full house beats a flush – it's rarer.</value></data>
+  <data name="Learn.rounds.Summary" xml:space="preserve"><value>Preflop, flop, turn, river – and what you can do in each round.</value></data>
+  <data name="Learn.rounds.Title" xml:space="preserve"><value>Betting rounds</value></data>
+  <data name="Learn.rounds.s1" xml:space="preserve"><value>A hand has up to four betting rounds. Before each round new cards come to the middle.
+Preflop: you only see your 2 cards. The first betting round starts.</value></data>
+  <data name="Learn.rounds.s2" xml:space="preserve"><value>Flop: three community cards at once. Second betting round.
+You only need an eight or a king for a straight.</value></data>
+  <data name="Learn.rounds.s3" xml:space="preserve"><value>Turn: the fourth card. Third betting round.
+The eight arrives – straight!</value></data>
+  <data name="Learn.rounds.s4" xml:space="preserve"><value>River: the fifth and last card. Last betting round.
+Showdown: whoever is still in shows their cards. The best hand wins the pot.</value></data>
+  <data name="Learn.rounds.s5" xml:space="preserve"><value>In every betting round you have these options:
+Check – bet nothing (only if nobody has bet yet).
+Bet – put chips into the pot.
+Call – pay an opponent's bet.
+Raise – bet more than the opponent.
+Fold – give up. Your chips in the pot are gone.</value></data>
+  <data name="Learn.rounds.s6" xml:space="preserve"><value>Nobody has bet in this round yet. What can you NOT do?</value></data>
+  <data name="Learn.rounds.s6.0" xml:space="preserve"><value>Check</value></data>
+  <data name="Learn.rounds.s6.1" xml:space="preserve"><value>Bet</value></data>
+  <data name="Learn.rounds.s6.2" xml:space="preserve"><value>Call</value></data>
+  <data name="Learn.rounds.s6.Explain" xml:space="preserve"><value>You can only call when someone has bet before. Without a bet you can check or bet.</value></data>
+  <data name="Learn.rounds.s7" xml:space="preserve"><value>An opponent bets 40 and you fold. What happens to your chips already in the pot?</value></data>
+  <data name="Learn.rounds.s7.0" xml:space="preserve"><value>They're gone</value></data>
+  <data name="Learn.rounds.s7.1" xml:space="preserve"><value>You get them back</value></data>
+  <data name="Learn.rounds.s7.2" xml:space="preserve"><value>You still have to pay 40</value></data>
+  <data name="Learn.rounds.s7.Explain" xml:space="preserve"><value>What's in the pot belongs to the pot. Folding costs nothing extra – but you can't win the hand any more.</value></data>
+  <data name="Learn.rounds.s8" xml:space="preserve"><value>We play no-limit. How much can you bet at most?</value></data>
+  <data name="Learn.rounds.s8.0" xml:space="preserve"><value>The big blind</value></data>
+  <data name="Learn.rounds.s8.1" xml:space="preserve"><value>As much as is in the pot</value></data>
+  <data name="Learn.rounds.s8.2" xml:space="preserve"><value>All your chips (all-in)</value></data>
+  <data name="Learn.rounds.s8.Explain" xml:space="preserve"><value>No-limit means you can bet everything at any time. But from each opponent you win at most as much as you put in yourself.</value></data>
+  <data name="Lobby.Account" xml:space="preserve"><value>Account</value></data>
+  <data name="Lobby.Blinds" xml:space="preserve"><value>Blinds {0:N0}/{1:N0}</value></data>
+  <data name="Lobby.BuyInButton" xml:space="preserve"><value>Buy in for {0:N0}</value></data>
+  <data name="Lobby.BuyInNoLimit" xml:space="preserve"><value>Buy-in from {0:N0}</value></data>
+  <data name="Lobby.BuyInNote" xml:space="preserve"><value>{0:N0} big blinds · you keep {1:N0} chips</value></data>
+  <data name="Lobby.BuyInRange" xml:space="preserve"><value>Buy-in {0:N0}–{1:N0}</value></data>
+  <data name="Lobby.CashedOutEven" xml:space="preserve"><value>Cashed out: {0:N0} chips – exactly your buy-in.</value></data>
+  <data name="Lobby.CashedOutLoss" xml:space="preserve"><value>Cashed out: {0:N0} chips ({1:N0} less than your buy-in).</value></data>
+  <data name="Lobby.CashedOutProfit" xml:space="preserve"><value>Cashed out: {0:N0} chips – that's {1:N0} more than your buy-in! 🎉</value></data>
+  <data name="Lobby.Chips" xml:space="preserve"><value>{0:N0} chips</value></data>
+  <data name="Lobby.Difficulty" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="Lobby.Free" xml:space="preserve"><value>free</value></data>
+  <data name="Lobby.GuestNote" xml:space="preserve"><value>As a guest nothing is saved and you won't appear on the leaderboard.</value></data>
+  <data name="Lobby.HandRankings" xml:space="preserve"><value>🃏 Hand rankings</value></data>
+  <data name="Lobby.HeadsUp" xml:space="preserve"><value>{0} opponent (heads-up)</value></data>
+  <data name="Lobby.Leaderboard" xml:space="preserve"><value>🏆 Leaderboard</value></data>
+  <data name="Lobby.Learn" xml:space="preserve"><value>🎓 Learn</value></data>
+  <data name="Lobby.LockedFrom" xml:space="preserve"><value>🔒 from {0:N0}</value></data>
+  <data name="Lobby.Login" xml:space="preserve"><value>Log in</value></data>
+  <data name="Lobby.Mode.Blackjack" xml:space="preserve"><value>🂡 Blackjack</value></data>
+  <data name="Lobby.Mode.Cash" xml:space="preserve"><value>💵 Cash game</value></data>
+  <data name="Lobby.Mode.Sng" xml:space="preserve"><value>🏆 Sit &amp; Go</value></data>
+  <data name="Lobby.NameAria" xml:space="preserve"><value>Player name</value></data>
+  <data name="Lobby.NewRun" xml:space="preserve"><value>Busted! Run #{0} starts with {1:N0} chips. Your record stays on the leaderboard.</value></data>
+  <data name="Lobby.NotEnough" xml:space="preserve"><value>You don't have enough chips for this table.</value></data>
+  <data name="Lobby.NothingLost" xml:space="preserve"><value>nothing to lose</value></data>
+  <data name="Lobby.Opponents" xml:space="preserve"><value>Opponents</value></data>
+  <data name="Lobby.OpponentsCount" xml:space="preserve"><value>{0} opponents</value></data>
+  <data name="Lobby.PracticeNote" xml:space="preserve"><value>You get {0:N0} practice chips. Opponents play on “Easy”, your chip count stays untouched.</value></data>
+  <data name="Lobby.Record" xml:space="preserve"><value>Record {0:N0}</value></data>
+  <data name="Lobby.Records" xml:space="preserve"><value>🏆 Records</value></data>
+  <data name="Lobby.Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Lobby.Rename" xml:space="preserve"><value>Change name</value></data>
+  <data name="Lobby.Returned" xml:space="preserve"><value>Your {0:N0} chips from the last table were cashed out.</value></data>
+  <data name="Lobby.Run" xml:space="preserve"><value>Run #{0}</value></data>
+  <data name="Lobby.Shop" xml:space="preserve"><value>🛍️ Shop</value></data>
+  <data name="Lobby.Speed" xml:space="preserve"><value>Speed</value></data>
+  <data name="Lobby.Speed.Fast" xml:space="preserve"><value>🐇 Fast</value></data>
+  <data name="Lobby.Speed.Normal" xml:space="preserve"><value>🐢 Normal</value></data>
+  <data name="Lobby.Speed.Turbo" xml:space="preserve"><value>⚡ Turbo</value></data>
+  <data name="Lobby.SpeedNote" xml:space="preserve"><value>how fast the opponents act</value></data>
+  <data name="Lobby.StartPractice" xml:space="preserve"><value>Start practice table</value></data>
+  <data name="Lobby.Stats" xml:space="preserve"><value>📊 Statistics</value></data>
+  <data name="Lobby.Table" xml:space="preserve"><value>Table</value></data>
+  <data name="Lobby.Tagline" xml:space="preserve"><value>Poker · Blackjack · Roulette · Slots · Video poker</value></data>
+  <data name="Manage.Nav.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Manage.Nav.External" xml:space="preserve"><value>External logins</value></data>
+  <data name="Manage.Nav.Passkeys" xml:space="preserve"><value>Passkeys</value></data>
+  <data name="Manage.Nav.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Manage.Nav.PersonalData" xml:space="preserve"><value>Personal data</value></data>
+  <data name="Manage.Nav.Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Manage.Nav.TwoFactor" xml:space="preserve"><value>Two-factor</value></data>
+  <data name="Manage.Phone" xml:space="preserve"><value>Phone number (optional)</value></data>
+  <data name="Manage.PhoneFailed" xml:space="preserve"><value>Error: Failed to set phone number.</value></data>
+  <data name="Manage.Updated" xml:space="preserve"><value>Your profile has been updated.</value></data>
+  <data name="Manage.Username" xml:space="preserve"><value>Username (email)</value></data>
+  <data name="Mini.Blinds" xml:space="preserve"><value>Blinds</value></data>
+  <data name="Mini.Early" xml:space="preserve"><value>Early</value></data>
+  <data name="Mini.Late" xml:space="preserve"><value>Late</value></data>
+  <data name="Mini.Middle" xml:space="preserve"><value>Middle</value></data>
+  <data name="Mini.Seat" xml:space="preserve"><value>Seat {0}</value></data>
+  <data name="Mini.You" xml:space="preserve"><value>You</value></data>
+  <data name="Name.Chars" xml:space="preserve"><value>Allowed are letters, digits, spaces, - and _.</value></data>
+  <data name="Name.Guest" xml:space="preserve"><value>Log in to save a name.</value></data>
+  <data name="Name.Length" xml:space="preserve"><value>The name must be 3 to {0} characters long.</value></data>
+  <data name="Name.Taken" xml:space="preserve"><value>That name is already taken.</value></data>
+  <data name="Nav.BackToGame" xml:space="preserve"><value>♠ Back to the game</value></data>
+  <data name="Nav.Leaderboard" xml:space="preserve"><value>Leaderboard</value></data>
+  <data name="Nav.Learn" xml:space="preserve"><value>Learn</value></data>
+  <data name="Nav.Play" xml:space="preserve"><value>Play</value></data>
+  <data name="NotFound.Text" xml:space="preserve"><value>This page does not exist.</value></data>
+  <data name="Over.Again" xml:space="preserve"><value>Again</value></data>
+  <data name="Over.BiggestPot" xml:space="preserve"><value>Biggest pot</value></data>
+  <data name="Over.Busted" xml:space="preserve"><value>Busted!</value></data>
+  <data name="Over.Busted.Practice" xml:space="preserve"><value>At the practice table this costs nothing. Just try again!</value></data>
+  <data name="Over.Busted.Text" xml:space="preserve"><value>Your buy-in is gone. You can buy in again in the lobby.</value></data>
+  <data name="Over.CashOutLobby" xml:space="preserve"><value>Cash out &amp; lobby</value></data>
+  <data name="Over.Cleared" xml:space="preserve"><value>You cleaned out the table!</value></data>
+  <data name="Over.Cleared.Text" xml:space="preserve"><value>All opponents are out. You have {0:N0} chips in front of you – take them or challenge new opponents.</value></data>
+  <data name="Over.Hands" xml:space="preserve"><value>Hands</value></data>
+  <data name="Over.NewOpponents" xml:space="preserve"><value>New opponents</value></data>
+  <data name="Over.Peak" xml:space="preserve"><value>Peak stack</value></data>
+  <data name="Over.Won" xml:space="preserve"><value>Won</value></data>
+  <data name="Rank.Ace" xml:space="preserve"><value>Ace</value></data>
+  <data name="Rank.Ace.Plural" xml:space="preserve"><value>Aces</value></data>
+  <data name="Rank.Ace.Symbol" xml:space="preserve"><value>A</value></data>
+  <data name="Rank.Eight" xml:space="preserve"><value>Eight</value></data>
+  <data name="Rank.Eight.Plural" xml:space="preserve"><value>Eights</value></data>
+  <data name="Rank.Five" xml:space="preserve"><value>Five</value></data>
+  <data name="Rank.Five.Plural" xml:space="preserve"><value>Fives</value></data>
+  <data name="Rank.Four" xml:space="preserve"><value>Four</value></data>
+  <data name="Rank.Four.Plural" xml:space="preserve"><value>Fours</value></data>
+  <data name="Rank.Jack" xml:space="preserve"><value>Jack</value></data>
+  <data name="Rank.Jack.Plural" xml:space="preserve"><value>Jacks</value></data>
+  <data name="Rank.Jack.Symbol" xml:space="preserve"><value>J</value></data>
+  <data name="Rank.King" xml:space="preserve"><value>King</value></data>
+  <data name="Rank.King.Plural" xml:space="preserve"><value>Kings</value></data>
+  <data name="Rank.King.Symbol" xml:space="preserve"><value>K</value></data>
+  <data name="Rank.Nine" xml:space="preserve"><value>Nine</value></data>
+  <data name="Rank.Nine.Plural" xml:space="preserve"><value>Nines</value></data>
+  <data name="Rank.Queen" xml:space="preserve"><value>Queen</value></data>
+  <data name="Rank.Queen.Plural" xml:space="preserve"><value>Queens</value></data>
+  <data name="Rank.Queen.Symbol" xml:space="preserve"><value>Q</value></data>
+  <data name="Rank.Seven" xml:space="preserve"><value>Seven</value></data>
+  <data name="Rank.Seven.Plural" xml:space="preserve"><value>Sevens</value></data>
+  <data name="Rank.Six" xml:space="preserve"><value>Six</value></data>
+  <data name="Rank.Six.Plural" xml:space="preserve"><value>Sixes</value></data>
+  <data name="Rank.Ten" xml:space="preserve"><value>Ten</value></data>
+  <data name="Rank.Ten.Plural" xml:space="preserve"><value>Tens</value></data>
+  <data name="Rank.Three" xml:space="preserve"><value>Three</value></data>
+  <data name="Rank.Three.Plural" xml:space="preserve"><value>Threes</value></data>
+  <data name="Rank.Two" xml:space="preserve"><value>Two</value></data>
+  <data name="Rank.Two.Plural" xml:space="preserve"><value>Twos</value></data>
+  <data name="Records.BestPeak" xml:space="preserve"><value>Best chip count</value></data>
+  <data name="Records.BiggestPot" xml:space="preserve"><value>Biggest pot</value></data>
+  <data name="Records.Blackjack" xml:space="preserve"><value>Blackjack</value></data>
+  <data name="Records.BlackjackBest" xml:space="preserve"><value>Biggest blackjack win</value></data>
+  <data name="Records.BlackjackText" xml:space="preserve"><value>{0:N0} rounds · {1:N0} won · {2}× blackjack</value></data>
+  <data name="Records.Busts" xml:space="preserve"><value>Busts</value></data>
+  <data name="Records.Crowns" xml:space="preserve"><value>Crowns</value></data>
+  <data name="Records.Hands" xml:space="preserve"><value>Hands</value></data>
+  <data name="Records.HandsText" xml:space="preserve"><value>{0:N0} played · {1:N0} won ({2} %)</value></data>
+  <data name="Records.Note" xml:space="preserve"><value>The offline version has no shared leaderboard – these are your own best values.</value></data>
+  <data name="Records.Run" xml:space="preserve"><value>Current run</value></data>
+  <data name="Records.RunPeak" xml:space="preserve"><value>peak {0:N0}</value></data>
+  <data name="Records.TablesCleared" xml:space="preserve"><value>Tables cleared</value></data>
+  <data name="Records.Title1" xml:space="preserve"><value>Your </value></data>
+  <data name="Records.Title2" xml:space="preserve"><value>records</value></data>
+  <data name="Records.Total" xml:space="preserve"><value>Chips now</value></data>
+  <data name="Records.Tournaments" xml:space="preserve"><value>Sit &amp; Go</value></data>
+  <data name="Records.TournamentsText" xml:space="preserve"><value>{0} won of {1}</value></data>
+  <data name="Rl.Bet.Corner" xml:space="preserve"><value>Corner (4 numbers, 8 : 1)</value></data>
+  <data name="Rl.Bet.SixLine" xml:space="preserve"><value>Six line (6 numbers, 5 : 1)</value></data>
+  <data name="Rl.Bet.Split" xml:space="preserve"><value>Split (2 numbers, 17 : 1)</value></data>
+  <data name="Rl.Bet.Street" xml:space="preserve"><value>Street (3 numbers, 11 : 1)</value></data>
+  <data name="Rl.Black" xml:space="preserve"><value>Black</value></data>
+  <data name="Rl.Dozen1" xml:space="preserve"><value>1st 12</value></data>
+  <data name="Rl.Dozen2" xml:space="preserve"><value>2nd 12</value></data>
+  <data name="Rl.Dozen3" xml:space="preserve"><value>3rd 12</value></data>
+  <data name="Rl.Even" xml:space="preserve"><value>Even</value></data>
+  <data name="Rl.High" xml:space="preserve"><value>19–36</value></data>
+  <data name="Rl.History" xml:space="preserve"><value>Last numbers</value></data>
+  <data name="Rl.Low" xml:space="preserve"><value>1–18</value></data>
+  <data name="Rl.NoMoreBets" xml:space="preserve"><value>Rien ne va plus – no more bets …</value></data>
+  <data name="Rl.NotEnough" xml:space="preserve"><value>Not enough chips at the table for that.</value></data>
+  <data name="Rl.Odd" xml:space="preserve"><value>Odd</value></data>
+  <data name="Rl.Red" xml:space="preserve"><value>Red</value></data>
+  <data name="Rl.Repeat" xml:space="preserve"><value>Rebet</value></data>
+  <data name="Rl.Result.Even" xml:space="preserve"><value>{0} – break even</value></data>
+  <data name="Rl.Result.Lose" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Rl.Result.Win" xml:space="preserve"><value>{0} – you win!</value></data>
+  <data name="Rl.Spin" xml:space="preserve"><value>Spin · {0:N0}</value></data>
+  <data name="Rl.SpinNo" xml:space="preserve"><value>Spin #{0}</value></data>
+  <data name="Rl.SpotMax" xml:space="preserve"><value>At most {0:N0} per spot.</value></data>
+  <data name="Rl.Stack" xml:space="preserve"><value>at the table</value></data>
+  <data name="Rl.Tip.Best" xml:space="preserve"><value>Best case</value></data>
+  <data name="Rl.Tip.Bets" xml:space="preserve"><value>Bet</value></data>
+  <data name="Rl.Tip.Chance" xml:space="preserve"><value>Win chance</value></data>
+  <data name="Rl.Tip.ChanceText" xml:space="preserve"><value>{0} of 37 numbers ({1})</value></data>
+  <data name="Rl.Tip.Edge" xml:space="preserve"><value>Good to know</value></data>
+  <data name="Rl.Tip.EdgeText" xml:space="preserve"><value>Every bet has the same house edge (2.7 %) – the ball has no memory.</value></data>
+  <data name="Rl.Tip.Hot" xml:space="preserve"><value>History</value></data>
+  <data name="Rl.Tip.HotText" xml:space="preserve"><value>often: {0} · red {1} / black {2}</value></data>
+  <data name="Rl.Tip.HotWait" xml:space="preserve"><value>{0} more spins for a summary</value></data>
+  <data name="Rl.Tip.Spots" xml:space="preserve"><value>on {0} spots</value></data>
+  <data name="Rl.Tips.Title" xml:space="preserve"><value>Tips: win chance of your bets, best case and number history</value></data>
+  <data name="Rl.Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Rl.Zero" xml:space="preserve"><value>Zero</value></data>
+  <data name="Save.Export" xml:space="preserve"><value>Save</value></data>
+  <data name="Save.ExportHint" xml:space="preserve"><value>Download your progress as a file (backup or another device)</value></data>
+  <data name="Save.Exported" xml:space="preserve"><value>Saved as {0}.</value></data>
+  <data name="Save.Import" xml:space="preserve"><value>Load</value></data>
+  <data name="Save.ImportHint" xml:space="preserve"><value>Load progress from a file (replaces the current one)</value></data>
+  <data name="Save.Imported" xml:space="preserve"><value>Progress loaded: {0:N0} chips.</value></data>
+  <data name="Save.Invalid" xml:space="preserve"><value>That is not a valid Chip Royale save file.</value></data>
+  <data name="Save.OnlyLocal" xml:space="preserve"><value>Save files can only be loaded without a server account.</value></data>
+  <data name="Save.Text" xml:space="preserve"><value>No server, no account – your progress is saved in this browser. Back it up as a file now and then.</value></data>
+  <data name="Save.Title" xml:space="preserve"><value>Offline version</value></data>
+  <data name="Seat.You" xml:space="preserve"><value>You</value></data>
+  <data name="Shop.Bought" xml:space="preserve"><value>Bought and equipped: {0}</value></data>
+  <data name="Shop.Buy" xml:space="preserve"><value>Buy · {0} 👑</value></data>
+  <data name="Shop.Chips" xml:space="preserve"><value>chips</value></data>
+  <data name="Shop.Crowns" xml:space="preserve"><value>crowns</value></data>
+  <data name="Shop.Equip" xml:space="preserve"><value>Equip</value></data>
+  <data name="Shop.Equipped" xml:space="preserve"><value>Equipped</value></data>
+  <data name="Shop.Exchange" xml:space="preserve"><value>Exchange chips for crowns</value></data>
+  <data name="Shop.Exchange.Button" xml:space="preserve"><value>Exchange</value></data>
+  <data name="Shop.Exchange.Confirm" xml:space="preserve"><value>Exchange {0:N0} chips for {1:N0} 👑? This can't be undone.</value></data>
+  <data name="Shop.Exchange.None" xml:space="preserve"><value>You can only exchange chips above your starting {0:N0}. Win a few pots first!</value></data>
+  <data name="Shop.Exchange.Rules" xml:space="preserve"><value>{0} chips = 1 crown · only chips above {1:N0} · crowns can't be exchanged back and survive going broke.</value></data>
+  <data name="Shop.Exchange.Yes" xml:space="preserve"><value>Yes, exchange</value></data>
+  <data name="Shop.Exchanged" xml:space="preserve"><value>Exchanged: {0:N0} chips → {1:N0} 👑</value></data>
+  <data name="Shop.GuestNote" xml:space="preserve"><value>As a guest, purchases and crowns are lost when you reload. Log in to keep them.</value></data>
+  <data name="Shop.NoCharm" xml:space="preserve"><value>no lucky charm</value></data>
+  <data name="Shop.PageTitle" xml:space="preserve"><value>Shop – Chip Royale</value></data>
+  <data name="Shop.Tab.Achievements" xml:space="preserve"><value>🏅 Achievements</value></data>
+  <data name="Shop.Tab.Avatar" xml:space="preserve"><value>😎 Avatars</value></data>
+  <data name="Shop.Tab.CardBack" xml:space="preserve"><value>🂠 Card backs</value></data>
+  <data name="Shop.Tab.CardFront" xml:space="preserve"><value>🃏 Decks</value></data>
+  <data name="Shop.Tab.Charm" xml:space="preserve"><value>🍀 Lucky charms</value></data>
+  <data name="Shop.Tab.Chips" xml:space="preserve"><value>🪙 Chips</value></data>
+  <data name="Shop.Tab.Felt" xml:space="preserve"><value>🟩 Felt</value></data>
+  <data name="Shop.Tab.Rail" xml:space="preserve"><value>🪵 Table rail</value></data>
+  <data name="Shop.Tab.Room" xml:space="preserve"><value>🏛️ Room</value></data>
+  <data name="Shop.Title1" xml:space="preserve"><value>Style </value></data>
+  <data name="Shop.Title2" xml:space="preserve"><value>shop</value></data>
+  <data name="Sl.AutoStop" xml:space="preserve"><value>Stop auto ({0})</value></data>
+  <data name="Sl.AutoTitle" xml:space="preserve"><value>10 spins in a row with this bet</value></data>
+  <data name="Sl.Bet" xml:space="preserve"><value>Bet</value></data>
+  <data name="Sl.BigWin" xml:space="preserve"><value>Big win!</value></data>
+  <data name="Sl.Credit" xml:space="preserve"><value>Credit</value></data>
+  <data name="Sl.FreeDone" xml:space="preserve"><value>Free spins over</value></data>
+  <data name="Sl.FreeLeft" xml:space="preserve"><value>{0} free spins left · wins ×2</value></data>
+  <data name="Sl.FreeMore" xml:space="preserve"><value>More free spins!</value></data>
+  <data name="Sl.FreeRunning" xml:space="preserve"><value>Free spins running – {0} left</value></data>
+  <data name="Sl.FreeStart" xml:space="preserve"><value>Free spins!</value></data>
+  <data name="Sl.FreeStartText" xml:space="preserve"><value>{0} free spins · wins ×2</value></data>
+  <data name="Sl.FreeWin" xml:space="preserve"><value>Free spin win</value></data>
+  <data name="Sl.MegaWin" xml:space="preserve"><value>Mega win!</value></data>
+  <data name="Sl.PayNote" xml:space="preserve"><value>Wins in chips at a bet of {0:N0} per spin (10 lines, left to right).</value></data>
+  <data name="Sl.PayRules" xml:space="preserve"><value>🃏 replaces every symbol except ⭐. Stars count anywhere: 3 or more give 10 free spins with double wins, also again. Five 7️⃣ on a line = jackpot.</value></data>
+  <data name="Sl.PayTable" xml:space="preserve"><value>Pay table</value></data>
+  <data name="Sl.Spin" xml:space="preserve"><value>Spin</value></data>
+  <data name="Sl.SpinNo" xml:space="preserve"><value>Spin #{0}</value></data>
+  <data name="Sl.Spinning" xml:space="preserve"><value>The reels are spinning …</value></data>
+  <data name="Sl.Tip.Best" xml:space="preserve"><value>Best spin</value></data>
+  <data name="Sl.Tip.Rtp" xml:space="preserve"><value>Good to know</value></data>
+  <data name="Sl.Tip.RtpText" xml:space="preserve"><value>In the long run the machine pays back about 95 % of the bets – free spins come about every 60 spins.</value></data>
+  <data name="Sl.Tip.Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Sl.Tip.SessionText" xml:space="preserve"><value>{0} spins · {1}</value></data>
+  <data name="Sl.Tips.Title" xml:space="preserve"><value>Tips: session result and return to player</value></data>
+  <data name="Sl.Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Sng.BuyIn" xml:space="preserve"><value>Buy-in {0:N0}</value></data>
+  <data name="Sng.InTheMoney" xml:space="preserve"><value>Place {0} – in the money!</value></data>
+  <data name="Sng.KnockedOut" xml:space="preserve"><value>{0} is knocked out ({1}. place)</value></data>
+  <data name="Sng.LeaveConfirm" xml:space="preserve"><value>Leave the tournament? You finish in your current place; your buy-in of {0:N0} is spent.</value></data>
+  <data name="Sng.Level" xml:space="preserve"><value>Level {0} · {1:N0}/{2:N0}</value></data>
+  <data name="Sng.LevelUp" xml:space="preserve"><value>Blinds go up: {0:N0}/{1:N0}</value></data>
+  <data name="Sng.NoPrize" xml:space="preserve"><value>No prize this time – the {0:N0} buy-in is gone. Next time!</value></data>
+  <data name="Sng.Notice.Out" xml:space="preserve"><value>Sit &amp; Go: knocked out in place {0}.</value></data>
+  <data name="Sng.Notice.Prize" xml:space="preserve"><value>Sit &amp; Go: place {0}, {1:N0} chips prize (profit {2:N0}).</value></data>
+  <data name="Sng.Out" xml:space="preserve"><value>Knocked out in place {0}</value></data>
+  <data name="Sng.Place" xml:space="preserve"><value>Place</value></data>
+  <data name="Sng.PlayersLeft" xml:space="preserve"><value>{0}/{1} players</value></data>
+  <data name="Sng.Prize" xml:space="preserve"><value>You win {0:N0} chips in prize money.</value></data>
+  <data name="Sng.RiseAfterThis" xml:space="preserve"><value>Blinds rise after this hand</value></data>
+  <data name="Sng.RiseIn" xml:space="preserve"><value>Blinds rise in {0} hands</value></data>
+  <data name="Sng.Rules" xml:space="preserve"><value>{0} players, each starts with {1:N0} tournament chips. Blinds rise every {2} hands. Places 1 and 2 win prize money.</value></data>
+  <data name="Sng.Start" xml:space="preserve"><value>Start tournament ({0:N0})</value></data>
+  <data name="Sng.Tier.bronze" xml:space="preserve"><value>Bronze</value></data>
+  <data name="Sng.Tier.gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="Sng.Tier.silver" xml:space="preserve"><value>Silver</value></data>
+  <data name="Sng.Title" xml:space="preserve"><value>Tournament</value></data>
+  <data name="Sng.Won" xml:space="preserve"><value>Tournament won! 🏆</value></data>
+  <data name="Stake.bj-casino" xml:space="preserve"><value>Casino</value></data>
+  <data name="Stake.bj-practice" xml:space="preserve"><value>Practice table</value></data>
+  <data name="Stake.bj-pub" xml:space="preserve"><value>Pub</value></data>
+  <data name="Stake.bj-vip" xml:space="preserve"><value>VIP lounge</value></data>
+  <data name="Stake.casino" xml:space="preserve"><value>Casino</value></data>
+  <data name="Stake.highroller" xml:space="preserve"><value>High roller</value></data>
+  <data name="Stake.practice" xml:space="preserve"><value>Practice table</value></data>
+  <data name="Stake.pub" xml:space="preserve"><value>Pub</value></data>
+  <data name="Stake.roulette-casino" xml:space="preserve"><value>Casino</value></data>
+  <data name="Stake.roulette-practice" xml:space="preserve"><value>Practice table</value></data>
+  <data name="Stake.roulette-pub" xml:space="preserve"><value>Pub</value></data>
+  <data name="Stake.roulette-vip" xml:space="preserve"><value>VIP lounge</value></data>
+  <data name="Stake.slots-casino" xml:space="preserve"><value>Casino</value></data>
+  <data name="Stake.slots-practice" xml:space="preserve"><value>Practice machine</value></data>
+  <data name="Stake.slots-pub" xml:space="preserve"><value>Pub</value></data>
+  <data name="Stake.slots-vip" xml:space="preserve"><value>VIP lounge</value></data>
+  <data name="Stake.sng" xml:space="preserve"><value>Sit &amp; Go</value></data>
+  <data name="Stake.videopoker-casino" xml:space="preserve"><value>Casino</value></data>
+  <data name="Stake.videopoker-practice" xml:space="preserve"><value>Practice machine</value></data>
+  <data name="Stake.videopoker-pub" xml:space="preserve"><value>Pub</value></data>
+  <data name="Stake.videopoker-vip" xml:space="preserve"><value>VIP lounge</value></data>
+  <data name="Stake.vip" xml:space="preserve"><value>VIP lounge</value></data>
+  <data name="Stats.ByRiver" xml:space="preserve"><value>Chance by the river for …</value></data>
+  <data name="Stats.HandRank" xml:space="preserve"><value>Hand</value></data>
+  <data name="Stats.Lose" xml:space="preserve"><value>Lose {0}</value></data>
+  <data name="Stats.NotWorth" xml:space="preserve"><value>✗ too pricey</value></data>
+  <data name="Stats.OddsTitle" xml:space="preserve"><value>Green: win · yellow: split · red: lose</value></data>
+  <data name="Stats.Outs" xml:space="preserve"><value>Outs</value></data>
+  <data name="Stats.OutsBest" xml:space="preserve"><value>up to: {0}</value></data>
+  <data name="Stats.OutsTextFlop" xml:space="preserve"><value>{0} cards improve you · {1} by the river</value></data>
+  <data name="Stats.OutsTextTurn" xml:space="preserve"><value>{0} cards improve you · {1} on the river</value></data>
+  <data name="Stats.PotOdds" xml:space="preserve"><value>Pot odds</value></data>
+  <data name="Stats.PotOddsText" xml:space="preserve"><value>pay {0:N0} → you need {1}</value></data>
+  <data name="Stats.RankOf" xml:space="preserve"><value>Rank {0} of {1}</value></data>
+  <data name="Stats.Starting" xml:space="preserve"><value>Starting hand</value></data>
+  <data name="Stats.StartingRank" xml:space="preserve"><value>No. {0} of {1}</value></data>
+  <data name="Stats.Tie" xml:space="preserve"><value>Split {0}</value></data>
+  <data name="Stats.Top" xml:space="preserve"><value>top {0}</value></data>
+  <data name="Stats.VsMany" xml:space="preserve"><value>vs. {0} opponents</value></data>
+  <data name="Stats.VsOne" xml:space="preserve"><value>vs. {0} opponent</value></data>
+  <data name="Stats.Win" xml:space="preserve"><value>Win {0}</value></data>
+  <data name="Stats.Worth" xml:space="preserve"><value>✓ worth it</value></data>
+  <data name="StatsPage.Achievements" xml:space="preserve"><value>Achievements</value></data>
+  <data name="StatsPage.BiggestPot" xml:space="preserve"><value>Biggest pot</value></data>
+  <data name="StatsPage.BiggestWin" xml:space="preserve"><value>Biggest win</value></data>
+  <data name="StatsPage.Chips" xml:space="preserve"><value>Chips</value></data>
+  <data name="StatsPage.Crowns" xml:space="preserve"><value>Crowns</value></data>
+  <data name="StatsPage.Games" xml:space="preserve"><value>{0} of 5 games tried</value></data>
+  <data name="StatsPage.Hands" xml:space="preserve"><value>Hands</value></data>
+  <data name="StatsPage.HandsWon" xml:space="preserve"><value>Won</value></data>
+  <data name="StatsPage.Hl.bigwin" xml:space="preserve"><value>Big win</value></data>
+  <data name="StatsPage.Hl.freespins" xml:space="preserve"><value>Free spins</value></data>
+  <data name="StatsPage.Hl.jackpot" xml:space="preserve"><value>Jackpot</value></data>
+  <data name="StatsPage.Hl.quads" xml:space="preserve"><value>Four of a kind</value></data>
+  <data name="StatsPage.Hl.royal" xml:space="preserve"><value>Royal flush</value></data>
+  <data name="StatsPage.Hl.straight" xml:space="preserve"><value>Straight up</value></data>
+  <data name="StatsPage.Hl.straightflush" xml:space="preserve"><value>Straight flush</value></data>
+  <data name="StatsPage.Hl.zero" xml:space="preserve"><value>Zero</value></data>
+  <data name="StatsPage.Net" xml:space="preserve"><value>Net</value></data>
+  <data name="StatsPage.NotPlayed" xml:space="preserve"><value>Not played yet – try it in the lobby!</value></data>
+  <data name="StatsPage.PageTitle" xml:space="preserve"><value>Statistics – Chip Royale</value></data>
+  <data name="StatsPage.Peak" xml:space="preserve"><value>Record</value></data>
+  <data name="StatsPage.Rounds" xml:space="preserve"><value>Rounds</value></data>
+  <data name="StatsPage.Runs" xml:space="preserve"><value>Runs</value></data>
+  <data name="StatsPage.RunsText" xml:space="preserve"><value>run #{0} · {1} busts</value></data>
+  <data name="StatsPage.SngText" xml:space="preserve"><value>{0} wins of {1}</value></data>
+  <data name="StatsPage.Streak" xml:space="preserve"><value>Days in a row</value></data>
+  <data name="StatsPage.TablesCleared" xml:space="preserve"><value>Tables cleared</value></data>
+  <data name="StatsPage.Title1" xml:space="preserve"><value>Your </value></data>
+  <data name="StatsPage.Title2" xml:space="preserve"><value>statistics</value></data>
+  <data name="StatsPage.Wagered" xml:space="preserve"><value>Wagered</value></data>
+  <data name="StatsPage.Won" xml:space="preserve"><value>Won</value></data>
+  <data name="Table.And" xml:space="preserve"><value> &amp; </value></data>
+  <data name="Table.AutoPaused" xml:space="preserve"><value>⏸ Paused – continue with space or the button.</value></data>
+  <data name="Table.Bet" xml:space="preserve"><value>Bet {0:N0}</value></data>
+  <data name="Table.Bet.Aria" xml:space="preserve"><value>Bet size</value></data>
+  <data name="Table.Call" xml:space="preserve"><value>Call {0:N0}</value></data>
+  <data name="Table.CallAllIn" xml:space="preserve"><value>All-in {0:N0}</value></data>
+  <data name="Table.CashOut" xml:space="preserve"><value>Cash out</value></data>
+  <data name="Table.Check" xml:space="preserve"><value>Check</value></data>
+  <data name="Table.EveryoneFolded" xml:space="preserve"><value>Everyone else folded</value></data>
+  <data name="Table.Fold" xml:space="preserve"><value>Fold</value></data>
+  <data name="Table.Folded" xml:space="preserve"><value>Folded</value></data>
+  <data name="Table.HandHeader" xml:space="preserve"><value>Hand #{0}</value></data>
+  <data name="Table.Hands" xml:space="preserve"><value>🃏 Hands</value></data>
+  <data name="Table.Key.Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Table.LeaveConfirm" xml:space="preserve"><value>The hand is still running. If you leave now, your {0:N0} chips in the pot are lost. Leave anyway?</value></data>
+  <data name="Table.Lobby" xml:space="preserve"><value>Lobby</value></data>
+  <data name="Table.Log" xml:space="preserve"><value>History</value></data>
+  <data name="Table.LogWin" xml:space="preserve"><value>{0} wins {1:N0}</value></data>
+  <data name="Table.NextHand" xml:space="preserve"><value>Next hand</value></data>
+  <data name="Table.OtherWins" xml:space="preserve"><value>{0} wins {1:N0}</value></data>
+  <data name="Table.OthersWin" xml:space="preserve"><value>{0} win {1:N0}</value></data>
+  <data name="Table.Pot" xml:space="preserve"><value>Pot {0:N0}</value></data>
+  <data name="Table.PracticeSuffix" xml:space="preserve"><value> · doesn't count</value></data>
+  <data name="Table.RaiseTo" xml:space="preserve"><value>Raise to {0:N0}</value></data>
+  <data name="Table.Runout" xml:space="preserve"><value>Everyone is all-in – the cards are being revealed …</value></data>
+  <data name="Table.Sound" xml:space="preserve"><value>Sound</value></data>
+  <data name="Table.Split" xml:space="preserve"><value> (split)</value></data>
+  <data name="Table.Thinking" xml:space="preserve"><value>{0} is thinking …</value></data>
+  <data name="Table.Tips" xml:space="preserve"><value>💡 Tips</value></data>
+  <data name="Table.Tips.Title" xml:space="preserve"><value>Tips &amp; win chance</value></data>
+  <data name="Table.WinChance" xml:space="preserve"><value>Win chance</value></data>
+  <data name="Table.WithHand" xml:space="preserve"><value>with {0}</value></data>
+  <data name="Table.YouWin" xml:space="preserve"><value>You win {0:N0}!{1}</value></data>
+  <data name="Table.YourHand" xml:space="preserve"><value>Your hand</value></data>
+  <data name="Tip.SolidBet" xml:space="preserve"><value>Solid hand – a bet builds the pot.</value></data>
+  <data name="Tip.SolidCall" xml:space="preserve"><value>Solid hand – calling or raising pays off.</value></data>
+  <data name="Tip.Strong" xml:space="preserve"><value>Strong hand – bet big, they'll pay you!</value></data>
+  <data name="Tip.TooExpensive" xml:space="preserve"><value>Rather weak – better fold at this price.</value></data>
+  <data name="Tip.WeakCall" xml:space="preserve"><value>Weak hand – seeing more cheaply is okay.</value></data>
+  <data name="Tip.WeakCheck" xml:space="preserve"><value>Weak hand – just check.</value></data>
+  <data name="Validation.EmailAddress" xml:space="preserve"><value>That is not a valid email address.</value></data>
+  <data name="Validation.PasswordCompare" xml:space="preserve"><value>The passwords do not match.</value></data>
+  <data name="Validation.PasswordLength" xml:space="preserve"><value>The password must be at least {2} characters long.</value></data>
+  <data name="Validation.Required" xml:space="preserve"><value>Please enter {0}.</value></data>
+  <data name="Vp.Deal" xml:space="preserve"><value>Deal</value></data>
+  <data name="Vp.Draw" xml:space="preserve"><value>Draw</value></data>
+  <data name="Vp.Hand.Flush" xml:space="preserve"><value>Flush</value></data>
+  <data name="Vp.Hand.FourOfAKind" xml:space="preserve"><value>Four of a kind</value></data>
+  <data name="Vp.Hand.FullHouse" xml:space="preserve"><value>Full house</value></data>
+  <data name="Vp.Hand.JacksOrBetter" xml:space="preserve"><value>Jacks or better</value></data>
+  <data name="Vp.Hand.Nothing" xml:space="preserve"><value>Nothing</value></data>
+  <data name="Vp.Hand.RoyalFlush" xml:space="preserve"><value>Royal flush</value></data>
+  <data name="Vp.Hand.Straight" xml:space="preserve"><value>Straight</value></data>
+  <data name="Vp.Hand.StraightFlush" xml:space="preserve"><value>Straight flush</value></data>
+  <data name="Vp.Hand.ThreeOfAKind" xml:space="preserve"><value>Three of a kind</value></data>
+  <data name="Vp.Hand.TwoPair" xml:space="preserve"><value>Two pair</value></data>
+  <data name="Vp.HandNo" xml:space="preserve"><value>Game #{0}</value></data>
+  <data name="Vp.Held" xml:space="preserve"><value>HELD</value></data>
+  <data name="Vp.NoWin" xml:space="preserve"><value>No win – next game!</value></data>
+  <data name="Vp.PickHold" xml:space="preserve"><value>Click cards to hold (or 1–5), then draw</value></data>
+  <data name="Vp.PlaceBet" xml:space="preserve"><value>Choose your bet and deal</value></data>
+  <data name="Vp.Tip.Apply" xml:space="preserve"><value>Use the tip (H)</value></data>
+  <data name="Vp.Tip.Hold" xml:space="preserve"><value>Hold</value></data>
+  <data name="Vp.Tip.None" xml:space="preserve"><value>nothing – swap all</value></data>
+  <data name="Vp.Tip.RtpText" xml:space="preserve"><value>Following the tips pays back about 99 % in the long run – almost no house edge.</value></data>
+  <data name="Vp.Tip.SessionText" xml:space="preserve"><value>{0} games · {1}</value></data>
+  <data name="Vp.Tip.Why" xml:space="preserve"><value>Why</value></data>
+  <data name="Vp.Tips.Title" xml:space="preserve"><value>Tips: which cards to hold and why</value></data>
+  <data name="Vp.Why.FourToFlush" xml:space="preserve"><value>four to a flush – 9 of 47 cards hit</value></data>
+  <data name="Vp.Why.FourToOutsideStraight" xml:space="preserve"><value>four in a row, open at both ends – 8 cards make the straight</value></data>
+  <data name="Vp.Why.FourToRoyal" xml:space="preserve"><value>four to a royal flush – the 800 : 1 shot is worth even more than a made straight or flush</value></data>
+  <data name="Vp.Why.FourToStraightFlush" xml:space="preserve"><value>four to a straight flush</value></data>
+  <data name="Vp.Why.HighPair" xml:space="preserve"><value>a pair of jacks or better already pays – draw for more</value></data>
+  <data name="Vp.Why.LowPair" xml:space="preserve"><value>a low pair – better than anything else here</value></data>
+  <data name="Vp.Why.MadeHand" xml:space="preserve"><value>a made winning hand – keep it</value></data>
+  <data name="Vp.Why.Nothing" xml:space="preserve"><value>nothing useful – swap all five</value></data>
+  <data name="Vp.Why.OneHigh" xml:space="preserve"><value>one high card – it can become a paying pair</value></data>
+  <data name="Vp.Why.SuitedTenHigh" xml:space="preserve"><value>ten with a suited high card – a small royal chance</value></data>
+  <data name="Vp.Why.ThreeToRoyal" xml:space="preserve"><value>three to a royal flush</value></data>
+  <data name="Vp.Why.ThreeToStraightFlush" xml:space="preserve"><value>three to a straight flush</value></data>
+  <data name="Vp.Why.TwoHigh" xml:space="preserve"><value>two high cards (the lowest two) – each can become a paying pair</value></data>
+  <data name="Vp.Why.TwoPair" xml:space="preserve"><value>two pair – hoping for a full house</value></data>
+  <data name="Vp.Why.TwoSuitedHigh" xml:space="preserve"><value>two suited high cards – chances for a pair, flush or royal</value></data>
+  <data name="Vp.YouHave" xml:space="preserve"><value>You have: {0} – hold and draw</value></data>
+</root>

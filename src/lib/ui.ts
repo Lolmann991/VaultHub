@@ -35,9 +35,9 @@ if (grid && q && sort) {
   };
   const order = () => {
     const by = sort.value;
-    cards.sort((a, b) => by === 'az' ? a.dataset.title!.localeCompare(b.dataset.title!, document.documentElement.lang)
+    cards.sort((a, b) => a.dataset.example!.localeCompare(b.dataset.example!) || (by === 'az' ? a.dataset.title!.localeCompare(b.dataset.title!, document.documentElement.lang)
       : by === 'added' ? b.dataset.created!.localeCompare(a.dataset.created!)
-      : b.dataset.updated!.localeCompare(a.dataset.updated!));
+      : b.dataset.updated!.localeCompare(a.dataset.updated!)));
     cards.forEach(c => grid.append(c.parentElement!));
   };
   q.addEventListener('input', apply);

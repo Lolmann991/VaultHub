@@ -1,0 +1,43 @@
+{
+  "bauteile": {
+    "Betonfundament 8x8x4 m": 472,
+    "Betonfundament 8x8x1 m": 116,
+    "Gelaender 8 m": 7,
+    "Geruesttreppe 4x4x4 m": 6,
+    "Laufsteg-Ecke 4x4 m": 10,
+    "Laufsteg-Kreuzung 4x4 m": 2,
+    "Betonpfeiler 4x4x4 m": 308,
+    "Leuchtschild 4x0,5 m": 198,
+    "Billboard 16x8 m": 4,
+    "Billboard 8x4 m": 25,
+    "Wandsteckdose Mk2": 51,
+    "Stromkabel": 63,
+    "Priority Power Switch": 5,
+    "Wandstrahler": 7,
+    "Personenfahrstuhl (je 4 m Hoehe)": 1,
+    "Fahrstuhl-Haltestelle": 2
+  },
+  "kosten": {
+    "Cement": 4480,
+    "IronRod": 152,
+    "IronPlate": 810,
+    "QuartzCrystal": 792,
+    "SteelPlateReinforced": 137,
+    "CopperSheet": 208,
+    "CrystalOscillator": 45,
+    "HighSpeedWire": 833,
+    "Cable": 63,
+    "HighSpeedConnector": 10,
+    "SteelPlate": 47,
+    "Silica": 7,
+    "ModularFrame": 4,
+    "Motor": 2
+  },
+  "schalter": [
+    "E0 LAGER SW (Prio 4)",
+    "E0 LAGER SO (Prio 3)",
+    "E0 LAGER NO (Prio 2)",
+    "E0 LAGER NW (Prio 5)",
+    "E0 LICHT (Prio 8)"
+  ]
+}

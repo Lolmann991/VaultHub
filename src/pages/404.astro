@@ -1,10 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import VaultDoor from '../components/VaultDoor.astro';
-import { t, home } from '../lib/i18n';
+import { t, home, url } from '../lib/i18n';
+import { all } from '../lib/data';
+// Apps mit eigenem Router (vault.json: "spa": true): Unteradressen wie /app/shop laden die App.
+const spa = all.filter(p => p.spa).map(p => url(`${p.slug}/`));
 const s = t.de;
 ---
 <Base lang="de" title="404" alt={home('en')} noindex>
+  {spa.length > 0 && <script is:inline define:vars={{ spa }}>
+    const app = spa.find(p => location.pathname.startsWith(p) && location.pathname !== p);
+    if (app) fetch(app).then(r => (r.ok ? r.text() : null)).then(h => { if (h) { document.open(); document.write(h); document.close(); } });
+  </script>}
   <div class="wrap nf hero">
     <div><h1>{s.notFound}</h1><p>{s.notFoundText}</p><p lang="en">{t.en.notFoundText}</p><a class="btn acc" href={home('de')}>{s.back}</a></div>
     <VaultDoor />
