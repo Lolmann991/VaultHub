@@ -26,8 +26,6 @@ npm run import -- https://github.com/Lolmann991/altes-repo
 
 Der Import kopiert den aktuellen Stand ohne Git-Historie und merkt sich Datum und Link des alten Repos in `vault.json`. Mit `--branch <name>` nimmst du einen anderen Branch als den Standard. Danach kannst du das alte Repo archivieren. War dort GitHub Pages aktiv, vorher abschalten, sonst verdeckt die alte Seite die neue unter derselben Adresse.
 
-Die mitgelieferten Beispiele (`hallo-html`, `ts-zaehler`, `py-wuerfel`, `node-uhr`) kannst du einfach löschen.
-
 ## Lokal ansehen
 
 Braucht Node 22.12 oder neuer.
