@@ -1,9 +1,0 @@
-{
-  "name": "ts-zaehler",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "description": "Kleine TypeScript-App mit Vite. Wird bei jedem Push automatisch gebaut.",
-  "scripts": { "dev": "vite", "build": "tsc && vite build" },
-  "devDependencies": { "typescript": "^5.9.0", "vite": "^7.0.0" }
-}
