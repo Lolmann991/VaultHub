@@ -1,0 +1,48 @@
+{
+  "bauteile": {
+    "Betonfundament 8x8x4 m": 812,
+    "Betonwand mit Fenster": 104,
+    "Betonfundament 8x8x1 m": 134,
+    "Gelaender 8 m": 33,
+    "Geruesttreppe 4x4x4 m": 16,
+    "Laufsteg-Ecke 4x4 m": 30,
+    "Laufsteg-Kreuzung 4x4 m": 2,
+    "Betonpfeiler 4x4x4 m": 921,
+    "Leuchtschild 4x0,5 m": 839,
+    "Billboard 16x8 m": 6,
+    "Billboard 8x4 m": 29,
+    "Wandsteckdose Mk2": 84,
+    "Stromkabel": 95,
+    "Priority Power Switch": 6,
+    "Wandstrahler": 6,
+    "M.A.M.": 1,
+    "Craft Bench": 2,
+    "Equipment Workshop": 2,
+    "AWESOME Shop": 1
+  },
+  "kosten": {
+    "Cement": 9335,
+    "Silica": 208,
+    "IronRod": 344,
+    "IronPlate": 3432,
+    "QuartzCrystal": 3356,
+    "SteelPlateReinforced": 171,
+    "CopperSheet": 260,
+    "CrystalOscillator": 59,
+    "HighSpeedWire": 1122,
+    "Cable": 120,
+    "HighSpeedConnector": 12,
+    "SteelPlate": 36,
+    "IronPlateReinforced": 5,
+    "Wire": 45,
+    "IronScrew": 200
+  },
+  "schalter": [
+    "E3 HUB (Prio 1)",
+    "E3 BLUEPRINT DESIGNER (Prio 4)",
+    "E3 WERKSTATT (Prio 2)",
+    "E3 FREIE ZONE (Prio 5)",
+    "E3 LICHT (Prio 8)",
+    "DACH (Prio 6)"
+  ]
+}

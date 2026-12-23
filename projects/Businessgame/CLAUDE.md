@@ -1,0 +1,36 @@
+# Hinweise für KI-Assistenten
+
+- Lies vor jeder Aufgabe `konzept/01-technik.md` (Technik) und `konzept/02-spielfunktionen.md` (Spielinhalt, Meilensteine in Abschnitt 12).
+- Stack: TypeScript (strict), React, Vite, React Three Fiber, Tailwind CSS, Zustand, Vitest, ESLint + Prettier.
+- Spiellogik nur in `src/game/` als reines TypeScript mit Tests, keine Spielregeln in React-Komponenten.
+- Alle Texte über i18n (`src/i18n/`), Spielsprache Deutsch.
+- `docs/` ist der gebaute Stand für GitHub Pages: nie von Hand bearbeiten, nach `npm run build` mit committen.
+- Konzeptdokumente gehören nach `konzept/`, nicht nach `docs/`.
+- Vor jedem Commit: `npm run lint`, `npm run test`, `npm run build`.
+- Geld nur über `book()` / `spend()` aus `src/game/finance.ts` verändern, damit jede Buchung im Monatsbericht landet.
+- Neue regelmäßige Monatsposten (Wartung, Tarife, Zinsen …) in `monthlyItems()` in `src/game/tick.ts` ergänzen.
+- Spielnachrichten über `addMessage()` mit i18n-Schlüssel unter `messages.` anlegen.
+- Im Dev-Server (`npm run dev`) sind die Stores als `window.__stores` erreichbar (für Browser-Tests).
+- Netzlogik in `src/game/network/`; statische Städte kommen als `GameWorld`-Parameter (nicht im Spielstand).
+- Nach jeder Netzänderung `recomputeNetwork()` aufrufen (Abdeckung, Online-Status, Kapazitäten).
+- Vite `base` ist `./` (relativ) – keine absoluten Pfade wie `/bussinessgame/...` im Code verwenden, sondern `import.meta.env.BASE_URL`.
+- Tarif- und Kundenlogik in `src/game/mobile/` (Marktwert, Nachfrage, Kunden je Stadt und Tarif); Tarifwerte in `src/game/data/tariffs.ts`.
+- Zufriedenheit/Kündigungen für beide Sparten in `src/game/customers/` (`satisfaction.ts`, `flow.ts`), Werte in `src/game/data/customers.ts`; Marktpreise je Land über `GameState.market` (`priceIndexFor`), nicht fest im Code.
+- Heiminternet in `src/game/home/` (Tarife, Preise, Nachfrage) und `src/game/network/homeBuild.ts` (Ortsnetz-Ausbau), Werte in `src/game/data/home.ts`.
+- Die Rechenzentrum-Kapazität teilen sich Mobilfunk und Heiminternet: `dataCenterShare()` wird einmal täglich in `updateCustomers()` (`src/game/tick.ts`) aus beiden Sparten berechnet.
+- Spielstände in `src/save/` (Format, Prüfung, Migrationen, IndexedDB), gesteuert von `src/store/saveStore.ts`. Bei jeder Änderung an `GameState`: `SAVE_VERSION` in `src/game/state.ts` erhöhen und in `src/save/migrations.ts` eine Migration von der Vorversion ergänzen (mit Test).
+- `GameState` muss reines JSON bleiben: keine `Infinity`/`NaN`, keine `Map`/`Set`/Klassen, keine Funktionen.
+- Forschung in `src/game/research.ts`, Baum und Kosten in `src/game/data/research.ts`. Erforschte Technik wirkt nur über `network.tech` (`techOf()` in `src/game/network/tech.ts`); Verfügbarkeit nie aus Datenflags lesen, sondern aus `net.tech`.
+- Kredite und Förderung in `src/game/banking/`, Werte in `src/game/data/finance.ts`. Kreditauszahlung/Tilgung nur über die Kategorie `loans` buchen (zählt als Finanzierung, nicht als Einnahme). Förderung wird nach dem Bau über `claimMastSubsidy()`/`claimHomeSubsidy()` ausgezahlt.
+- Regionen in `src/game/regions.ts` (Versorgung, Freischaltung), Werte in `src/game/data/regions.ts`. Ob eine Stadt bebaubar/zählbar ist, nur über `isCityUnlocked(city, state.regions.phase)` prüfen, nie fest gegen `START_STATE_ID`.
+- `src/game/data/countries.generated.ts` und `public/geo/*.json` werden von `npm run geo` erzeugt: nicht von Hand bearbeiten.
+- Partner in `src/game/partners.ts`, Marketing in `src/game/marketing.ts`, Ereignisse und Frequenzauktion in `src/game/events.ts`, Satelliten in `src/game/network/satellites.ts`; Werte jeweils in `src/game/data/`.
+- Nach jeder Änderung an Forschung, Partnerverträgen, Lizenzen oder Ereignis-Faktoren `refreshTech()` aus `src/game/techState.ts` aufrufen. Kosten und Bauzeiten nur über `scaledCost()`/`scaledDays()` mit der Bauart rechnen.
+- `advanceDay()` bekommt immer die Basiswelt (`baseWorld` im Store), nie die gewachsene Welt; das Städtewachstum (`events.growth`) wendet es selbst über `worldWithGrowth()` an.
+- Zufall (Ereignisse, Auktion) nur über `state.rng` (`nextRandom()`), nie `Math.random()`.
+- Auslandsausbau in `src/game/abroad.ts` (Angebot, Auftrag, Fortschritt), die Abdeckung der Fremdnetze in `src/game/network/managed.ts`; Upgrade-Automatik und Automatik-Kosten in `src/game/automation.ts`; Werte in `src/game/data/automation.ts`.
+- Heiminternet-Versorgung einer Stadt immer über `onlineHomeAreas()` bzw. `citySupply()` lesen, nicht direkt aus `net.homes`: Fremdnetze aus dem Auslandsausbau stehen in `derived.managedHomes`.
+- Investoren und Börse in `src/game/equity.ts` (Firmenwert, Anteile, Kurs, Dividende), Sieg und Spielstatistik in `src/game/victory.ts`; Werte in `src/game/data/equity.ts` und `src/game/data/victory.ts`. Geld aus Anteilen nur über die Kategorien `equity`/`dividends` buchen (Finanzierung).
+- Eigene Tarifpreise im Ausland über `localPriceFactor()` aus `src/game/market.ts` skalieren, für die Nachfrage `demandPriceIndex()` statt `priceIndexFor()` nutzen.
+- Balancing-Simulation mit `npm run sim` (`src/sim/balance.sim.ts`, Bot mit echten Städtedaten); nach größeren Wertänderungen laufen lassen und `konzept/03-balancing.md` nachführen. Kundenrechnung rollierend ab `BALANCING.customerCitiesPerDay` Städten: `ctx.day` übergeben.
+- Flächenbau (Kreis: Masten je Stadt, Aufrüsten vorhandener Masten/Ortsnetze, Knoten à 6, Rechenzentren nach Auslastung, Heiminternet-Voreinstellung) in `src/game/network/areaBuild.ts`, Werte in `src/game/data/areaBuild.ts`; neue Bauarten dort mit einplanen.

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChipRoyale.Engine/ChipRoyale.Engine.csproj" />
+    <Project Path="src/ChipRoyale.Shared/ChipRoyale.Shared.csproj" />
+    <Project Path="src/ChipRoyale.Client/ChipRoyale.Client.csproj" />
+    <Project Path="src/ChipRoyale.Server/ChipRoyale.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ChipRoyale.Engine.Tests/ChipRoyale.Engine.Tests.csproj" />
+    <Project Path="tests/ChipRoyale.Client.Tests/ChipRoyale.Client.Tests.csproj" />
+  </Folder>
+</Solution>

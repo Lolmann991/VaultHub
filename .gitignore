@@ -8,3 +8,6 @@ src/data/projects.json
 projects/*/node_modules/
 projects/*/.venv/
 projects/*/__pycache__/
+
+# Wird bei jedem Push frisch gebaut
+projects/Businessgame/docs/

@@ -1,0 +1,21 @@
+{
+  "icon": "computer-tower",
+  "title": "PC-Case-Generator",
+  "description": {
+    "de": "PC-Komponenten in 3D platzieren und als JSON exportieren. Daraus entsteht das Gerüst für ein eigenes Gehäuse.",
+    "en": "Place PC components in 3D and export them as JSON, the starting point for your own case frame."
+  },
+  "tags": [
+    "Werkzeug",
+    "3D",
+    "Three.js"
+  ],
+  "created": "2026-12-19T15:11:39+01:00",
+  "updated": "2026-12-19T17:14:16+01:00",
+  "links": [
+    {
+      "label": "Altes Repo",
+      "url": "https://github.com/Lolmann991/PC-Case-Generator"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "web",
+  "spa": true,
+  "icon": "poker-chip",
+  "pinned": true,
+  "title": "Chip Royale",
+  "description": {
+    "de": "Casino mit Pixel-Art: Poker, Blackjack, Roulette, Slots und Video Poker um Spielchips. Läuft auch ohne Internet.",
+    "en": "Pixel-art casino: poker, blackjack, roulette, slots and video poker for play chips. Works offline too."
+  },
+  "tags": [
+    "Spiel",
+    "C#",
+    "Blazor"
+  ],
+  "build": {
+    "command": "bash vault-build.sh {base}",
+    "output": "publish/wwwroot"
+  },
+  "created": "2026-11-19T19:24:49+01:00",
+  "updated": "2026-11-24T10:59:44+00:00",
+  "links": [
+    {
+      "label": "Altes Repo",
+      "url": "https://github.com/Lolmann991/chip-royale"
+    }
+  ]
+}

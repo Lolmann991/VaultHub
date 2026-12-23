@@ -28,6 +28,16 @@ function branch() {
 }
 
 const repo = repoUrl(), ref = branch();
+
+// Relative Links und Bilder in READMEs zeigen auf die Dateien bei GitHub.
+function md(text, slug) {
+  const html = marked.parse(text);
+  if (!repo) return html;
+  const at = (kind, p) => new URL(p, `${repo}/${kind}/${ref}/projects/${slug}/`).href;
+  return html
+    .replace(/(<a[^>]*\shref=")(?![a-z][a-z0-9+.-]*:|#|\/)([^"]+)/gi, (_, a, p) => a + at('blob', p))
+    .replace(/(<img[^>]*\ssrc=")(?![a-z][a-z0-9+.-]*:|\/)([^"]+)/gi, (_, a, p) => a + at('raw', p));
+}
 const problems = [];
 const list = [];
 
@@ -36,12 +46,16 @@ for (const slug of listProjects()) {
   const bad = checkSlug(slug);
   if (bad) { problems.push(bad); continue; }
 
+  const twin = list.find(p => p.slug.toLowerCase() === slug.toLowerCase());
+  if (twin) { problems.push(`"${slug}" und "${twin.slug}" unterscheiden sich nur in Groß-/Kleinschreibung.`); continue; }
+
   const cfg = readJSON(dir, 'vault.json') ?? {};
   const det = detect(dir, cfg);
   const m = meta(dir, slug, cfg, det);
   const log = gitHistory(dir);
   const created = cfg.created ?? log.at(-1)?.date ?? fsDate(dir);
-  const updated = log[0]?.date ?? fsDate(dir);
+  // Direkt nach einem Import kennt Git nur den Import selbst, dann gilt das Datum aus dem alten Repo.
+  const updated = (log.length <= 1 && cfg.updated) || log[0]?.date || fsDate(dir);
   const status = STATUS.includes(cfg.status) ? cfg.status : 'done';
   const tags = [...new Set([...(cfg.tags ?? []), ...det.tags])];
 
@@ -61,9 +75,11 @@ for (const slug of listProjects()) {
     version: cfg.version ?? det.pkg?.version ?? null,
     created, updated,
     changelog: log.slice(0, 40),
-    readmeHtml: m.readme ? marked.parse(m.readme.replace(/^\s*#\s+.+\n/, '')) : null,
-    changelogHtml: exists(dir, 'CHANGELOG.md') ? marked.parse(read(dir, 'CHANGELOG.md')) : null,
+    readmeHtml: m.readme ? md(m.readme.replace(/^\s*#\s+.+\n/, ''), slug) : null,
+    changelogHtml: exists(dir, 'CHANGELOG.md') ? md(read(dir, 'CHANGELOG.md'), slug) : null,
     build: det.build,
+    root: cfg.root ?? null,
+    spa: !!cfg.spa,
     port: det.port,
     source: repo ? `${repo}/tree/${ref}/projects/${slug}` : null,
     links: cfg.links ?? [],

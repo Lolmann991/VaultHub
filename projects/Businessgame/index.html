@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Bussinessgame – Telekommunikation</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Falls GitHub Pages auf „/ (root)“ statt „/docs“ steht, wird diese Quelldatei ausgeliefert,
+      // die der Browser nicht ausführen kann. Dann zum fertigen Build in docs/ weiterleiten.
+      // (Im Vite-Dev-Server gibt es @vite/client – dort nicht weiterleiten. Im Build fehlt src/main.tsx.)
+      if (
+        document.querySelector('script[src$="src/main.tsx"]') &&
+        !document.querySelector('script[src*="@vite/client"]')
+      ) {
+        location.replace('docs/')
+      }
+    </script>
+  </body>
+</html>

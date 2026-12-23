@@ -1,0 +1,23 @@
+{
+  "icon": "cell-tower",
+  "title": "Businessgame",
+  "description": {
+    "de": "Wirtschaftsspiel rund um Telekommunikation, mit 3D-Globus und Oberfläche im Tablet- und Papier-Look.",
+    "en": "Telecommunications business game with a 3D globe and a tablet and paper look."
+  },
+  "tags": [
+    "Spiel",
+    "3D"
+  ],
+  "build": {
+    "output": "docs"
+  },
+  "created": "2026-12-15T09:22:05+00:00",
+  "updated": "2026-12-17T10:59:29+01:00",
+  "links": [
+    {
+      "label": "Altes Repo",
+      "url": "https://github.com/Lolmann991/Businessgame"
+    }
+  ]
+}

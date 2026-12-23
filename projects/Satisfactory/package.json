@@ -1,0 +1,16 @@
+{
+  "name": "neon-tower-blueprints",
+  "private": true,
+  "type": "commonjs",
+  "description": "Generator fuer die Satisfactory-Blueprints des Neon-Towers",
+  "scripts": {
+    "vorlagen": "node --max-old-space-size=7000 tools/extract-templates.js",
+    "turm": "node tools/turm.js",
+    "pruefen": "node tools/pruefen.js",
+    "uebersicht": "node tools/uebersicht.js",
+    "alles": "node tools/turm.js && node tools/pruefen.js && node tools/uebersicht.js"
+  },
+  "dependencies": {
+    "@etothepii/satisfactory-file-parser": "4.1.2"
+  }
+}

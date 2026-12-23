@@ -1,0 +1,157 @@
+@page "/rangliste"
+@using ChipRoyale.Shared
+@inject GameServer Server
+@inject PlayerService Player
+
+<PageTitle>@L("Board.PageTitle")</PageTitle>
+
+<div class="game-root @Player.ThemeClasses">
+    <div class="board-page">
+        <header class="board-head">
+            <a class="brand" href="">♠ Chip <span>Royale</span></a>
+            <span class="head-tools">
+                <LanguageSwitch />
+                <a class="tool" href="">@L("Board.Back")</a>
+            </span>
+        </header>
+
+        @if (Player.OfflineEdition)
+        {
+            var b = Player.Bankroll;
+            <h1 class="logo small">@L("Records.Title1")<span>@L("Records.Title2")</span></h1>
+            <ol class="leaderboard records">
+                @foreach (var (icon, label, value) in new (string, string, string)[]
+                {
+                    ("🏆", L("Records.BestPeak"), b.BestPeak.ToString("N0")),
+                    ("●", L("Records.Total"), b.Total.ToString("N0")),
+                    ("🔁", L("Records.Run"), $"#{b.Run} · {L("Records.RunPeak", b.RunPeak)}"),
+                    ("🃏", L("Records.Hands"), L("Records.HandsText", b.HandsPlayed, b.HandsWon, b.HandsPlayed == 0 ? 0 : b.HandsWon * 100 / b.HandsPlayed)),
+                    ("💰", L("Records.BiggestPot"), b.BiggestPot.ToString("N0")),
+                    ("🧹", L("Records.TablesCleared"), b.TablesCleared.ToString("N0")),
+                    ("🥇", L("Records.Tournaments"), L("Records.TournamentsText", b.TournamentsWon, b.TournamentsPlayed)),
+                    ("🂡", L("Records.Blackjack"), L("Records.BlackjackText", b.BlackjackRounds, b.BlackjackWon, b.BlackjackNaturals)),
+                    ("💵", L("Records.BlackjackBest"), b.BlackjackBiggestWin.ToString("N0")),
+                    ("💥", L("Records.Busts"), b.Busts.ToString("N0")),
+                    ("👑", L("Records.Crowns"), b.Crowns.ToString("N0")),
+                })
+                {
+                    <li class="lb-row">
+                        <span class="lb-rank">@icon</span>
+                        <span class="lb-name">@label</span>
+                        <span class="lb-main">@value</span>
+                    </li>
+                }
+            </ol>
+            <p class="note center">@L("Records.Note")</p>
+        }
+        else
+        {
+        <h1 class="logo small">@L("Board.Title1")<span>@L("Board.Title2")</span></h1>
+
+        <nav class="tabs">
+            @foreach (var (key, label) in Tabs)
+            {
+                <a class="tab @(Mode == key ? "on" : "")" href="rangliste?sort=@key">@L(label)</a>
+            }
+        </nav>
+
+        @if (!loaded)
+        {
+            <p class="note center">…</p>
+        }
+        else if (offline)
+        {
+            <p class="note highlight center">@L("Board.Offline")</p>
+        }
+        else if (rows.Count == 0)
+        {
+            <p class="note center">@L("Board.Empty")</p>
+        }
+        else
+        {
+            <ol class="leaderboard">
+                @foreach (var row in rows)
+                {
+                    <li class="lb-row @(row.IsMe ? "me" : "") @(row.Rank <= 3 ? $"top{row.Rank}" : "")">
+                        <span class="lb-rank">@(row.Rank switch { 1 => "🥇", 2 => "🥈", 3 => "🥉", _ => row.Rank.ToString() })</span>
+                        <span class="lb-name">@row.Name@(row.IsMe ? L("Board.You") : "")@if (row.DevTools) {<span class="lb-dev" title="@L("Board.DevTools")"> 🛠</span>}</span>
+                        <span class="lb-main">@(Mode is "tische" or "turniere" ? "🏆 " : Mode == "blackjack" ? "🂡 +" : "● ")@Main(row).ToString("N0")</span>
+                        <span class="lb-sub">@Describe(row)</span>
+                    </li>
+                }
+            </ol>
+        }
+
+        @if (me is { } m && !rows.Any(r => r.IsMe))
+        {
+            <p class="note center">@L("Board.YourRank", m.Rank, Main(m))</p>
+        }
+        @if (loaded && !offline && !Player.IsLoggedIn)
+        {
+            <p class="note center"><a href="login">@L("Board.LoginLink")</a>@L("Board.LoginText")</p>
+        }
+        }
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "sort")] public string? Sort { get; set; }
+
+    private static readonly (string Key, string Label)[] Tabs =
+    [
+        ("rekord", "Board.Tab.Record"),
+        ("aktuell", "Board.Tab.Current"),
+        ("tische", "Board.Tab.Tables"),
+        ("turniere", "Board.Tab.Tournaments"),
+        ("blackjack", "Board.Tab.Blackjack"),
+    ];
+
+    private string Mode => Tabs.Any(t => t.Key == Sort) ? Sort! : "rekord";
+    private bool loaded;
+    private bool offline;
+    private IReadOnlyList<LeaderboardEntry> rows = [];
+    private LeaderboardEntry? me;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await Player.LoadAsync();
+        if (Player.OfflineEdition)
+        {
+            loaded = true;
+            return;
+        }
+        loaded = false;
+        try
+        {
+            var response = await Server.GetAsync<LeaderboardResponse>($"{ApiRoutes.Leaderboard}?sort={Mode}");
+            rows = response?.Top ?? [];
+            me = response?.Me;
+            offline = false;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or UnauthorizedAccessException)
+        {
+            offline = true;
+        }
+        loaded = true;
+    }
+
+    private int Main(LeaderboardEntry e) => Mode switch
+    {
+        "aktuell" => e.Total,
+        "tische" => e.TablesCleared,
+        "turniere" => e.TournamentsWon,
+        "blackjack" => e.BlackjackBiggestWin,
+        _ => e.BestPeak,
+    };
+
+    private static string Hands(int n) => n == 1 ? L("Board.Hand") : L("Board.Hands", n);
+
+    private string Describe(LeaderboardEntry e) => Mode switch
+    {
+        "aktuell" => L("Board.Sub.Current", e.Run, e.BestPeak),
+        "tische" => L("Board.Sub.Tables", e.HandsWon, Hands(e.HandsPlayed)),
+        "turniere" => L("Board.Sub.Tournaments", e.TournamentsPlayed),
+        "blackjack" => L("Board.Sub.Blackjack", e.BlackjackRounds, e.BlackjackNaturals),
+        _ => L("Board.Sub.Record", e.Total, Hands(e.HandsPlayed)),
+    };
+}

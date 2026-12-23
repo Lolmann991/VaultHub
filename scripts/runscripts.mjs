@@ -69,8 +69,9 @@ export function runSpec(dir, slug, det, cfg) {
       break;
     }
     case 'dotnet': {
+      const v = read(dir, all.find(f => f.endsWith('.csproj')) ?? '')?.match(/<TargetFramework>net(\d+)\./)?.[1] ?? '10';
       L.need.push(['dotnet', 'Installieren: https://dotnet.microsoft.com/download']);
-      W.need.push(['dotnet', 'Installieren: winget install Microsoft.DotNet.SDK.8']);
+      W.need.push(['dotnet', `Installieren: winget install Microsoft.DotNet.SDK.${v}`]);
       L.run = 'dotnet run'; W.run = 'dotnet run';
       break;
     }

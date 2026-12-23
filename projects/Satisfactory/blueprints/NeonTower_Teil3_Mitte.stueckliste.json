@@ -1,0 +1,49 @@
+{
+  "bauteile": {
+    "Betonfundament 8x8x4 m": 1080,
+    "Betonfundament 8x8x1 m": 234,
+    "Gelaender 8 m": 9,
+    "Betonwand mit Fenster": 72,
+    "Geruesttreppe 4x4x4 m": 24,
+    "Laufsteg-Ecke 4x4 m": 44,
+    "Laufsteg-Kreuzung 4x4 m": 4,
+    "Betonpfeiler 4x4x4 m": 1028,
+    "Leuchtschild 4x0,5 m": 932,
+    "Billboard 8x4 m": 46,
+    "Billboard 16x8 m": 8,
+    "Wandsteckdose Mk2": 110,
+    "Stromkabel": 134,
+    "Priority Power Switch": 10,
+    "Wandstrahler": 14,
+    "Personenfahrstuhl (je 4 m Hoehe)": 1,
+    "Fahrstuhl-Haltestelle": 4
+  },
+  "kosten": {
+    "Cement": 11710,
+    "IronRod": 382,
+    "Silica": 185,
+    "IronPlate": 3800,
+    "QuartzCrystal": 3728,
+    "SteelPlateReinforced": 262,
+    "CopperSheet": 400,
+    "CrystalOscillator": 86,
+    "HighSpeedWire": 1730,
+    "Cable": 134,
+    "HighSpeedConnector": 20,
+    "SteelPlate": 121,
+    "ModularFrame": 8,
+    "Motor": 4
+  },
+  "schalter": [
+    "E1 SÜD-WEST (Prio 3)",
+    "E1 SÜD-OST (Prio 4)",
+    "E1 NORD-OST (Prio 2)",
+    "E1 NORD-WEST (Prio 5)",
+    "E1 LICHT (Prio 8)",
+    "E2 SÜD-WEST (Prio 3)",
+    "E2 SÜD-OST (Prio 4)",
+    "E2 NORD-OST (Prio 2)",
+    "E2 NORD-WEST (Prio 5)",
+    "E2 LICHT (Prio 8)"
+  ]
+}

@@ -1,0 +1,1333 @@
+{
+  "app": {
+    "title": "Bussinessgame",
+    "subtitle": "Telekommunikation"
+  },
+  "hud": {
+    "money": "Kontostand",
+    "date": "Datum",
+    "pause": "Pause",
+    "play": "Weiter",
+    "speed": "Tempo {{speed}}×",
+    "monthNet": "Saldo laufender Monat",
+    "inRed": "Konto im Minus – Insolvenz droht!"
+  },
+  "memo": {
+    "title": "Aktennotiz",
+    "body": "Willkommen in der Geschäftsführung! Unser Startgebiet ist Niedersachsen. Startkapital: {{money}}.",
+    "body2": "Jeden Monat wird abgerechnet. Den Monatsbericht bekommst du hier auf den Tisch, alle Zahlen findest du in der Finanz-App.",
+    "hint": "Leertaste = Pause · 1/2/3/4 = Tempo · Strg+S = Speichern",
+    "close": "Los geht's",
+    "companyName": "Name deiner Firma",
+    "suggest": "Anderen Namen vorschlagen",
+    "unsavedWarning": "Achtung: Nicht gespeicherter Fortschritt des laufenden Spiels geht verloren.",
+    "startNew": "Neues Spiel starten",
+    "back": "Zurück zum Spiel",
+    "continue": "Weiterspielen",
+    "savedAt": "gespeichert am {{time}}",
+    "allSaves": "Alle Spielstände ansehen",
+    "welcomeBack": "Willkommen zurück in der Geschäftsführung!",
+    "orNew": "Oder ein neues Spiel beginnen:"
+  },
+  "info": {
+    "title": "Kartenauskunft",
+    "hint": "Klicke auf ein Land, ein Bundesland oder eine Stadt. Ziehen = drehen, Mausrad = zoomen.",
+    "loading": "Karte wird geladen …",
+    "city": "Stadt",
+    "state": "Bundesland",
+    "country": "Land",
+    "continent": "Kontinent",
+    "population": "Einwohner",
+    "households": "Haushalte",
+    "cities": "Städte ab 10.000 EW",
+    "cityPopulation": "Einwohner in Städten",
+    "largestCity": "Größte Stadt",
+    "unlocked": "Freigeschaltet – hier kannst du bauen",
+    "lockedGermany": "Gesperrt – wird mit Phase 2 (Deutschland) freigeschaltet",
+    "lockedEurope": "Gesperrt – wird mit Phase 3 (Europa) freigeschaltet",
+    "lockedWorld": "Gesperrt – wird mit Phase 4 (Welt) freigeschaltet",
+    "flyTo": "Hinfliegen",
+    "toStart": "Heimat",
+    "mobileCoverage": "Mobilfunk-Abdeckung",
+    "mobileCustomers": "Mobilfunkkunden",
+    "satisfaction": "Zufriedenheit",
+    "utilization": "Auslastung",
+    "problems": "Gründe",
+    "supplied": "Versorgt (Mobilfunk + Internet)",
+    "supplyParts": "Mobilfunk / Internet",
+    "managed": "Auslandsausbau",
+    "abroad": "Auslandsausbau",
+    "abroadDone": "fertig",
+    "abroadPaused": "angehalten",
+    "abroadBuilding": "im Bau",
+    "openAbroad": "Zur Ausland-App"
+  },
+  "continent": {
+    "europe": "Europa",
+    "asia": "Asien",
+    "africa": "Afrika",
+    "northAmerica": "Nordamerika",
+    "southAmerica": "Südamerika",
+    "oceania": "Ozeanien",
+    "antarctica": "Antarktis"
+  },
+  "credits": {
+    "map": "Kartendaten:",
+    "cities": "Städte:"
+  },
+  "report": {
+    "title": "Monatsbericht",
+    "income": "Einnahmen",
+    "expenses": "Ausgaben",
+    "net": "Monatssaldo",
+    "balance": "Kontostand zum Monatsende",
+    "noEntries": "Keine Buchungen",
+    "stampOk": "Geprüft",
+    "stampRed": "Im Minus",
+    "warning": "Achtung: Das Konto ist im {{months}}. Monat in Folge im Minus. Nach {{max}} Monaten droht die Insolvenz!",
+    "file": "Abheften",
+    "pauseOnReport": "Spiel bei Monatsbericht anhalten",
+    "showReports": "Monatsbericht anzeigen",
+    "customers": "Mobilfunkkunden",
+    "satisfaction": "Zufriedenheit",
+    "homeCustomers": "Internetkunden",
+    "operating": "Betriebsergebnis"
+  },
+  "category": {
+    "mobileTariffs": "Mobilfunktarife",
+    "homeTariffs": "Internettarife",
+    "subsidies": "Fördermittel",
+    "construction": "Bau",
+    "maintenance": "Wartung & Betrieb",
+    "administration": "Verwaltung & Personal",
+    "marketing": "Marketing",
+    "research": "Forschung",
+    "interest": "Zinsen & Gebühren",
+    "lineRental": "Leitungsmiete",
+    "customerService": "Kundenservice",
+    "loans": "Kredite (Auszahlung/Tilgung)",
+    "partners": "Partnerverträge",
+    "licenses": "Lizenzen",
+    "abroad": "Auslandsausbau",
+    "automation": "Upgrade-Automatik",
+    "equity": "Anteilsverkauf / Rückkauf",
+    "dividends": "Dividenden"
+  },
+  "apps": {
+    "network": "Netzausbau",
+    "tariffs": "Tarife",
+    "finance": "Finanzen",
+    "customers": "Kunden",
+    "marketing": "Marketing",
+    "research": "Forschung",
+    "partners": "Partner",
+    "abroad": "Ausland",
+    "messages": "Nachrichten",
+    "locked": "Folgt in Meilenstein {{milestone}}",
+    "close": "Schließen",
+    "saves": "Spielstände"
+  },
+  "finance": {
+    "balance": "Kontostand",
+    "currentMonth": "Laufender Monat",
+    "history": "Verlauf (letzte 12 Monate)",
+    "noHistory": "Noch kein Monat abgeschlossen.",
+    "reports": "Monatsberichte",
+    "open": "Ansehen",
+    "legendIncome": "Einnahmen",
+    "legendExpenses": "Ausgaben",
+    "legendBalance": "Kontostand",
+    "redWarning": "Konto im Minus seit {{months}} von {{max}} Monaten",
+    "debt": "Restschuld aus Krediten: {{money}}",
+    "tab": {
+      "overview": "Übersicht",
+      "loans": "Kredite",
+      "subsidies": "Förderung",
+      "stock": "Börse"
+    }
+  },
+  "messagesApp": {
+    "empty": "Noch keine Nachrichten.",
+    "markRead": "Alle gelesen"
+  },
+  "messages": {
+    "monthClosed": "Monatsabschluss {{monthName}}: Saldo {{netText}}.",
+    "inRed": "Konto im Minus ({{months}}/{{max}} Monate). Bei {{max}} Monaten in Folge droht die Insolvenz.",
+    "bankrupt": "Insolvenz! Das Unternehmen ist zahlungsunfähig.",
+    "test": "Test",
+    "buildDone": "{{entityName}} fertiggestellt.",
+    "overloaded": "Netz überlastet: {{count}} Stadt/Städte über der Kapazität, am stärksten {{city}} ({{percent}} %). Baue weitere Masten oder Rechenzentren.",
+    "unhappy": "Kunden unzufrieden ({{percent}} %). Hauptgrund: {{reasonText}}.",
+    "homeDone": "Ortsnetz {{city}} fertig. Mit Kabel angeschlossen gewinnt es Internetkunden.",
+    "homeUpgradeDone": "Ortsnetz {{city}} aufgerüstet: {{techName}}, {{percent}} % der Haushalte.",
+    "dataCenterUpgradeDone": "Rechenzentrum auf Stufe {{level}} ausgebaut.",
+    "dataCenterFull": "Rechenzentren voll ausgelastet ({{percent}} %). Das Netz wird langsamer – Rechenzentrum ausbauen oder ein weiteres bauen.",
+    "researchDone": "Forschung abgeschlossen: {{researchName}}.",
+    "mastUpgradeDone": "Mast auf {{generation}} aufgerüstet.",
+    "loanTaken": "Kredit über {{amountText}} aufgenommen ({{months}} Monate Laufzeit).",
+    "loanPaidOff": "Kredit über {{amountText}} vollständig zurückgezahlt.",
+    "grantApproved": "{{programName}} für {{city}} bewilligt. Jetzt dort bauen, um die Förderung zu erhalten.",
+    "grantRejected": "{{programName}} für {{city}} abgelehnt: {{rejectionText}}",
+    "grantExpired": "Förderbescheid für {{city}} ({{programName}}) ist verfallen.",
+    "subsidyPaid": "{{programName}}: {{amountText}} für {{city}} ausgezahlt.",
+    "regionUnlocked": "Neue Region freigeschaltet: {{phaseName}}! Du darfst jetzt dort bauen.",
+    "satelliteLaunched": "Raketenstart geglückt: {{modelName}} ist im Orbit.",
+    "partnerSigned": "Partnervertrag mit {{partnerName}} unterschrieben.",
+    "partnerCancelled": "Vertrag mit {{partnerName}} gekündigt.",
+    "campaignEnded": "Kampagne beendet: {{campaignName}} in {{areaName}}.",
+    "events": {
+      "cityGrowth": "Neubaugebiet in {{city}}: Die Stadt wächst um {{percent}} %.",
+      "ruralExodus": "Landflucht in {{areaName}}: {{count}} kleine Städte verlieren {{percent}} % ihrer Einwohner.",
+      "priceWar": "Die Konkurrenz senkt die Preise in {{countryName}}: Der Marktpreis fällt um {{percent}} %.",
+      "priceRise": "Die Konkurrenz erhöht die Preise in {{countryName}}: Der Marktpreis steigt um {{percent}} %.",
+      "energyPrices": "Strompreise steigen: Wartung und Strom kosten {{days}} Tage lang {{percent}} % mehr.",
+      "streamingBoom": "Streaming-Boom: Die Nachfrage nach Anschlüssen steigt {{days}} Tage lang um {{percent}} %.",
+      "recession": "Wirtschaftskrise: Die Nachfrage sinkt {{days}} Tage lang um {{percent}} %, die Marktpreise in Deutschland fallen.",
+      "subsidyProgram": "Neues Förderprogramm: in diesem Jahr zusätzlich {{broadbandText}} für Breitband und {{mobileText}} für Mobilfunk.",
+      "permitBacklog": "Neue Auflagen: Genehmigungen dauern länger, alle Bauzeiten {{days}} Tage lang +{{percent}} %.",
+      "modifierEnded": "Ereignis ausgelaufen: „{{modifierName}}“ wirkt nicht mehr.",
+      "auctionAnnounced": "Frequenzauktion für 5G angekündigt: Gebote in den nächsten {{days}} Tagen.",
+      "auctionResult": {
+        "won": "Zuschlag! Die 5G-Frequenzlizenz gehört dir ({{amountText}}). 5G-Masten können jetzt gebaut werden.",
+        "lost": "Frequenzauktion verloren: Ein anderer Anbieter hat mehr geboten. Die nächste Runde kommt in einem halben Jahr.",
+        "skipped": "Frequenzauktion ohne dein Gebot beendet. Die nächste Runde kommt in einem halben Jahr."
+      }
+    },
+    "abroadStarted": "Auslandsausbau in {{countryName}} beauftragt: Fertig in etwa {{months}} Monaten.",
+    "abroadDone": "Auslandsausbau abgeschlossen: {{countryName}} ist versorgt und bringt Kunden.",
+    "abroadPaused": "Auslandsausbau in {{countryName}} angehalten.",
+    "abroadResumed": "Auslandsausbau in {{countryName}} geht weiter.",
+    "autoUpgradeMonth": "Upgrade-Automatik im Vormonat: {{masts}} Masten und {{homes}} Ortsnetze beauftragt, {{amountText}} ausgegeben.",
+    "investorJoined": "{{investorName}} steigt mit {{percent}} % ein: {{amountText}} frisches Kapital.",
+    "ipoDone": "Börsengang geglückt! Die Aktie ist notiert, {{amountText}} fließen in die Kasse.",
+    "capitalIncrease": "Kapitalerhöhung abgeschlossen: {{amountText}} frisches Kapital.",
+    "buyback": "Aktien zurückgekauft für {{amountText}}. Dein Anteil steigt.",
+    "victory": "Geschafft! Die ganze Welt ist versorgt. Das Spiel geht als Endlosspiel weiter."
+  },
+  "gameOver": {
+    "title": "Insolvenzbescheid",
+    "body": "Das Konto war {{months}} Monate in Folge im Minus. Das Unternehmen ist zahlungsunfähig und wird abgewickelt.",
+    "stats": "Durchgehalten bis {{date}} · {{months}} Monate",
+    "stamp": "Insolvent",
+    "newGame": "Neues Spiel"
+  },
+  "entity": {
+    "mast": "Funkmast",
+    "node": "Umleitknoten",
+    "dataCenter": "Rechenzentrum",
+    "cable": "Kabel",
+    "home": "Ortsnetz",
+    "satellite": "Satellit"
+  },
+  "tool": {
+    "mast": "Funkmast",
+    "node": "Umleitknoten",
+    "dataCenter": "Rechenzentrum",
+    "cable": "Kabel ziehen",
+    "satellite": "Satellit",
+    "area": "Flächenbau"
+  },
+  "toolHint": {
+    "place": "{{entity}} platzieren ({{cost}}): Klick auf die Karte in Niedersachsen",
+    "cableFrom": "Kabel: Klicke auf einen Mast, ein Ortsnetz oder einen Umleitknoten",
+    "cableTo": "Kabel von {{from}}: Klicke auf das Ziel · ca. {{km}} km · {{cost}}",
+    "cancel": "Esc / Rechtsklick = abbrechen",
+    "satellite": "{{model}} starten ({{cost}}): Mittelpunkt der Ausleuchtzone anklicken – auch über dem Meer",
+    "area": "Flächenbau {{radius}} km: {{cities}} Städte · {{masts}} neue Masten · {{upgrades}} Masten aufrüsten · {{nodes}} Knoten · {{dataCenters}} neue Rechenzentren · {{homes}} Ortsnetze · Klick = bauen für",
+    "areaNoHover": "Flächenbau {{radius}} km: Kreis auf die Karte setzen",
+    "areaTruncated": "nur die {{max}} größten Städte"
+  },
+  "buildError": {
+    "noMoney": "Nicht genug Geld.",
+    "notFound": "Anlage nicht gefunden.",
+    "invalidCable": "Kabel gehen von Mast oder Ortsnetz zu einem Umleitknoten, von Umleitknoten zu einem Rechenzentrum oder vom Ortsnetz direkt zum Rechenzentrum.",
+    "duplicateCable": "Diese Verbindung gibt es schon.",
+    "mastHasUplink": "Dieser Mast ist schon an einen Umleitknoten angeschlossen.",
+    "nodeHasUplink": "Dieser Umleitknoten ist schon an ein Rechenzentrum angeschlossen.",
+    "nodeFull": "Dieser Umleitknoten ist voll ({{max}} Anschlüsse).",
+    "outsideRegion": "Hier darfst du noch nicht bauen. Versorge zuerst deine aktuelle Region (Netzausbau-App).",
+    "needEntity": "Klicke für ein Kabel auf einen Mast, ein Ortsnetz, einen Umleitknoten oder ein Rechenzentrum.",
+    "homeHasUplink": "Dieses Ortsnetz ist schon angeschlossen.",
+    "maxLevel": "Höchste Ausbaustufe erreicht. Für mehr Kapazität ein weiteres Rechenzentrum bauen.",
+    "stillBuilding": "Die Anlage ist noch im Bau.",
+    "upgradeRunning": "Es läuft schon ein Ausbau.",
+    "alreadyBuilt": "Diese Stadt hat schon ein Ortsnetz.",
+    "notAnUpgrade": "Das wäre kein Fortschritt: bessere Technik oder höheren Ausbaugrad wählen.",
+    "needsResearch": "Diese Technik ist noch nicht erforscht. Starte sie in der Forschungs-App.",
+    "needsLicense": "Für diese Generation fehlt die Frequenzlizenz (Frequenzauktion).",
+    "needsDataCenter": "Satelliten brauchen ein fertiges Rechenzentrum als Bodenstation.",
+    "nothingToBuild": "Hier gibt es nichts mehr zu bauen."
+  },
+  "linkStatus": {
+    "building": "Im Bau – noch {{days}} Tage",
+    "online": "Online – verbunden mit dem Rechenzentrum",
+    "noCable": "Offline – kein Kabel zu einem Umleitknoten",
+    "cableBuilding": "Offline – Kabel ist noch im Bau",
+    "nodeBuilding": "Offline – Umleitknoten ist noch im Bau",
+    "nodeNoUplink": "Offline – Umleitknoten hat kein Kabel zum Rechenzentrum",
+    "dataCenterBuilding": "Offline – Rechenzentrum ist noch im Bau",
+    "noGroundStation": "Keine Bodenstation: Es braucht mindestens ein fertiges Rechenzentrum.",
+    "launching": "Raketenstart in {{days}} Tagen"
+  },
+  "entityInfo": {
+    "generation": "Technik",
+    "radius": "Funkradius",
+    "capacity": "Kapazität (Kunden)",
+    "people": "Einwohner im Funkbereich",
+    "maintenance": "Wartung pro Monat",
+    "connectedMasts": "Angeschlossene Masten",
+    "customers": "Kunden / Kapazität",
+    "level": "Ausbaustufe",
+    "demolish": "Abreißen",
+    "confirmDemolish": "Wirklich abreißen? (keine Erstattung)",
+    "connectedLinks": "Angeschlossen (Masten/Ortsnetze)",
+    "ports": "Ports (Kunden)",
+    "allCustomers": "Kunden aller Rechenzentren / Kapazität",
+    "upgradeRunning": "Ausbau auf Stufe {{level}} läuft – noch {{days}} Tage",
+    "upgradeTo": "Stufe {{level}}: {{capacity}} Ports",
+    "upgrade": "Ausbauen",
+    "levelNeedsResearch": "Stufe {{level}} ist noch nicht erforscht – siehe Forschungs-App.",
+    "satelliteModel": "Modell",
+    "satelliteRadius": "Ausleuchtzone (Radius)",
+    "satelliteCapacity": "Kapazität",
+    "satelliteCapacityValue": "{{customers}} Kunden · Tempo wie {{generation}}",
+    "satelliteZone": "In der Zone",
+    "satelliteZoneValue": "{{cities}} Städte · {{people}} EW",
+    "decommission": "Abschalten"
+  },
+  "network": {
+    "build": "Bauen",
+    "toolHelp": "Werkzeug wählen, dann auf die Karte klicken. Kabel: erst Mast, Ortsnetz oder Knoten anklicken, dann das Ziel.",
+    "guide": "Erste Schritte",
+    "step1": "Rechenzentrum in Niedersachsen bauen",
+    "step2": "Umleitknoten in der Nähe einer Stadt bauen",
+    "step3": "Funkmast in eine Stadt setzen",
+    "step4": "Kabel ziehen: Mast → Knoten und Knoten → Rechenzentrum",
+    "step5": "Bau abwarten: Der Mast geht online und gewinnt Kunden",
+    "overview": "Netz",
+    "masts": "Funkmasten",
+    "online": "online",
+    "offlineMasts": "Masten offline",
+    "nodes": "Umleitknoten",
+    "dataCenters": "Rechenzentren",
+    "cableKm": "Kabel",
+    "reachable": "Einwohner im Funkbereich",
+    "customers": "Mobilfunkkunden",
+    "capacity": "Kapazität Masten / Rechenzentren",
+    "capacityHint": "Masten und Rechenzentren nehmen bis etwa 105 % ihrer Kapazität Kunden an. Ab 95 % Auslastung wird das Netz langsamer und die Kunden werden unzufrieden.",
+    "tariff": "Tarife & Kosten",
+    "estRevenue": "Einnahmen pro Monat (Schätzung)",
+    "maintenance": "Wartung pro Monat",
+    "activeTariffs": "Aktive Mobilfunktarife",
+    "openTariffs": "Tarife verwalten",
+    "home": "Heiminternet",
+    "homeAreas": "Ortsnetze",
+    "offlineHomes": "Ortsnetze offline",
+    "households": "Angeschlossene Haushalte",
+    "homeCustomers": "Internetkunden",
+    "homeHelp": "Stadt anklicken → Heiminternet ausbauen, dann Kabel vom Ortsnetz zu einem Umleitknoten oder Rechenzentrum ziehen.",
+    "activeHomeTariffs": "Aktive Internettarife",
+    "mastGeneration": "Generation",
+    "mastSpec": "{{radius}} km Reichweite, {{capacity}} Kunden",
+    "mastLocked": "Noch nicht erforscht – siehe Forschungs-App",
+    "needsLicense": "{{generations}} ist erforscht, aber ohne Frequenzlizenz nicht baubar. Die Lizenz gibt es in der Frequenzauktion.",
+    "openAuction": "Zur Frequenzauktion →",
+    "mastNoLicense": "Frequenzlizenz fehlt",
+    "satellites": "Satelliten",
+    "satelliteSpec": "Ausleuchtzone {{radius}} km · {{capacity}} Kunden · Tempo wie {{generation}}",
+    "satellitesInOrbit": "Im Orbit",
+    "satelliteSurface": "Erdoberfläche ausgeleuchtet",
+    "satelliteSurfaceHint": "Anteil der ganzen Erdoberfläche (mit Meeren), den mindestens ein Satellit erreicht",
+    "satelliteHelp": "Satellit wählen, dann den Mittelpunkt der Ausleuchtzone auf dem Globus anklicken – auch über dem Meer. Satelliten versorgen nur Einwohner, die kein Mast erreicht, haben wenig Kapazität und brauchen ein fertiges Rechenzentrum als Bodenstation."
+  },
+  "tariffs": {
+    "summary": "{{count}} von {{max}} Tarifen aktiv",
+    "revenue": "Einnahmen pro Monat (Schätzung)",
+    "new": "Neuer Tarif",
+    "retired": "eingestellt",
+    "vsMarket": "Marktwert {{value}}",
+    "customers": "Kunden",
+    "share": "Anteil",
+    "edit": "Bearbeiten",
+    "reactivate": "Wieder anbieten",
+    "retire": "Einstellen (keine Neukunden)",
+    "delete": "Löschen (nur ohne Kunden)",
+    "help": "Kunden wählen zwischen deinen aktiven Tarifen und der Konkurrenz. Leistung zählt nur bis zur Netzgeneration, die dein Netz bietet (aktuell {{gen}}). Eingestellte Tarife behalten ihre Kunden, werben aber keine neuen.",
+    "kind": {
+      "contract": "Vertrag",
+      "prepaid": "Prepaid"
+    },
+    "unlimitedData": "Daten unbegrenzt",
+    "minutes": "{{n}} Min.",
+    "minutesFlat": "Telefon-Flat",
+    "sms": "{{n}} SMS",
+    "smsFlat": "SMS-Flat",
+    "upTo": "bis {{gen}}",
+    "term": "{{n}} Mon.",
+    "noTerm": "ohne Laufzeit",
+    "regional": {
+      "title": "Preise nach Kaufkraft",
+      "on": "Im Ausland gilt der Tarifpreis × Kaufkraft des Landes (z. B. Frankreich {{fr}}, Indien {{in}} des deutschen Preises). So bleiben die Tarife überall gleich attraktiv.",
+      "off": "Überall gilt derselbe Preis wie in Deutschland. In ärmeren Ländern ist er dann kaum bezahlbar."
+    }
+  },
+  "tariffError": {
+    "nameEmpty": "Bitte gib dem Tarif einen Namen.",
+    "nameTooLong": "Der Name ist zu lang.",
+    "priceInvalid": "Der Preis muss zwischen 0 und 200 € liegen.",
+    "tooMany": "Höchstens {{max}} Tarife können gleichzeitig aktiv sein.",
+    "notFound": "Diesen Tarif gibt es nicht mehr.",
+    "hasCustomers": "Tarife mit Kunden können nicht gelöscht werden – stelle ihn zuerst ein.",
+    "feeInvalid": "Gebühren und Rabatt liegen außerhalb der erlaubten Grenzen.",
+    "speedInvalid": "Diese Geschwindigkeit gibt es nicht."
+  },
+  "tariffEditor": {
+    "back": "Zurück zur Übersicht",
+    "newTitle": "Neuen Tarif erstellen",
+    "editTitle": "Tarif bearbeiten",
+    "name": "Name",
+    "namePlaceholder": "z. B. Smart M",
+    "kind": "Art",
+    "price": "Grundgebühr",
+    "pricePrepaid": "Monatliches Paket",
+    "month": "Monat",
+    "useMarket": "Marktwert übernehmen ({{value}})",
+    "data": "Datenvolumen",
+    "minutes": "Freiminuten",
+    "sms": "Frei-SMS",
+    "flat": "Flat",
+    "generation": "Maximale Netzgeneration",
+    "term": "Mindestlaufzeit",
+    "analysis": "Marktanalyse (dein Netz: {{gen}})",
+    "marketValue": "Marktwert",
+    "priceVsMarket": "Preis im Vergleich zum Markt",
+    "attraction": "Attraktivität",
+    "share": "Erwarteter Anteil deiner Kunden",
+    "adoption": "Marktanteil in versorgten Städten",
+    "tipData2G": "Im 2G-Netz ist mobiles Internet sehr langsam – großes Datenvolumen ist den Kunden kaum etwas wert.",
+    "tipGeneration": "{{gen}} ist noch nicht erforscht – bis dahin gilt die beste Generation deines Netzes.",
+    "tipExpensive": "Deutlich teurer als der Markt: Kaum Neukunden, Bestandskunden kündigen schneller.",
+    "tipCheap": "Deutlich günstiger als der Markt: viele Kunden, aber wenig Einnahmen pro Kunde.",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "create": "Tarif anbieten",
+    "created": "Tarif „{{name}}“ wird jetzt angeboten.",
+    "saved": "Tarif „{{name}}“ gespeichert.",
+    "note": "Prepaid lockt mehr Kunden ohne Laufzeit, bringt aber nur 75 % der Einnahmen. Lange Laufzeiten senken die Kündigungen. Änderungen gelten sofort auch für Bestandskunden.",
+    "satisfaction": "Erwartete Zufriedenheit (ohne Überlastung)"
+  },
+  "customers": {
+    "total": "Kunden",
+    "satisfaction": "Zufriedenheit",
+    "satisfactionShort": "Zufr.",
+    "image": "Image",
+    "imageHint": "Das Image folgt langsam der Zufriedenheit deiner Kunden (Mundpropaganda) und bringt mehr oder weniger Neukunden. Marketing kommt später.",
+    "thisMonth": "Diesen Monat",
+    "breakdown": "Zufriedenheit im Detail",
+    "breakdownHelp": "Preis zählt 45 %, Netz (Technik × Auslastung) 40 %, Image 15 %. Unzufriedene Kunden kündigen öfter – lange Laufzeiten bremsen das.",
+    "churn": "Kündigungen diesen Monat",
+    "noChurn": "Noch keine Kündigungen in diesem Monat.",
+    "switched": "Wechsel zwischen deinen Tarifen",
+    "cities": "Städte ({{count}})",
+    "noCities": "Noch keine versorgten Städte. Baue zuerst ein Netz in der Netzausbau-App.",
+    "load": "Last",
+    "showAll": "{{count}} weitere anzeigen",
+    "market": "Marktpreise der Konkurrenz ({{country}})",
+    "onYourNet": "in deinem {{gen}}-Netz wert: {{price}}",
+    "marketHelp": "Die Konkurrenz hat überall ein volles Netz. Für deine Kunden zählt aber dein Netz: Viel Datenvolumen ist im 2G-Netz wenig wert. Preisniveau: {{index}}.",
+    "history": "Verlauf",
+    "month": "Monat",
+    "gained": "Neu",
+    "lost": "Gekündigt",
+    "homeOffer": "{{speed}} Mbit/s mit Telefon-Flat",
+    "noHomeCities": "Noch keine Ortsnetze online. Stadt anklicken → Heiminternet ausbauen.",
+    "homeMarketHelp": "Monatspreis der Konkurrenz inklusive Router. Deine Kunden vergleichen mit dem, was ihre Leitung schafft. Preisniveau: {{index}}."
+  },
+  "problem": {
+    "none": "Keine Probleme",
+    "price": "Zu teuer",
+    "speed": "Internet zu langsam",
+    "congestion": "Netz überlastet",
+    "image": "Schlechtes Image"
+  },
+  "problemFactor": {
+    "price": "Preis",
+    "speed": "Technik",
+    "congestion": "Auslastung",
+    "image": "Image"
+  },
+  "churnReason": {
+    "price": "Zu teuer",
+    "speed": "Internet zu langsam",
+    "congestion": "Netz überlastet",
+    "image": "Schlechtes Image",
+    "noService": "Kein Netz mehr",
+    "other": "Sonstiges (Umzug, Konkurrenz)"
+  },
+  "mapView": {
+    "title": "Globus-Ansicht",
+    "coverage": "Abdeckung",
+    "satisfaction": "Zufriedenheit",
+    "load": "Auslastung",
+    "legend": {
+      "satisfaction": {
+        "good": "ab 75 %",
+        "ok": "50–75 %",
+        "bad": "unter 50 %"
+      },
+      "load": {
+        "good": "bis 80 %",
+        "ok": "80–95 %",
+        "bad": "über 95 %"
+      },
+      "none": "kein Netz",
+      "building": "im Bau"
+    },
+    "internet": "Internet"
+  },
+  "marketOffer": {
+    "voice": "Telefon-Tarif",
+    "starter": "Einsteiger",
+    "smart": "Smart (20 GB)",
+    "unlimited": "Unbegrenzt"
+  },
+  "country": {
+    "DE": "Deutschland"
+  },
+  "segment": {
+    "mobile": "Mobilfunk",
+    "home": "Heiminternet"
+  },
+  "homeTech": {
+    "dsl": "DSL",
+    "vdsl": "VDSL",
+    "cable": "Kabel",
+    "fiber": "Glasfaser"
+  },
+  "home": {
+    "title": "Heiminternet",
+    "buildTitle": "Heiminternet ausbauen",
+    "upgradeTitle": "Heiminternet aufrüsten",
+    "technology": "Technik",
+    "degree": "Ausbaugrad (Haushalte)",
+    "days": "{{days}} Tage",
+    "locked": "Noch nicht erforscht – siehe Forschungs-App",
+    "build": "Ausbauen",
+    "upgrade": "Aufrüsten",
+    "buildStarted": "Ausbau gestartet. Ziehe danach ein Kabel vom Ortsnetz zu einem Umleitknoten oder Rechenzentrum.",
+    "upgradeStarted": "Aufrüstung gestartet. Bis sie fertig ist, läuft das Ortsnetz mit dem alten Stand weiter.",
+    "connected": "Angeschlossene Haushalte",
+    "customers": "Internetkunden",
+    "lineCost": "Leitungsmiete pro Monat",
+    "perCustomer": "Kunde",
+    "upgradeRunning": "Aufrüstung auf {{tech}} ({{percent}} %) läuft – noch {{days}} Tage",
+    "showArea": "Ortsnetz anzeigen"
+  },
+  "homeTariffs": {
+    "phone": "Telefon-Flat",
+    "tv": "TV",
+    "router": "Router {{price}}",
+    "setup": "Einrichtung {{price}}",
+    "combo": "Kombi −{{price}}",
+    "tooFast": "zu schnell fürs Netz",
+    "vsMarket": "gesamt {{total}} · Markt {{value}}",
+    "help": "Deine schnellste Leitung: {{line}} Mbit/s. Schnellere Tarife kann niemand buchen. Kombi-Rabatt gilt für Haushalte mit eigenem Mobilfunktarif.",
+    "newTitle": "Neuer Internettarif",
+    "editTitle": "Internettarif bearbeiten",
+    "namePlaceholder": "z. B. Glasfaser 1000",
+    "price": "Grundgebühr",
+    "routerFee": "Routermiete",
+    "setupFee": "Einrichtung (einmalig)",
+    "comboDiscount": "Kombi-Rabatt",
+    "speed": "Geschwindigkeit",
+    "extras": "Extras",
+    "analysis": "Bewertung (Leitung {{line}} Mbit/s)",
+    "total": "Effektiv pro Monat",
+    "adoption": "Haushalte mit Vertrag",
+    "tipTooFast": "Dein Netz schafft nur {{line}} Mbit/s – dieser Tarif ist dort nicht buchbar.",
+    "note": "Effektiv = Grundgebühr + Router + Einrichtung auf 24 Monate verteilt, ohne Kombi-Rabatt."
+  },
+  "duration": {
+    "underMinute": "unter 1 Min.",
+    "minutes": "{{m}} Min.",
+    "hours": "{{h}} Std. {{m}} Min."
+  },
+  "saves": {
+    "button": "Spielstände: speichern, laden, exportieren (Strg+S = schnell speichern)",
+    "current": "Aktuelles Spiel",
+    "playTime": "Spielzeit {{time}}",
+    "lastSaved": "Zuletzt gespeichert: {{time}}",
+    "neverSaved": "Noch nicht gespeichert",
+    "slotName": "Name des Spielstands",
+    "save": "Speichern",
+    "noGame": "Starte zuerst ein Spiel oder lade einen Spielstand.",
+    "autosave": "Automatisch speichern (jede Minute, jeden Monat und beim Verlassen der Seite)",
+    "exportCurrent": "Als Datei exportieren",
+    "newGame": "Neues Spiel",
+    "list": "Gespeicherte Spiele ({{count}})",
+    "empty": "Noch keine Spielstände.",
+    "loading": "Spielstände werden geladen …",
+    "import": "Datei importieren",
+    "slots": "{{count}} von {{max}} eigenen Plätzen belegt",
+    "help": "Spielstände liegen nur in diesem Browser. Für ein anderes Gerät oder als Sicherung: exportieren und dort importieren. Automatische Spielstände gibt es für die letzten 10 Spiele.",
+    "auto": "Auto",
+    "thisGame": "dieses Spiel",
+    "load": "Laden",
+    "confirmLoad": "Wirklich laden?",
+    "overwrite": "Überschreiben",
+    "confirmOverwrite": "Wirklich überschreiben?",
+    "export": "Export",
+    "delete": "Löschen",
+    "confirmDelete": "Wirklich löschen?",
+    "saved": "Gespeichert: {{name}}",
+    "loaded": "Geladen: {{name}}",
+    "imported": "Importiert: {{name}}",
+    "quickSaved": "Spiel gespeichert.",
+    "notPersistent": "Dein Browser erlaubt hier kein dauerhaftes Speichern (z. B. im privaten Fenster). Spielstände gehen beim Neuladen verloren – nutze den Export.",
+    "error": {
+      "invalidJson": "Die Datei ist keine gültige JSON-Datei.",
+      "notASave": "Das ist kein Spielstand von Bussinessgame.",
+      "tooNew": "Dieser Spielstand stammt aus einer neueren Spielversion. Bitte die Seite neu laden.",
+      "corrupt": "Der Spielstand ist beschädigt und kann nicht geladen werden.",
+      "tooMany": "Alle {{max}} Plätze sind belegt. Lösche oder überschreibe einen Spielstand.",
+      "storage": "Speichern fehlgeschlagen. Vielleicht ist der Speicher des Browsers voll.",
+      "noGame": "Es läuft noch kein Spiel.",
+      "autosave": "Automatisches Speichern fehlgeschlagen. Exportiere den Spielstand als Datei (Spielstände-App)."
+    },
+    "protected": "Der Browser hält die Spielstände dauerhaft fest.",
+    "notProtected": "Der Browser hat keinen dauerhaften Speicher zugesagt. Er darf die Spielstände bei Speichermangel, nach längerer Pause (Safari: 7 Tage) oder mit „Daten beim Schließen löschen“ entfernen. Exportiere wichtige Stände als Datei.",
+    "protectButton": "Dauerhaft speichern erlauben"
+  },
+  "research": {
+    "budget": "Forschungsbudget",
+    "budgetOff": "Aus",
+    "perMonth": "pro Monat",
+    "spent": "Diesen Monat ausgegeben: {{money}}",
+    "budgetHelp": "Das Geld fließt nur, solange ein Projekt in der Warteschlange ist.",
+    "current": "Aktuelles Projekt",
+    "eta": "Voraussichtlich fertig: {{date}}",
+    "etaShort": "ca. {{date}}",
+    "noBudget": "Kein Budget – die Forschung ruht.",
+    "idle": "Keine Forschung aktiv. Wähle unten ein Projekt aus dem Forschungsbaum.",
+    "queueInfo": "Warteschlange: {{count}} von {{max}} Projekten",
+    "tree": "Forschungsbaum",
+    "prioritize": "Vorziehen",
+    "unqueue": "Entfernen",
+    "requires": "Benötigt:",
+    "invested": "{{percent}} investiert",
+    "queue": "Erforschen",
+    "needsFirst": "Erst die Voraussetzungen erforschen oder einreihen",
+    "comingIn": "Ab Meilenstein {{milestone}}",
+    "status": {
+      "done": "Erforscht",
+      "active": "Läuft",
+      "queued": "Eingereiht",
+      "available": "Verfügbar",
+      "locked": "Gesperrt",
+      "comingLater": "Später",
+      "region": "Erst in späterer Region"
+    },
+    "branch": {
+      "mobile": "Mobilfunk",
+      "fixed": "Festnetz",
+      "efficiency": "Effizienz",
+      "satellite": "Satellit",
+      "automation": "Automatik"
+    },
+    "tech": {
+      "mobile3g": {
+        "name": "3G (UMTS)",
+        "desc": "Masten der dritten Generation: größere Reichweite und mehr Kapazität. Bestehende 2G-Masten lassen sich aufrüsten."
+      },
+      "mobile4g": {
+        "name": "4G (LTE)",
+        "desc": "Schnelles mobiles Internet. Ermöglicht 4G-Masten und schnellere Mobilfunktarife."
+      },
+      "mobile5g": {
+        "name": "5G",
+        "desc": "Höchste Geschwindigkeit und Kapazität pro Mast. Ermöglicht 5G-Masten und Tarife."
+      },
+      "sectorAntennas": {
+        "name": "Sektorantennen",
+        "desc": "Mehrere gerichtete Antennen pro Mast. Alle Masten bedienen mehr Kunden."
+      },
+      "massiveMimo": {
+        "name": "Massive MIMO",
+        "desc": "Viele Antennenelemente teilen sich die Funkzellen. Nochmals mehr Kapazität pro Mast."
+      },
+      "vdsl": {
+        "name": "VDSL",
+        "desc": "Schnelleres Internet über die vorhandene Kupferleitung. Ortsnetze können auf VDSL ausgebaut werden."
+      },
+      "cable": {
+        "name": "Kabelinternet",
+        "desc": "Internet über das Fernsehkabel. Deutlich schneller als VDSL, günstige Leitungsmiete."
+      },
+      "fiber": {
+        "name": "Glasfaser",
+        "desc": "Glasfaser bis ins Haus. Die schnellste und zukunftssicherste Technik für Heiminternet."
+      },
+      "dataCenter4": {
+        "name": "Rechenzentrum Stufe 4",
+        "desc": "Größere Serverhallen. Rechenzentren können auf Stufe 4 ausgebaut werden."
+      },
+      "dataCenter5": {
+        "name": "Rechenzentrum Stufe 5",
+        "desc": "Hochleistungs-Rechenzentren mit maximaler Kapazität (Stufe 5)."
+      },
+      "cablePlough": {
+        "name": "Kabelpflug",
+        "desc": "Kabel werden eingepflügt statt gegraben. Neue Kabel kosten weniger."
+      },
+      "buildCrews": {
+        "name": "Eigene Bautrupps",
+        "desc": "Feste Bautrupps statt Subunternehmer. Alle Bauprojekte sind schneller fertig."
+      },
+      "greenPower": {
+        "name": "Ökostrom & Kühlung",
+        "desc": "Eigene Solaranlagen und bessere Kühlung senken die laufenden Wartungskosten."
+      },
+      "rocket": {
+        "name": "Raketenstart",
+        "desc": "Eigene Satelliten ins All bringen – für Internet auch dort, wo kein Kabel liegt."
+      },
+      "satellite2": {
+        "name": "Satelliten 2. Generation",
+        "desc": "Schnellere Satelliten mit mehr Kapazität."
+      },
+      "autoUpgrade": {
+        "name": "Automatische Aufrüstung",
+        "desc": "Rüstet Masten und Ortsnetze selbstständig auf – bis zu einem Monatsbudget, einstellbar im Netzausbau. Ab Europa."
+      },
+      "autoAbroad": {
+        "name": "Automatischer Auslandsausbau",
+        "desc": "Ein Generalunternehmer baut ganze Länder gegen eine feste Monatsrate aus (App „Ausland“). Ab Europa."
+      }
+    },
+    "effect": {
+      "mastGeneration": "Schaltet {{generation}}-Masten frei",
+      "homeTech": "Schaltet {{tech}} für Ortsnetze frei",
+      "dataCenterLevel": "Rechenzentren bis Stufe {{level}}",
+      "mastCapacity": "Kapazität aller Masten +{{percent}}",
+      "cableCost": "Kabelkosten −{{percent}}",
+      "buildTime": "Bauzeit −{{percent}}",
+      "maintenance": "Wartungskosten −{{percent}}",
+      "feature": {
+        "satellites": "Satelliten starten",
+        "betterSatellites": "Bessere Satelliten",
+        "autoAbroad": "Automatischer Ausbau im Ausland",
+        "autoUpgrade": "Automatische Aufrüstung"
+      },
+      "satellite": "Schaltet {{model}} frei"
+    },
+    "error": {
+      "unknown": "Unbekanntes Forschungsprojekt.",
+      "done": "Schon erforscht.",
+      "queued": "Schon in der Warteschlange.",
+      "comingLater": "Dieses Projekt kommt in einem späteren Meilenstein.",
+      "requirements": "Erst die Voraussetzungen erforschen oder einreihen.",
+      "queueFull": "Die Warteschlange ist voll (höchstens {{max}} Projekte).",
+      "budget": "Ungültiges Budget.",
+      "region": "Dieses Projekt gibt es erst in einer späteren Region."
+    },
+    "fromPhase": "ab {{phase}}"
+  },
+  "mast": {
+    "upgradeRunning": "Aufrüstung auf {{generation}} läuft noch {{days}} Tage. Bis dahin funkt der Mast mit der alten Technik.",
+    "upgradeTitle": "Mast aufrüsten",
+    "upgradeEffect": "Danach: {{radius}} km Reichweite, {{capacity}} Kunden Kapazität.",
+    "upgrade": "Aufrüsten",
+    "upgradeStarted": "Aufrüstung auf {{generation}} gestartet."
+  },
+  "loans": {
+    "creditLine": "Kreditrahmen",
+    "companyValue": "Firmenwert (Netz)",
+    "averageIncome": "Ø Tarifeinnahmen pro Monat",
+    "limit": "Kreditrahmen",
+    "debt": "Davon genutzt",
+    "available": "Noch verfügbar: {{money}}",
+    "limitHelp": "Der Rahmen wächst mit dem Netz und den Einnahmen.",
+    "active": "Laufende Kredite",
+    "none": "Keine laufenden Kredite.",
+    "contract": "Vertrag",
+    "rowInfo": "Restschuld {{balance}} · Rate {{payment}}/Monat · noch {{months}} Monate",
+    "repay": "Sondertilgung:",
+    "repayFee": "Gebühr {{fee}}",
+    "repayRest": "Rest ({{money}})",
+    "repaid": "{{money}} getilgt. Die Monatsrate sinkt.",
+    "repaidAll": "Kredit vollständig zurückgezahlt ({{money}}).",
+    "new": "Neuer Kredit",
+    "amount": "Betrag",
+    "max": "Max. {{money}}",
+    "term": "Laufzeit · Grundzins",
+    "years_one": "{{count}} Jahr",
+    "years_other": "{{count}} Jahre",
+    "rate": "Zinssatz p. a.",
+    "payment": "Monatsrate",
+    "totalInterest": "Zinsen gesamt",
+    "rateHelp": "Je mehr vom Rahmen genutzt wird, desto höher der Zins.",
+    "viewContract": "Vertrag ansehen",
+    "chooseAmount": "Wähle einen Betrag.",
+    "taken": "{{money}} wurden auf dein Konto überwiesen.",
+    "error": {
+      "amount": "Ungültiger Betrag.",
+      "term": "Ungültige Laufzeit.",
+      "limit": "Der Kreditrahmen ist ausgeschöpft.",
+      "tooMany": "Höchstens {{max}} Kredite gleichzeitig. Zahle erst einen zurück.",
+      "notFound": "Kredit nicht gefunden.",
+      "noMoney": "Nicht genug Geld für die Sondertilgung."
+    }
+  },
+  "loanPaper": {
+    "bank": "Ihre Hausbank",
+    "title": "Kreditvertrag",
+    "between": "Darlehensnehmer: {{company}}",
+    "amount": "Darlehensbetrag",
+    "term": "Laufzeit",
+    "months_one": "{{count}} Monat",
+    "months_other": "{{count}} Monate",
+    "rate": "Sollzins p. a. (fest)",
+    "payment": "Monatsrate",
+    "totalInterest": "Zinsen über die Laufzeit",
+    "balance": "Restschuld",
+    "monthsLeft": "Offene Raten",
+    "signedOn": "Ausgezahlt am",
+    "clauses": "Auszahlung sofort. Die Rate wird jeweils zum Monatsende fällig, im ersten Monat nur Zinsen ab Auszahlung. Sondertilgung jederzeit gegen {{fee}} Gebühr.",
+    "gone": "Dieser Kredit ist zurückgezahlt.",
+    "signature": "Unterschrift Darlehensnehmer",
+    "sign": "Unterschreiben",
+    "decline": "Ablehnen",
+    "stamp": "Unterzeichnet"
+  },
+  "subsidy": {
+    "title": "Förderung",
+    "intro": "Für ländliche Städte bis {{population}} Einwohner, die noch schlecht versorgt sind, übernehmen Förderprogramme einen Teil der Baukosten. Beantragen kannst du sie in der Kartenauskunft einer Stadt; der Bescheid kommt nach {{days}} Tagen.",
+    "programs": "Förderprogramme {{year}}",
+    "program": {
+      "broadband": "Breitbandförderung",
+      "mobile": "Mobilfunkförderung"
+    },
+    "programDesc": {
+      "broadband": "Neues Ortsnetz oder Umstieg von DSL auf eine schnellere Technik.",
+      "mobile": "Funkmast für eine Stadt mit weniger als 50 % Mobilfunkabdeckung."
+    },
+    "terms": "{{share}} der Baukosten, bis {{max}}",
+    "budgetLeft": "Fördertopf: {{left}} von {{total}} frei",
+    "grants": "Anträge und Bescheide",
+    "noGrants": "Noch keine Anträge gestellt.",
+    "notice": "Bescheid ansehen",
+    "apply": "Beantragen",
+    "applied": "Antrag gestellt. Der Bescheid kommt in {{days}} Tagen – erst danach bauen!",
+    "howToUse": "Bewilligt: Baue jetzt in der Stadt, dann wird die Förderung ausgezahlt.",
+    "expected": "Förderung: +{{money}}",
+    "status": {
+      "pending": "In Prüfung",
+      "approved": "Bewilligt",
+      "used": "Ausgezahlt",
+      "rejected": "Abgelehnt",
+      "expired": "Verfallen"
+    },
+    "detail": {
+      "pending": "Entscheidung am {{date}}",
+      "approved": "Gültig bis {{date}}",
+      "used": "Ausgezahlt: {{money}}",
+      "expired": "Nicht rechtzeitig gebaut"
+    },
+    "rejection": {
+      "budget": "Der Fördertopf für dieses Jahr ist leer.",
+      "notEligible": "Die Stadt ist nicht mehr förderfähig (vor dem Bescheid gebaut oder schon versorgt)."
+    },
+    "problem": {
+      "locked": "Region noch nicht freigeschaltet",
+      "tooLarge": "Nur für Städte bis 50.000 Einwohner",
+      "served": "Schon ausreichend versorgt",
+      "notFound": "Stadt nicht gefunden",
+      "alreadyOpen": "Es läuft schon ein Antrag",
+      "tooMany": "Höchstens {{max}} offene Anträge je Programm"
+    }
+  },
+  "grantPaper": {
+    "office": "Förderstelle Breitband & Mobilfunk",
+    "title": "Förderbescheid",
+    "stampApproved": "Bewilligt",
+    "stampRejected": "Abgelehnt",
+    "applicant": "Antragsteller",
+    "program": "Programm",
+    "city": "Stadt",
+    "share": "Förderquote",
+    "max": "Höchstbetrag",
+    "validUntil": "Baubeginn bis",
+    "paid": "Ausgezahlt",
+    "condition": {
+      "broadband": "Die Förderung wird ausgezahlt, sobald das Ortsnetz in {{city}} gebaut oder von DSL aufgerüstet wird.",
+      "mobile": "Die Förderung wird ausgezahlt, sobald ein Funkmast gebaut wird, dessen Funkkreis {{city}} erreicht."
+    }
+  },
+  "phase": {
+    "niedersachsen": "Niedersachsen",
+    "deutschland": "Deutschland",
+    "europa": "Europa",
+    "welt": "Welt"
+  },
+  "region": {
+    "phaseOf": "Phase {{n}} von 4",
+    "loading": "Städte der Region werden geladen …",
+    "supplied": "{{percent}} versorgt",
+    "people": "Einwohner",
+    "target": "Ziel {{percent}}",
+    "breakdown": "Mobilfunk {{mobile}} · Heiminternet {{internet}} (versorgt = beides)",
+    "next": "Ab dem Ziel wird {{phase}} freigeschaltet.",
+    "final": "Sieg ab {{supply}} versorgten Einwohnern weltweit und {{surface}} ausgeleuchteter Fläche (Satelliten).",
+    "surface": "{{percent}} der Erdoberfläche ausgeleuchtet",
+    "won": "Die ganze Welt ist versorgt – du hast gewonnen! Das Spiel läuft als Endlosspiel weiter.",
+    "certificate": "Siegesurkunde ansehen"
+  },
+  "regionPaper": {
+    "office": "Lizenzamt für Telekommunikation",
+    "title": "Neue Region freigeschaltet",
+    "body": "Hiermit wird {{company}} die Lizenz erteilt, ab sofort in der Region „{{phase}}“ Netze zu bauen und Kunden zu versorgen.",
+    "detail": {
+      "niedersachsen": "Willkommen in Niedersachsen!",
+      "deutschland": "Alle 16 Bundesländer stehen dir offen. Nächstes Ziel: 90 % der Einwohner Deutschlands versorgen.",
+      "europa": "Ganz Europa wartet. Kabel dürfen über Grenzen gehen, jedes Land hat seine eigene Kaufkraft.",
+      "welt": "Die ganze Welt ist freigeschaltet. Die Kaufkraft ist überall anders – rechne genau!"
+    },
+    "stamp": "Freigeschaltet"
+  },
+  "satellite": {
+    "model": {
+      "sat1": "Satellit S1",
+      "sat2": "Satellit S2"
+    }
+  },
+  "events": {
+    "modifier": {
+      "maintenance": "Höhere Strompreise",
+      "demand": "Veränderte Nachfrage",
+      "buildTime": "Längere Genehmigungen"
+    }
+  },
+  "marketing": {
+    "image": "Image",
+    "imageHelp": "steigt mit Werbung und zufriedenen Kunden",
+    "running": "Laufende Kampagnen ({{count}}/{{max}})",
+    "none": "Gerade läuft keine Kampagne.",
+    "finished": "Beendet",
+    "daysLeft_one": "noch {{count}} Tag",
+    "daysLeft_other": "noch {{count}} Tage",
+    "effect": "Neukunden-Nachfrage im Gebiet +{{boost}}",
+    "new": "Neue Kampagne",
+    "channel": "Werbeform",
+    "type": {
+      "online": "Online",
+      "poster": "Plakate",
+      "radio": "Radio",
+      "tv": "TV"
+    },
+    "typeHelp": {
+      "online": "Günstig und gezielt: etwas mehr Neukunden, kleiner Image-Effekt.",
+      "poster": "Sichtbar in jeder Stadt: mehr Neukunden, mittlerer Image-Effekt.",
+      "radio": "Erreicht viele Menschen: gute Wirkung aufs Image.",
+      "tv": "Teuer, aber das stärkste Image und die meisten Neukunden."
+    },
+    "area": "Gebiet",
+    "duration": "Laufzeit",
+    "weeks_one": "{{count}} Woche",
+    "weeks_other": "{{count}} Wochen",
+    "cost": "Kosten",
+    "demand": "Nachfrage",
+    "people": "Einwohner",
+    "discount": "Partner-Rabatt: −{{percent}}",
+    "stacking": "Hier läuft schon so eine Kampagne – die Wirkung addiert sich (höchstens +35 %).",
+    "imageNote": "Das Image steigt, solange die Kampagne läuft – besonders dort, wo deine Kunden sind.",
+    "start": "Kampagne starten",
+    "started": "Kampagne in {{area}} gestartet.",
+    "error": {
+      "area": "Dieses Gebiet ist noch nicht freigeschaltet.",
+      "duration": "Ungültige Laufzeit.",
+      "maxActive": "Höchstens {{max}} Kampagnen gleichzeitig.",
+      "noMoney": "Nicht genug Geld."
+    }
+  },
+  "partners": {
+    "slots": "Verträge",
+    "fees": "Gebühren: {{money}} / Monat",
+    "slotsHelp": "Mit jeder neuen Region gibt es einen Platz mehr. Mindestlaufzeit {{months}} Monate.",
+    "active": "Unter Vertrag",
+    "none": "Noch keine Partner unter Vertrag.",
+    "offers": "Angebote",
+    "perMonth": "{{money}} / Monat",
+    "since": "seit {{date}}",
+    "contract": "Vertrag",
+    "cancel": "Kündigen",
+    "confirmCancel": "Wirklich kündigen?",
+    "confirmPenalty": "Kündigen? Ablöse {{money}}",
+    "penaltyHint": "Noch {{months}} Monate Mindestlaufzeit: Ablöse {{money}}",
+    "viewContract": "Vertrag ansehen",
+    "signed": "Vertrag mit {{partner}} unterschrieben.",
+    "cancelled": "Vertrag mit {{partner}} gekündigt.",
+    "error": {
+      "unknown": "Unbekannte Partnerfirma.",
+      "active": "Schon unter Vertrag.",
+      "noSlot": "Alle Plätze belegt – erst einen Vertrag kündigen.",
+      "phase": "Erst ab {{phase}}.",
+      "needsSatellites": "Erst mit erforschten Satelliten.",
+      "notActive": "Kein laufender Vertrag."
+    },
+    "effect": {
+      "cost": "{{target}} {{percent}} günstiger",
+      "time": "{{target}} {{percent}} schneller gebaut",
+      "maintenance": "Wartung und Strom {{percent}} günstiger",
+      "marketing": "Werbekampagnen {{percent}} günstiger"
+    },
+    "target": {
+      "mast": "Masten",
+      "node": "Umleitknoten",
+      "dataCenter": "Rechenzentren",
+      "home": "Ortsnetze",
+      "cable": "Kabel",
+      "satellite": "Satelliten"
+    }
+  },
+  "partner": {
+    "tiefbauPro": {
+      "name": "TiefbauPro",
+      "desc": "Tiefbaufirma mit eigenen Kabelpflügen."
+    },
+    "funkTech": {
+      "name": "FunkTech",
+      "desc": "Montagetrupps für Funkmasten, bundesweit unterwegs."
+    },
+    "dataCenterAg": {
+      "name": "DataCenter AG",
+      "desc": "Baut Rechenzentren schlüsselfertig."
+    },
+    "werbeWerk": {
+      "name": "WerbeWerk Agentur",
+      "desc": "Werbeagentur mit Rabatt bei Plakat, Radio und TV."
+    },
+    "glasNetz": {
+      "name": "GlasNetz Bau",
+      "desc": "Spezialist für Ortsnetze vom Hausanschluss bis zum Verteiler."
+    },
+    "netzService": {
+      "name": "NetzService GmbH",
+      "desc": "Übernimmt Wartung und Energieeinkauf für das ganze Netz."
+    },
+    "orbitalLaunch": {
+      "name": "Orbital Launch Services",
+      "desc": "Raketenstarts im Paket – günstiger und schneller ins All."
+    }
+  },
+  "partnerPaper": {
+    "title": "Partnervertrag",
+    "between": "zwischen {{company}} und {{partner}}",
+    "fee": "Monatliche Gebühr",
+    "minTerm": "Mindestlaufzeit",
+    "services": "Leistungen",
+    "clauses": "Die Gebühr wird am Monatsende anteilig abgerechnet. Wer vor Ablauf von {{months}} Monaten kündigt, zahlt die restlichen Monatsgebühren der Mindestlaufzeit als Ablöse.",
+    "stamp": "Vertrag aktiv"
+  },
+  "auctionPaper": {
+    "office": "Bundesamt für Frequenzen",
+    "title": "Frequenzauktion {{generation}}",
+    "body": "Das Bundesamt versteigert die Frequenzen für {{generation}}. Ohne Zuschlag darf {{company}} keine {{generation}}-Masten bauen. Gebote bis {{date}} (noch {{days}} Tage). Bezahlt wird nur bei Zuschlag.",
+    "bid": "Gebot",
+    "chance": {
+      "0": "Mindestgebot – Zuschlag eher unsicher",
+      "1": "Solides Gebot – gute Chancen",
+      "2": "Hohes Gebot – Zuschlag fast sicher"
+    },
+    "note": "Mehr Geld bedeutet bessere Chancen. Ohne Zuschlag kommt die nächste Runde in einem halben Jahr.",
+    "placed": "Gebot abgegeben: {{money}}. Das Ergebnis kommt am Stichtag.",
+    "submit": "Gebot abgeben",
+    "skip": "Nicht teilnehmen",
+    "withdraw": "Gebot zurückziehen",
+    "error": "Gebot nicht möglich (zu wenig Geld oder Auktion vorbei).",
+    "placedToast": "Gebot abgegeben.",
+    "over": "Zurzeit läuft keine Frequenzauktion."
+  },
+  "eventPaper": {
+    "office": {
+      "subsidyProgram": "Ministerium für Digitales",
+      "permitBacklog": "Oberste Bauaufsicht",
+      "auctionResult": "Bundesamt für Frequenzen",
+      "cityGrowth": "Stadtplanungsamt",
+      "ruralExodus": "Statistisches Landesamt",
+      "priceWar": "Marktbericht",
+      "priceRise": "Marktbericht",
+      "energyPrices": "Stadtwerke",
+      "streamingBoom": "Marktbericht",
+      "recession": "Wirtschaftsministerium"
+    },
+    "title": {
+      "subsidyProgram": "Neues Förderprogramm",
+      "permitBacklog": "Neue Auflagen beim Netzausbau",
+      "cityGrowth": "Neubaugebiet",
+      "ruralExodus": "Landflucht",
+      "priceWar": "Preiskampf",
+      "priceRise": "Preise steigen",
+      "energyPrices": "Strompreise steigen",
+      "streamingBoom": "Streaming-Boom",
+      "recession": "Wirtschaftskrise",
+      "auctionResult": {
+        "won": "Zuschlag erteilt",
+        "lost": "Kein Zuschlag",
+        "skipped": "Auktion beendet"
+      }
+    },
+    "detail": {
+      "subsidyProgram": "Anträge stellst du wie gewohnt in der Kartenauskunft einer Stadt; den Topf siehst du in der Finanz-App unter Förderung.",
+      "permitBacklog": "Partner wie FunkTech und schnellere Bautrupps aus der Forschung gleichen das teilweise aus.",
+      "cityGrowth": "Mehr Einwohner heißt mehr mögliche Kunden.",
+      "ruralExodus": "Weniger Einwohner, weniger Kunden.",
+      "priceWar": "Kunden vergleichen deine Tarife mit dem neuen Marktpreis.",
+      "priceRise": "Deine Tarife wirken jetzt günstiger.",
+      "energyPrices": "Die Wartung wird teurer.",
+      "streamingBoom": "Mehr Menschen wollen einen Anschluss.",
+      "recession": "Weniger Menschen schließen neue Verträge ab.",
+      "auctionResult": {
+        "won": "Die Lizenz gilt für das ganze Spiel. In der Netzausbau-App kannst du jetzt 5G-Masten wählen und alte Masten aufrüsten.",
+        "lost": "Das Geld bleibt auf dem Konto. In einem halben Jahr kannst du erneut bieten.",
+        "skipped": "In einem halben Jahr gibt es eine neue Runde."
+      }
+    },
+    "stamp": {
+      "good": "Gute Nachricht",
+      "notice": "Zur Kenntnis"
+    }
+  },
+  "abroad": {
+    "summary": "Aufträge im Bau",
+    "monthly": "Kosten: {{money}} / Monat",
+    "help": "Der Generalunternehmer baut Mobilfunk und Heiminternet, die größten Städte zuerst. Die Rate läuft bis zur Fertigstellung, danach nur Betriebskosten. Auf dem Globus: gelb = im Bau, türkis = fertig.",
+    "running": "Laufende Aufträge",
+    "countries_one": "{{count}} Land",
+    "countries_other": "{{count}} Länder",
+    "search": "Land suchen …",
+    "sortBy": "Sortieren:",
+    "sort": {
+      "population": "Einwohner",
+      "cost": "Kosten",
+      "profit": "Ertrag",
+      "payback": "Amortisation"
+    },
+    "col": {
+      "country": "Land",
+      "population": "Einwohner",
+      "cost": "Kosten",
+      "profit": "Ertrag/Monat"
+    },
+    "more": "… und {{count}} weitere. Suche nutzen, um sie zu finden.",
+    "noMatch": "Kein Land gefunden.",
+    "homeTech": "Heiminternet:",
+    "mobileGen": "Mobilfunk {{generation}}",
+    "d": {
+      "cost": "Gesamtkosten",
+      "duration": "Bauzeit",
+      "rate": "Monatsrate im Bau",
+      "operating": "Betrieb nach Fertigstellung",
+      "revenue": "Geschätzte Einnahmen / Monat",
+      "ownSupply": "Schon selbst versorgt"
+    },
+    "months_one": "{{count}} Monat",
+    "months_other": "{{count}} Monate",
+    "estimateHint": "Schätzung mit den heutigen Tarifen und dem Marktpreis im Land. Ertrag = Einnahmen − Betrieb.",
+    "viewContract": "Vertrag ansehen",
+    "contract": "Vertrag",
+    "pause": "Anhalten",
+    "resume": "Fortsetzen",
+    "progress_one": "{{percent}} · noch etwa {{count}} Monat",
+    "progress_other": "{{percent}} · noch etwa {{count}} Monate",
+    "paused": "{{percent}} · angehalten",
+    "doneSince": "Fertig seit {{date}}",
+    "rate": "Rate {{money}} / Monat",
+    "operating": "Betrieb {{money}} / Monat",
+    "startsTomorrow": "Die Arbeiten beginnen morgen.",
+    "started": "Auftrag für {{country}} unterschrieben.",
+    "locked": "Auslandsausbau noch gesperrt",
+    "needPhase": "Region {{phase}} freigeschaltet (Deutschland zu 90 % versorgt)",
+    "needResearch": "Forschung „{{name}}“",
+    "lockedHelp": "Danach kannst du ganze Länder automatisch ausbauen lassen: Land wählen, Vertrag unterschreiben, monatlich zahlen.",
+    "error": {
+      "locked": "Der Auslandsausbau ist noch nicht freigeschaltet.",
+      "homeCountry": "Deutschland baust du selbst aus.",
+      "region": "Dieses Land liegt noch nicht in einer freigeschalteten Region.",
+      "noCities": "In diesem Land gibt es keine spielbaren Städte.",
+      "active": "Für dieses Land läuft schon ein Auftrag.",
+      "maxParallel": "Höchstens {{max}} Länder gleichzeitig im Bau.",
+      "ownNetwork": "Dieses Land versorgst du schon selbst.",
+      "needsResearch": "Diese Heiminternet-Technik ist noch nicht erforscht.",
+      "notActive": "Kein Auftrag für dieses Land.",
+      "done": "Der Ausbau ist schon fertig."
+    }
+  },
+  "abroadPaper": {
+    "contractor": "Konsortium Weltnetzbau",
+    "title": "Ausbauvertrag {{country}}",
+    "between": "zwischen {{company}} (Auftraggeber) und dem Konsortium Weltnetzbau (Generalunternehmer) über den Netzausbau in {{country}}",
+    "population": "Einwohner (Städte)",
+    "network": "Netz",
+    "total": "Gesamtpreis",
+    "duration": "Bauzeit",
+    "rate": "Monatsrate im Bau",
+    "operating": "Betrieb nach Fertigstellung",
+    "revenue": "Geschätzte Einnahmen / Monat",
+    "clauses": "§ 1 Ausbau der Städte nach Größe. § 2 Rate monatlich bis zur Fertigstellung, Betrieb anteilig für fertige Teile. § 3 Anhalten jederzeit möglich; die Rate ruht, der Betrieb läuft weiter. § 4 Die Technik bleibt auf dem Stand des Vertrags.",
+    "stamp": "Im Bau",
+    "stampDone": "Fertiggestellt",
+    "signedOn": "Unterschrieben am",
+    "signature": "Unterschrift Auftraggeber"
+  },
+  "autoUpgrade": {
+    "title": "Upgrade-Automatik",
+    "budget": "Budget",
+    "off": "Aus",
+    "masts": "Masten",
+    "homes": "Ortsnetze",
+    "none": "Nicht",
+    "upTo": "bis {{target}}",
+    "mastHint": "Masten bis {{generation}} aufrüsten. Achtung: {{generation}} funkt nur {{radius}} km weit.",
+    "spent": "Diesen Monat ausgegeben",
+    "thisMonth": "Diesen Monat beauftragt",
+    "counts": "{{masts}} Masten · {{homes}} Ortsnetze",
+    "backlog": "Noch offen",
+    "help": "Älteste Technik zuerst, Masten und Ortsnetze abwechselnd. Gebühr {{fee}} pro Monat, solange ein Budget gesetzt ist. {{reserve}} bleiben immer auf dem Konto.",
+    "thousand": "{{value}} Tsd. €"
+  },
+  "investor": {
+    "hanseKapital": {
+      "name": "Hanse Kapital",
+      "pitch": "„Wir glauben an Netze aus dem Norden. Für 10 % sind wir dabei.“"
+    },
+    "weserBeteiligung": {
+      "name": "Weser Beteiligungen",
+      "pitch": "„Solides Wachstum, solide Partner. Wir wollen 15 %.“"
+    },
+    "nordlichtVentures": {
+      "name": "Nordlicht Ventures",
+      "pitch": "„Große Pläne brauchen großes Kapital. 20 %, und es kann losgehen.“"
+    }
+  },
+  "stock": {
+    "value": "Firmenwert",
+    "assets": "Anlagen (zu {{factor}} angerechnet)",
+    "profit": "Ertragskraft (Ø Ergebnis × {{months}} Monate)",
+    "cash": "Kontostand",
+    "debt": "Kredite",
+    "price": "Aktienkurs",
+    "fairPrice": "Wert je Aktie",
+    "valueHelp": "Der Firmenwert bestimmt, wie viel Investoren und die Börse für deine Anteile zahlen. Gewinn steigert ihn am stärksten.",
+    "owners": "Eigentümer",
+    "owner": {
+      "own": "Du",
+      "investors": "Investoren",
+      "float": "Streubesitz"
+    },
+    "investors": "Investoren",
+    "noInvestors": "Alle Investoren sind schon eingestiegen.",
+    "stakeFor": "will {{stake}}",
+    "offer": "Angebot: {{money}}",
+    "viewOffer": "Beteiligungsvertrag ansehen",
+    "ipo": "Börsengang",
+    "ipoHelp": "An der Börse verkaufst du neue Aktien an viele Anleger. Danach sind Kapitalerhöhungen und Rückkäufe möglich, der Kurs schwankt mit dem Erfolg.",
+    "ipoPhase": "ab der Region {{phase}}",
+    "ipoValue": "Firmenwert ab {{money}}",
+    "ipoOpen": "Angebot der Banken ansehen",
+    "ipoPaper": "Börsenprospekt",
+    "chart": "Kursverlauf",
+    "chartEmpty": "Der Kursverlauf beginnt mit dem nächsten Monatsabschluss.",
+    "sentiment": "Börsenstimmung: {{value}} gegenüber dem Firmenwert",
+    "increase": "Kapitalerhöhung",
+    "increaseHelp": "Neue Aktien an der Börse ausgeben (5 % unter Kurs, 3 % Bankgebühr).",
+    "increaseButton": "{{stake}} · {{money}}",
+    "increased": "Kapitalerhöhung abgeschlossen.",
+    "buyback": "Aktienrückkauf",
+    "buybackHelp": "Aktien aus dem Streubesitz zurückkaufen (5 % über Kurs). Dein Anteil steigt, die Dividende sinkt.",
+    "buybackButton": "{{stake}} · {{money}}",
+    "boughtBack": "Aktien zurückgekauft.",
+    "dividendHelp": "Monatlich gehen {{payout}} des Betriebsergebnisses anteilig an fremde Anteilseigner (nur bei Gewinn).",
+    "dividendsPaid": "Bisher gezahlt: {{money}}.",
+    "investorSigned": "{{investor}} ist eingestiegen.",
+    "ipoDone": "Börsengang abgeschlossen.",
+    "error": {
+      "unknown": "Unbekannter Investor.",
+      "value": "Erst ab {{minValue}} Firmenwert.",
+      "cooldown": "Die letzte Finanzierungsrunde ist zu frisch: noch {{days}} Tage warten.",
+      "taken": "Dieser Investor ist schon beteiligt.",
+      "control": "Dann hättest du weniger als {{minOwn}} – die Mehrheit muss bei dir bleiben.",
+      "listed": "Die Firma ist schon an der Börse.",
+      "notListed": "Erst nach dem Börsengang möglich.",
+      "phase": "Erst ab der Region Deutschland.",
+      "stake": "Dieser Anteil ist nicht möglich.",
+      "noFloat": "Keine Aktien im Streubesitz.",
+      "noMoney": "Nicht genug Geld auf dem Konto."
+    }
+  },
+  "investorPaper": {
+    "title": "Beteiligungsvertrag",
+    "between": "zwischen {{company}} und {{investor}} über eine Beteiligung durch neue Anteile",
+    "stake": "Anteil nach dem Einstieg",
+    "paid": "Gezahlter Betrag",
+    "shares": "Neue Anteile",
+    "value": "Firmenwert heute",
+    "discount": "Abschlag",
+    "amount": "Auszahlung an dich",
+    "ownAfter": "Dein Anteil danach",
+    "minValue": "Mindest-Firmenwert",
+    "clauses": "§ 1 Der Investor erhält neu ausgegebene Anteile, das Geld fließt in die Firma. § 2 Monatlich {{payout}} des Betriebsergebnisses anteilig als Dividende. § 3 Die Geschäftsführung bleibt bei dir. § 4 Nächste Finanzierungsrunde frühestens nach 6 Monaten.",
+    "signature": "Unterschrift Geschäftsführung",
+    "stamp": "Beteiligt"
+  },
+  "ipoPaper": {
+    "bank": "Konsortium Nordbank & Partner",
+    "title": "Börsengang",
+    "intro": "Angebot für die Erstnotiz der {{company}}: Neue Aktien werden an Anleger verkauft.",
+    "chooseStake": "Anteil neuer Aktien",
+    "price": "Ausgabepreis je Aktie",
+    "shares": "Neue Aktien",
+    "gross": "Emissionserlös",
+    "fee": "Bankgebühr",
+    "listedOn": "An der Börse seit",
+    "firstPrice": "Ausgabepreis",
+    "clauses": "§ 1 Ausgabepreis 10 % unter dem Firmenwert, 5 % Gebühr. § 2 Monatlich {{payout}} des Betriebsergebnisses anteilig als Dividende. § 3 Der Kurs folgt dem Firmenwert und der Börsenstimmung.",
+    "go": "An die Börse gehen",
+    "stamp": "Notiert"
+  },
+  "victoryPaper": {
+    "office": "Weltverband der Netzbetreiber",
+    "title": "Siegesurkunde",
+    "body": "{{company}} versorgt die ganze Welt: mehr als {{supply}} aller Menschen mit Mobilfunk und Internet, {{surface}} der Erdoberfläche aus dem All.",
+    "gameTime": "Spielzeit",
+    "span": "{{from}} bis {{to}}",
+    "realTime": "Echte Spielzeit",
+    "hours": "{{hours}} Std. {{minutes}} Min.",
+    "revenue": "Gesamtumsatz",
+    "mobile": "Mobilfunkkunden",
+    "home": "Internetkunden",
+    "masts": "Gebaute Masten",
+    "dataCenters": "Rechenzentren",
+    "cables": "Verlegte Kabel",
+    "satellites": "Satelliten im Orbit",
+    "countries": "Länder im Auslandsausbau",
+    "ownShare": "Dein Anteil an der Firma",
+    "endless": "Das Spiel geht weiter – baue aus, wie du willst.",
+    "stamp": "Weltweit versorgt",
+    "continue": "Weiterspielen"
+  },
+  "area": {
+    "title": "Flächenbau",
+    "short": "Alles im Kreis auf einmal bauen",
+    "radius": "Radius des Kreises",
+    "masts": "Mobilfunk",
+    "oneMastPerCity": "{{generation}}: ein Mast je Stadt",
+    "home": "Heiminternet",
+    "degree": "Ausbaugrad",
+    "existing": "Vorhandene Anlagen im Kreis",
+    "upgradeOn": "Aufrüsten",
+    "upgradeOff": "So lassen",
+    "off": "Aus",
+    "help": "Je Stadt ohne Mast ein Mast in der Mitte. Mit „Aufrüsten“ werden vorhandene Masten im Kreis auf die gewählte Generation (z. B. 2G → 5G) und Ortsnetze auf die gewählte Technik und den Ausbaugrad gebracht; abgestuft wird nie. Masten und Ortsnetze kommen mit je 6 Anschlüssen an Knoten, die Knoten an das Rechenzentrum mit der geringsten Auslastung in Reichweite. Fehlt eins, wird es mitgebaut. Gebaut wird nur, wenn das Geld für alles reicht.",
+    "built": "Flächenbau beauftragt: {{masts}} neue Masten, {{upgrades}} Masten aufgerüstet, {{nodes}} Knoten, {{dataCenters}} Rechenzentren, {{homes}} Ortsnetze für {{cost}}."
+  }
+}
