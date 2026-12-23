@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { site, type Project } from '../lib/data';
+import { t, url, loc, home, fachUrl, pad, date, type Lang } from '../lib/i18n';
+interface Props { p: Project; lang: Lang }
+const { p, lang } = Astro.props;
+const s = t[lang];
+const title = loc(p.title, lang), desc = loc(p.description, lang);
+const live = url(`${p.slug}/`);
+const abs = `${site.url}${p.slug}/`;
+const run = `${site.url}run/${p.slug}`;
+const panes = p.scripts ? [
+  p.scripts.sh && { os: 'linux', name: 'Linux', prompt: '$', cmd: `curl -fsSL ${run}.sh | bash`, rm: p.scripts.own.sh ? null : `curl -fsSL ${run}.sh | bash -s -- --remove`, file: 'sh', own: p.scripts.own.sh, ...p.scripts.sh },
+  p.scripts.ps1 && { os: 'windows', name: 'Windows', prompt: 'PS>', cmd: `irm ${run}.ps1 | iex`, rm: p.scripts.own.ps1 ? null : `$env:VAULT_REMOVE=1; irm ${run}.ps1 | iex`, file: 'ps1', own: p.scripts.own.ps1, ...p.scripts.ps1 },
+].filter(x => !!x) : [];
+const facts = [
+  [s.type, s.runtime[p.runtime as keyof typeof s.runtime] ?? p.runtime],
+  ['Status', s.status[p.status]],
+  ...(p.version ? [[s.version, p.version]] : []),
+  [s.updated, date(p.updated, lang)],
+  [s.created, date(p.created, lang)],
+];
+---
+<Base lang={lang} title={title} description={desc} alt={fachUrl(lang === 'de' ? 'en' : 'de', p.slug)} noindex={p.unlisted}>
+  <div class="wrap">
+    <a class="back" href={home(lang)}><Icon name="arrow-left" />{s.back}</a>
+    <div class="head">
+      <span class="ico" style={`view-transition-name: ico-${p.slug.replace(/[^a-z0-9-]/g, '-')}`}><Icon name={p.icon} /></span>
+      <div class="ttl">
+        <span class="label">{s.fach} {pad(p.number)}{p.example && ` · ${s.example}`}</span>
+        <h1>{title}</h1>
+        {desc && <p>{desc}</p>}
+      </div>
+      <div class="acts">
+        {p.kind === 'web' && <a class="btn acc" href={live}><Icon name="lock-key" />{s.open}</a>}
+        <a class="btn" href={url(`dl/${p.slug}.zip`)} download><Icon name="download-simple" />{s.download}</a>
+        {p.source && <a class="btn" href={p.source}><Icon name="github-logo" />{s.source}</a>}
+        {p.links.map(l => <a class="btn" href={l.url}><Icon name="arrow-square-out" />{l.label}</a>)}
+      </div>
+    </div>
+
+    {p.kind === 'web' && (
+      <section class="browser" aria-label={s.live}>
+        <div class="chrome">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button type="button" id="reload" class="cb" aria-label={lang === 'de' ? 'Neu laden' : 'Reload'}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7" /></svg></button>
+          <span class="addr mono">{abs.replace(/^https?:\/\//, '')}</span>
+          <span class="sizes" role="group" aria-label={lang === 'de' ? 'Breite' : 'Width'}>
+            <button type="button" class="cb" data-w="100%" aria-pressed="true">Desktop</button>
+            <button type="button" class="cb" data-w="820px" aria-pressed="false">Tablet</button>
+            <button type="button" class="cb" data-w="390px" aria-pressed="false">{lang === 'de' ? 'Handy' : 'Phone'}</button>
+          </span>
+          <a class="cb" href={live} target="_blank" rel="noopener" aria-label={s.openTab}><Icon name="arrow-square-out" /></a>
+        </div>
+        <div class="stage"><iframe id="frame" src={live} title={title} loading="lazy"></iframe></div>
+      </section>
+    )}
+
+    {p.kind !== 'web' && (
+      <section class="tile runbox">
+        <div class="rh">
+          <h2>{s.run}</h2>
+          {panes.length > 1 && <div class="tabs" role="group" aria-label="System">{panes.map((x, i) => <button type="button" data-os={x.os} aria-pressed={i === 0 ? 'true' : 'false'}>{x.name}</button>)}</div>}
+        </div>
+        {panes.length === 0 && <p class="soft">{s.noRun}</p>}
+        {panes.map((x, i) => (
+          <div data-pane={x.os} hidden={i > 0}>
+            <p class="soft">{x.own ? s.ownScript : s.runIntro}{p.scripts!.hasEnv && !x.own && ` ${s.envNote}`}</p>
+            <div class="cmd"><span class="pr mono" aria-hidden="true">{x.prompt}</span><code>{x.cmd}</code>
+              <button type="button" class="btn acc" data-copy={x.cmd} data-done={s.copied}><Icon name="copy" /><span>{s.copy}</span></button></div>
+            {p.port && <p class="soft mono port"><span class="led web"></span>{s.port} http://localhost:{p.port}</p>}
+            <div class="more">
+              <a class="btn" href={url(`run/${p.slug}.${x.file}`)} download={`run.${x.file}`}><Icon name="terminal-window" />{s.scriptFile}</a>
+              {x.rm && <button type="button" class="btn ghost" data-copy={x.rm} data-done={s.copied}><Icon name="copy" /><span>{s.remove}</span><code class="vh">{x.rm}</code></button>}
+            </div>
+            <details><summary>{s.viewScript}</summary><p class="sum mono">{s.checksum}: {x.sha256}</p><pre tabindex="0">{x.text}</pre></details>
+          </div>
+        ))}
+      </section>
+    )}
+
+    <div class="cols">
+      <div class="main">
+        {p.readmeHtml && <section class="tile"><span class="label">{s.readme}</span><div class="prose" set:html={p.readmeHtml} /></section>}
+        {p.changelogHtml && <section class="tile"><span class="label">CHANGELOG</span><div class="prose" set:html={p.changelogHtml} /></section>}
+      </div>
+      <aside>
+        <section class="tile"><dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {p.tags.length > 0 && <div class="tags">{p.tags.map(x => <span class="chip">{x}</span>)}</div>}</section>
+        {p.changelog.length > 0 && (
+          <section class="tile"><h3>{s.changelog}</h3>
+            <ol class="log">{p.changelog.slice(0, 12).map(c => <li><span>{c.subject}</span><small class="mono">{date(c.date, lang)} · {c.hash}</small></li>)}</ol></section>
+        )}
+      </aside>
+    </div>
+  </div>
+</Base>
+<style>
+  .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: var(--soft); font-weight: 550; }
+  .back:hover { color: var(--ink); }
+  .head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 28px; align-items: center; margin-block: 14px 32px; }
+  .ico { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 26px; background: linear-gradient(145deg, var(--metal-1), var(--metal-2)); border: 1px solid var(--line2); box-shadow: var(--shadow); }
+  .ico :global(.ic) { width: 60px; height: 60px; }
+  .ttl h1 { margin-block: 10px 0; overflow-wrap: anywhere; }
+  .ttl p { color: var(--soft); font-size: 18px; max-width: 62ch; margin-top: 12px; }
+  .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+  .soft { color: var(--soft); max-width: 68ch; }
+
+  .browser { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line2); box-shadow: var(--shadow-hi); background: var(--tile); }
+  .chrome { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--line2); }
+  .dots { display: flex; gap: 7px; margin-right: 6px; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line2); } .dots i:last-child { background: var(--acc); }
+  .addr { flex: 1; font-size: 13px; color: var(--soft); background: var(--inside); border-radius: 9px; padding: 9px 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cb { display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--soft); font: 600 13.5px var(--f-body); cursor: pointer; }
+  .cb:hover, .cb[aria-pressed='true'] { background: var(--raise); color: var(--ink); }
+  .sizes { display: flex; }
+  .stage { background: var(--inside); }
+  iframe { display: block; width: 100%; height: min(72vh, 760px); margin: 0 auto; border: 0; background: #fff; transition: max-width .35s var(--ease); }
+
+  .runbox { padding: clamp(20px, 3vw, 36px); }
+  .rh { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: var(--inside); }
+  .tabs button { font: 600 14px var(--f-body); min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: none; color: var(--soft); cursor: pointer; }
+  .tabs button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .cmd { display: flex; align-items: center; gap: 14px; margin-block: 20px 14px; padding: 12px 12px 12px 20px; background: var(--inside); border: 1px solid var(--line2); border-radius: 14px; }
+  .cmd code { flex: 1; font-size: clamp(14px, 1.3vw, 17px); overflow-wrap: anywhere; }
+  .pr { color: var(--acc-ink); }
+  .port { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 14px; }
+  .more { display: flex; flex-wrap: wrap; gap: 10px; }
+  details { margin-top: 16px; } summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: var(--soft); font-weight: 550; } summary:hover { color: var(--ink); }
+  .sum { font-size: 12.5px; color: var(--soft); overflow-wrap: anywhere; margin-bottom: 10px; }
+  pre { margin: 0; max-height: 440px; overflow: auto; font-size: 13px; line-height: 1.6; background: var(--inside); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--gap); margin-top: var(--gap); align-items: start; }
+  .main, aside { display: grid; gap: var(--gap); }
+  .main .prose { margin-top: 18px; }
+  .main:empty { display: none; } .main:empty + aside { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  dl { margin: 0; } dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  dt { color: var(--soft); } dd { margin: 0; text-align: right; font-weight: 550; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .log { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--line2); display: grid; gap: 14px; }
+  .log li { position: relative; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+  .log li::before { content: ''; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--metal-2); border: 2px solid var(--tile); box-shadow: 0 0 0 1px var(--line2); }
+  .log li:first-child::before { background: var(--acc); }
+  .log small { display: block; color: var(--soft); font-size: 12.5px; margin-top: 3px; }
+
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .head { grid-template-columns: minmax(0, 1fr); } .ico { width: 84px; height: 84px; border-radius: 20px; } .ico :global(.ic) { width: 44px; height: 44px; }
+    .sizes, .dots { display: none; }
+    .cmd { flex-wrap: wrap; padding: 16px; } .cmd .btn { width: 100%; justify-content: center; }
+  }
+</style>

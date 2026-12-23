@@ -1,0 +1,1 @@
+{ "title": { "de": "Node-Uhr", "en": "Node clock" }, "example": true, "status": "wip", "run": { "port": 3000 } }

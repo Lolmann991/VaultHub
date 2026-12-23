@@ -1,0 +1,7 @@
+---
+import Detail from '../../components/Detail.astro';
+import { all, type Project } from '../../lib/data';
+export const getStaticPaths = () => all.map(p => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props as { p: Project };
+---
+<Detail p={p} lang="de" />

@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { config } from '../config';
+import { t, url, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; title?: string; description?: string; alt: string; noindex?: boolean }
+const { lang, title, description, alt, noindex } = Astro.props;
+const s = t[lang];
+const full = title ? `${title} – ${config.name}` : config.name;
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description || s.heroText} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="alternate" hreflang={lang === 'de' ? 'en' : 'de'} href={new URL(alt, Astro.site)} />
+    <script is:inline>
+      // Vor dem ersten Zeichnen, damit nichts aufblitzt
+      (() => {
+        let v = null;
+        try { v = localStorage.getItem('vault-theme'); } catch {}
+        document.documentElement.dataset.theme = v || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">{s.skip}</a>
+    <Header lang={lang} alt={alt} />
+    <main id="inhalt"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <span class="mono">© {new Date().getFullYear()} {config.owner}</span>
+        <a class="mono" href={config.github}>GitHub</a>
+      </div>
+    </footer>
+    <script>import '../lib/ui';</script>
+  </body>
+</html>
+<style>
+  main { padding-block: 8px clamp(56px, 7vw, 110px); }
+  footer { border-top: 1px solid var(--line); padding-block: 24px; font-size: 13px; color: var(--soft); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; }
+</style>

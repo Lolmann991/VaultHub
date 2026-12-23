@@ -1,0 +1,189 @@
+@import '@fontsource/syne/600.css';
+@import '@fontsource/syne/700.css';
+@import '@fontsource/syne/800.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+/* ── Farben ─────────────────────────────────────────────
+   Dunkel: Anthrazit + Stein-Weiß (#f5f5f4) + Cyan (#3ee0ff)
+   Hell:   Hellgrau + Fast-Schwarz + dunkleres Cyan für Text (AA) */
+:root, :root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #141416;
+  --tile: #1c1c20;
+  --raise: #24242a;
+  --inside: #0d0d0f;
+  --ink: #f5f5f4;
+  --soft: #a3a3ad;
+  --faint: #6e6e78;
+  --line: rgb(245 245 244 / 0.08);
+  --line2: rgb(245 245 244 / 0.16);
+  --acc: #3ee0ff;
+  --acc-ink: #3ee0ff;
+  --acc-soft: rgb(62 224 255 / 0.12);
+  --acc-glow: rgb(62 224 255 / 0.35);
+  --on-acc: #03252e;
+  --metal-1: #3a3a42;
+  --metal-2: #1f1f24;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -18px rgb(0 0 0 / 0.75), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --shadow-hi: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 28px 60px -20px rgb(0 0 0 / 0.85), 0 0 0 1px var(--acc-soft);
+  --grain: 0.06;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #e6e6ea;
+  --tile: #f4f4f6;
+  --raise: #ffffff;
+  --inside: #d4d4da;
+  --ink: #18181b;
+  --soft: #52525c;
+  --faint: #7c7c86;
+  --line: rgb(24 24 27 / 0.08);
+  --line2: rgb(24 24 27 / 0.16);
+  --acc: #3ee0ff;
+  --acc-ink: #0a6f82;
+  --acc-soft: rgb(10 111 130 / 0.10);
+  --acc-glow: rgb(62 224 255 / 0.55);
+  --on-acc: #03252e;
+  --metal-1: #fdfdfd;
+  --metal-2: #c9c9d0;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 16px 36px -18px rgb(24 24 27 / 0.28), 0 2px 5px -2px rgb(24 24 27 / 0.12);
+  --shadow-hi: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 26px 54px -20px rgb(24 24 27 / 0.35), 0 0 0 1px var(--acc-soft);
+  --grain: 0.045;
+}
+
+:root {
+  --r: 16px;
+  --r-sm: 10px;
+  --gap: 16px;
+  --f-display: 'Syne', 'Inter Variable', system-ui, sans-serif;
+  --f-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --pad: max(4vw, 20px);
+  --max: 1360px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--f-body);
+  font-feature-settings: 'ss01', 'cv11';
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* Körnung über allem, nicht animiert */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main { flex: 1; }
+img, svg, iframe { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.05; margin: 0; letter-spacing: -0.01em; font-weight: 700; }
+h1 { font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; letter-spacing: -0.025em; }
+h2 { font-size: clamp(26px, 2.6vw, 36px); }
+h3 { font-size: 20px; }
+p { margin: 0; }
+code, pre, kbd, .mono { font-family: var(--f-mono); }
+::selection { background: var(--acc); color: var(--on-acc); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--pad); }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--acc); color: var(--on-acc); padding: 10px 16px; border-radius: 8px; font-weight: 600; }
+.skip:focus { left: 16px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Kacheln ───────────────────────────────────────────── */
+.tile {
+  background: var(--tile);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2vw, 26px);
+  position: relative;
+  overflow: hidden;
+}
+.label {
+  font: 500 12.5px/1.2 var(--f-mono);
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.label .p { color: var(--acc-ink); }
+
+/* ── Knöpfe ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px; padding: 0 18px;
+  border-radius: 12px; border: 1px solid var(--line2);
+  background: var(--raise); color: var(--ink);
+  font: 600 15px/1 var(--f-body); text-decoration: none; cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .2s var(--ease), border-color .2s, background .2s;
+}
+.btn:hover { border-color: var(--acc-ink); }
+.btn:active { transform: translateY(1px); }
+.btn.acc { background: var(--acc); color: var(--on-acc); border-color: transparent; }
+.btn.acc:hover { box-shadow: 0 0 0 4px var(--acc-soft), 0 10px 30px -8px var(--acc-glow); }
+.btn.ghost { background: transparent; box-shadow: none; }
+.btn .ic { width: 20px; height: 20px; }
+.iconbtn {
+  width: 44px; height: 44px; display: inline-grid; place-items: center;
+  border-radius: 12px; border: 1px solid var(--line2); background: var(--tile); color: var(--ink);
+  cursor: pointer; text-decoration: none; font: 700 13px var(--f-mono);
+  transition: border-color .2s;
+}
+.iconbtn:hover { border-color: var(--acc-ink); }
+.iconbtn .ic { width: 22px; height: 22px; }
+
+/* Duotone-Icons: die halbtransparente Fläche wird Cyan */
+.ic { width: 24px; height: 24px; flex: none; display: inline-block; vertical-align: middle; }
+.ic path[opacity], .ic circle[opacity], .ic rect[opacity], .ic polygon[opacity] { fill: var(--acc); opacity: 0.45; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 12.5px/1 var(--f-mono); color: var(--soft);
+  padding: 6px 9px; border-radius: 8px; background: var(--raise); border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.led { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+.led.web { background: var(--acc); box-shadow: 0 0 10px var(--acc-glow); }
+.led.wip { background: transparent; border: 1.5px dashed var(--soft); }
+.led.archived { background: transparent; border: 1.5px solid var(--faint); }
+
+/* ── Seitenübergänge (ohne JavaScript) ─────────────────── */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; animation-timing-function: var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ── Fließtext aus README & Co. ────────────────────────── */
+.prose { font-size: 16.5px; line-height: 1.7; max-width: 72ch; }
+.prose > * + * { margin-top: 0.9em; }
+.prose h1, .prose h2, .prose h3 { margin-top: 1.4em; }
+.prose h1 { font-size: 30px; } .prose h2 { font-size: 24px; } .prose h3 { font-size: 19px; }
+.prose a { color: var(--acc-ink); text-underline-offset: 3px; }
+.prose code { font-size: 0.88em; background: var(--raise); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); }
+.prose pre { background: var(--inside); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 14px; line-height: 1.55; }
+.prose pre code { background: none; border: 0; padding: 0; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose img { border-radius: 12px; height: auto; }
+.prose table { border-collapse: collapse; display: block; overflow-x: auto; }
+.prose th, .prose td { border-bottom: 1px solid var(--line2); padding: 8px 12px; text-align: left; }
+.prose blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--acc); color: var(--soft); }

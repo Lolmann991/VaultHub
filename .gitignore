@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+src/data/projects.json
+.DS_Store
+.env
+# Build-Reste in Projekten
+projects/*/node_modules/
+projects/*/.venv/
+projects/*/__pycache__/
