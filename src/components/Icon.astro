@@ -1,0 +1,13 @@
+---
+// Duotone-Icons aus Phosphor, zur Bauzeit direkt ins HTML geschrieben.
+// Namen: https://phosphoricons.com (z. B. "terminal-window")
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { name: string; class?: string }
+const { name, class: cls } = Astro.props;
+const dir = path.resolve('node_modules/@phosphor-icons/core/assets/duotone');
+const file = path.join(dir, `${name}-duotone.svg`);
+const raw = fs.readFileSync(fs.existsSync(file) ? file : path.join(dir, 'package-duotone.svg'), 'utf8');
+const svg = raw.replace('<svg ', `<svg class="ic ${cls ?? ''}" aria-hidden="true" `);
+---
+<Fragment set:html={svg} />

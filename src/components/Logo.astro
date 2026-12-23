@@ -1,0 +1,20 @@
+---
+interface Props { size?: number; word?: boolean }
+const { size = 34, word = true } = Astro.props;
+---
+<span class="logo">
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="3" y="3" width="58" height="58" rx="16" fill="var(--ink)" />
+    <circle cx="32" cy="32" r="18.5" fill="none" stroke="var(--bg)" stroke-width="4" />
+    <g stroke="var(--bg)" stroke-width="4" stroke-linecap="round">
+      <path d="M32 21v22M21 32h22" />
+    </g>
+    <circle cx="32" cy="32" r="5.5" fill="var(--acc)" stroke="var(--bg)" stroke-width="3" />
+    <path d="M7 24v5M7 35v5" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" opacity=".6" />
+  </svg>
+  {word && <span class="word">VaultHub</span>}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 11px; }
+  .word { font: 800 21px/1 var(--f-display); letter-spacing: -0.02em; }
+</style>

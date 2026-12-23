@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { config } from '../config';
+import { listed } from '../lib/data';
+import { t, aboutUrl, home, type Lang } from '../lib/i18n';
+import { Content as De } from '../../content/about.de.md';
+import { Content as En } from '../../content/about.en.md';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const tags = Object.entries(listed.flatMap(p => p.tags).reduce<Record<string, number>>((a, x) => ({ ...a, [x]: (a[x] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).slice(0, 12);
+---
+<Base lang={lang} title={s.about} alt={aboutUrl(lang === 'de' ? 'en' : 'de')}>
+  <div class="wrap grid">
+    <section class="tile who"><h1>{s.about}</h1><div class="prose">{lang === 'de' ? <De /> : <En />}</div></section>
+    <a class="tile link" href={config.github}><Icon name="github-logo" /><span><strong>{config.owner}</strong>GitHub</span></a>
+    <a class="tile link" href={home(lang)}><Icon name="vault" /><span><strong>{listed.length} {s.projects}</strong>{s.stored}</span></a>
+    {config.links.map(l => <a class="tile link" href={l.url}><Icon name="arrow-square-out" /><span><strong>{l.label}</strong>{l.url.replace(/^https?:\/\//, '')}</span></a>)}
+    {tags.length > 0 && <section class="tile"><span class="label">{s.tags}</span><div class="tags">{tags.map(([x, n]) => <span class="chip">{x} {n > 1 && `×${n}`}</span>)}</div></section>}
+  </div>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+  .who { grid-row: span 6; padding: clamp(24px, 4vw, 56px); min-height: 420px; } .who h1 { margin-bottom: 26px; }
+  .link { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--soft); font-size: 14.5px; transition: border-color .2s; overflow-wrap: anywhere; }
+  .link:hover { border-color: var(--acc-ink); } .link strong { display: block; color: var(--ink); font: 700 20px/1.2 var(--f-display); }
+  .link :global(.ic) { width: 40px; height: 40px; color: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } .who { min-height: 0; grid-row: auto; } }
+</style>

@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Locker from './Locker.astro';
+import VaultDoor from './VaultDoor.astro';
+import { listed, byUpdated } from '../lib/data';
+import { t, loc, home, fachUrl, pad, date, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const count = (k: string) => listed.filter(p => p.kind === k).length;
+const web = count('web'), prog = count('program'), other = count('other');
+const pinned = listed.filter(p => p.pinned);
+const feature = [...pinned, ...byUpdated.filter(p => !p.pinned)].slice(0, 2);
+const filters = [['all', s.filterAll, listed.length], ['web', s.web, web], ['program', s.programs, prog], ['other', s.other, other]].filter(f => f[0] === 'all' || f[2]);
+---
+<Base lang={lang} alt={home(lang === 'de' ? 'en' : 'de')}>
+  <div class="wrap">
+    <section class="bento">
+      <div class="tile hero">
+        <svg class="shapes" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <g fill="none" stroke="var(--line2)"><circle cx="470" cy="250" r="230" /><circle cx="470" cy="250" r="290" /><circle cx="470" cy="250" r="350" /></g>
+        </svg>
+        <div class="copy">
+          <h1>{s.heroTitle.split(/(?<=\.) /).map(x => <span>{x} </span>)}</h1>
+          <p>{s.heroText}</p>
+          <div class="term mono">
+            <div><span class="p">$</span> vault status<span class="cur" aria-hidden="true"></span></div>
+            <div class="o">{listed.length} {s.stored}</div>
+            {byUpdated[0] && <div class="o">{date(byUpdated[0].updated, lang)} · {byUpdated[0].slug}</div>}
+          </div>
+        </div>
+        <div class="art"><VaultDoor /></div>
+      </div>
+
+      <div class="tile count">
+        <span class="label">{s.stored}</span>
+        <strong>{pad(listed.length)}</strong>
+        <div class="split">
+          <div class="meter" aria-hidden="true"><i style={`flex:${web}`}></i><i style={`flex:${prog}`}></i><i style={`flex:${other}`}></i></div>
+          <span>{web} {s.web}</span><span>{prog} {s.programs}</span>
+        </div>
+      </div>
+
+      <div class="tile recent">
+        <span class="label">{s.recent}</span>
+        <ul>
+          {byUpdated.slice(0, 4).map(p => (
+            <li><a href={fachUrl(lang, p.slug)}><Icon name={p.icon} /><span>{loc(p.title, lang)}</span></a></li>
+          ))}
+        </ul>
+      </div>
+
+      {feature.map(p => <div class="feat"><Locker p={p} lang={lang} big /></div>)}
+    </section>
+
+    <section class="all" id="faecher">
+      <div class="tools">
+        <h2>{s.all} <span class="n mono" id="hits" aria-live="polite">{listed.length}</span></h2>
+        <label class="prompt mono"><span aria-hidden="true">vault&nbsp;›</span><span class="vh">{s.searchLabel}</span>
+          <input id="q" type="search" placeholder={s.searchPh} autocomplete="off" spellcheck="false" /><kbd aria-hidden="true">/</kbd></label>
+        <div class="filters" role="group" aria-label={s.filter}>
+          {filters.map(([k, l, n]) => <button type="button" data-filter={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{l} <span>{n}</span></button>)}
+        </div>
+        <label class="sort"><span class="vh">{s.sort}</span><Icon name="sort-ascending" />
+          <select id="sort"><option value="new">{s.sortNew}</option><option value="added">{s.sortAdded}</option><option value="az">{s.sortAz}</option></select></label>
+      </div>
+      <ul class="grid" id="grid">{byUpdated.map(p => <li><Locker p={p} lang={lang} /></li>)}</ul>
+      <p class="none" id="none" hidden={listed.length > 0}>{s.none}</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(236px, auto) minmax(236px, auto); gap: var(--gap); }
+  .hero { grid-column: span 2; grid-row: span 2; padding: clamp(24px, 3vw, 44px); display: flex; min-height: 500px; }
+  .shapes { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .copy { position: relative; z-index: 1; width: 56%; display: flex; flex-direction: column; gap: 18px; }
+  .copy h1 { font-size: clamp(34px, 2.95vw, 46px); }
+  .copy h1 span { display: block; }
+  .copy > p { color: var(--soft); max-width: 34ch; }
+  .art { position: absolute; width: min(70%, 460px); right: -26%; top: 50%; transform: translateY(-50%); }
+  .term { margin-top: auto; align-self: start; font-size: 13.5px; line-height: 1.75; background: var(--inside); border: 1px solid var(--line2); border-radius: 12px; padding: 13px 16px; max-width: 100%; overflow-wrap: anywhere; }
+  .term .p { color: var(--acc-ink); }
+  .term .o { color: var(--soft); }
+  .cur { display: inline-block; width: 8px; height: 1.1em; margin-left: 8px; vertical-align: -2px; background: var(--acc); animation: blink 1.2s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .count { display: flex; flex-direction: column; justify-content: space-between; }
+  .count strong { font: 800 clamp(72px, 8vw, 116px)/.9 var(--f-display); letter-spacing: -.05em; }
+  .split { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font: 500 13px var(--f-mono); color: var(--soft); }
+  .meter { width: 100%; height: 8px; display: flex; gap: 4px; }
+  .meter i { min-width: 0; border-radius: 4px; background: var(--acc); }
+  .meter i:nth-child(2) { background: var(--ink); } .meter i:nth-child(3) { background: var(--faint); }
+  .recent ul { list-style: none; margin: 12px -8px -8px; padding: 0; }
+  .recent a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 8px; border-radius: 10px; text-decoration: none; font-weight: 550; font-size: 15px; }
+  .recent a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .recent a:hover { background: var(--raise); }
+
+  .all { margin-top: clamp(44px, 5vw, 76px); }
+  .tools { display: grid; grid-template-columns: auto minmax(200px, 1fr) auto auto; gap: 14px; align-items: center; margin-bottom: 22px; }
+  .tools h2 { margin-right: 18px; }
+  .n { font-size: 15px; font-weight: 500; color: var(--soft); letter-spacing: 0; vertical-align: 8px; }
+  .prompt { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 12px; background: var(--inside); border: 1px solid var(--line2); font-size: 14.5px; }
+  .prompt > span:first-child { color: var(--acc-ink); white-space: nowrap; }
+  .prompt:focus-within { border-color: var(--acc-ink); box-shadow: 0 0 0 4px var(--acc-soft); }
+  .prompt input { flex: 1; height: 100%; font: 400 16px var(--f-mono); color: var(--ink); background: none; border: 0; outline: 0; padding: 0; }
+  .prompt input::placeholder { color: var(--soft); opacity: 1; }
+  kbd { font-size: 12px; color: var(--soft); border: 1px solid var(--line2); border-radius: 6px; padding: 2px 7px; }
+  .filters { display: flex; gap: 4px; background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+  .filters button { font: 600 14px var(--f-body); min-height: 40px; padding: 0 13px; color: var(--soft); background: none; border: 0; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+  .filters button span { font: 500 12px var(--f-mono); margin-left: 3px; }
+  .filters button:hover { color: var(--ink); }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .sort { display: flex; align-items: center; gap: 8px; height: 48px; padding-left: 12px; background: var(--tile); border: 1px solid var(--line); border-radius: 12px; }
+  .sort:focus-within { border-color: var(--acc-ink); }
+  select { height: 100%; font: 500 14px var(--f-body); color: var(--ink); background: var(--tile); border: 0; border-radius: 12px; padding: 0 10px 0 2px; cursor: pointer; outline-offset: -2px; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .grid > li { display: grid; } .grid > li[hidden] { display: none; }
+  .none { text-align: center; padding: 56px 16px; color: var(--soft); font-family: var(--f-mono); font-size: 15px; border: 1px dashed var(--line2); border-radius: var(--r); }
+
+  @media (max-width: 1180px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+    .hero { grid-row: auto; min-height: 460px; }
+    .copy h1 { font-size: clamp(34px, 5vw, 54px); }
+    .art { right: -14%; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tools { grid-template-columns: minmax(0, 1fr) auto; }
+    .tools h2 { grid-column: 1 / -1; } .prompt { grid-column: 1 / -1; }
+    .filters { justify-self: start; }
+  }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 580px) {
+    .bento, .grid { grid-template-columns: minmax(0, 1fr); }
+    .hero { grid-column: auto; min-height: 0; padding-bottom: 210px; }
+    .copy { width: 100%; }
+    .art { width: 330px; right: 50%; top: auto; bottom: -150px; transform: translateX(50%); }
+    .count { min-height: 210px; }
+    .tools { grid-template-columns: minmax(0, 1fr); }
+    .filters { justify-self: stretch; } .filters button { flex: 1; padding: 0 6px; }
+    .sort select { flex: 1; } kbd { display: none; }
+  }
+</style>

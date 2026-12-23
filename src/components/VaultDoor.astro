@@ -1,0 +1,61 @@
+---
+// Tresortür-Illustration. Das Handrad dreht sich leicht beim Überfahren der Kachel.
+const bolts = Array.from({ length: 12 }, (_, i) => i * 30);
+const spokes = [0, 60, 120, 180, 240, 300];
+---
+<svg class="door" viewBox="0 0 400 400" aria-hidden="true">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--metal-1)" /><stop offset="1" stop-color="var(--metal-2)" />
+    </linearGradient>
+    <linearGradient id="m2" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="var(--metal-1)" /><stop offset="1" stop-color="var(--metal-2)" />
+    </linearGradient>
+    <radialGradient id="g" cx=".5" cy=".5" r=".5">
+      <stop offset=".55" stop-color="var(--acc)" stop-opacity="0" />
+      <stop offset=".86" stop-color="var(--acc)" stop-opacity=".45" />
+      <stop offset="1" stop-color="var(--acc)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <!-- Lichtspalt und Rahmen -->
+  <circle cx="200" cy="200" r="198" fill="url(#g)" class="glow" />
+  <circle cx="200" cy="200" r="182" fill="url(#m2)" />
+  <circle cx="200" cy="200" r="182" fill="none" stroke="var(--line2)" stroke-width="1.5" />
+  <circle cx="200" cy="200" r="164" fill="var(--inside)" />
+  <!-- Bolzen -->
+  {bolts.map(a => <rect x="190" y="26" width="20" height="26" rx="5" fill="url(#m)" stroke="var(--line2)" transform={`rotate(${a} 200 200)`} />)}
+  <!-- Türblatt -->
+  <circle cx="200" cy="200" r="150" fill="url(#m)" />
+  <path d="M76 116a150 150 0 0 1 248 0" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" />
+  <circle cx="200" cy="200" r="126" fill="none" stroke="var(--line2)" stroke-width="2" />
+  <circle cx="200" cy="200" r="104" fill="url(#m2)" stroke="var(--line2)" />
+  {[45, 135, 225, 315].map(a => <circle cx="200" cy="86" r="5" fill="var(--metal-2)" stroke="var(--line2)" transform={`rotate(${a} 200 200)`} />)}
+  <!-- Zahlenskala -->
+  <g stroke="var(--ink)" stroke-opacity=".35">
+    {Array.from({ length: 60 }, (_, i) => <path d={`M200 ${i % 5 ? 102 : 98}V108`} stroke-width={i % 5 ? 1 : 2} transform={`rotate(${i * 6} 200 200)`} />)}
+  </g>
+  <!-- Handrad -->
+  <g class="wheel">
+    <circle cx="200" cy="200" r="62" fill="none" stroke="var(--ink)" stroke-opacity=".16" stroke-width="14" />
+    <circle cx="200" cy="200" r="62" fill="none" stroke="var(--ink)" stroke-width="7" />
+    {spokes.map(a => (
+      <g transform={`rotate(${a} 200 200)`}>
+        <path d="M200 186V122" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" />
+        <circle cx="200" cy="118" r="9" fill="var(--ink)" />
+        <circle cx="197.5" cy="115.5" r="3" fill="var(--bg)" fill-opacity=".35" />
+      </g>
+    ))}
+    <circle cx="200" cy="200" r="24" fill="var(--ink)" />
+    <circle cx="200" cy="200" r="11" fill="var(--acc)" />
+  </g>
+  <!-- Scharniere -->
+  <rect x="8" y="128" width="26" height="44" rx="7" fill="url(#m)" stroke="var(--line2)" />
+  <rect x="8" y="228" width="26" height="44" rx="7" fill="url(#m)" stroke="var(--line2)" />
+</svg>
+<style>
+  .door { display: block; width: 100%; height: auto; overflow: visible; }
+  .wheel { transform-origin: 200px 200px; transition: transform 1.1s cubic-bezier(.3, .1, .2, 1); }
+  .glow { opacity: .55; transition: opacity .6s; }
+  :global(.hero:hover) .wheel { transform: rotate(60deg); }
+  :global(.hero:hover) .glow { opacity: 1; }
+</style>

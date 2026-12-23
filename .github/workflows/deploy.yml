@@ -1,0 +1,60 @@
+name: Tresor veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # ganze Historie, daraus entstehen Datum und Änderungen je Projekt
+          persist-credentials: false # Projekt-Builds sollen keinen Zugriff auf den Token haben
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            projects/*/package-lock.json
+      - run: npm ci
+      # Adresse aus dem Repo-Namen: <name>.github.io liegt auf /, alles andere auf /<repo>/
+      - name: Adresse bestimmen
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"; repo="${GITHUB_REPOSITORY#*/}"
+          if [ -f public/CNAME ]; then origin="https://$(tr -d '[:space:]' < public/CNAME)"; base="/"
+          elif [ "${repo,,}" = "$owner.github.io" ]; then origin="https://$owner.github.io"; base="/"
+          else origin="https://$owner.github.io"; base="/$repo/"; fi
+          echo "VAULT_ORIGIN=$origin" >> "$GITHUB_ENV"
+          echo "VAULT_BASE=$base" >> "$GITHUB_ENV"
+          echo "Adresse: $origin$base"
+      - run: npm run build
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import VaultDoor from '../components/VaultDoor.astro';
+import { t, home } from '../lib/i18n';
+const s = t.de;
+---
+<Base lang="de" title="404" alt={home('en')} noindex>
+  <div class="wrap nf hero">
+    <div><h1>{s.notFound}</h1><p>{s.notFoundText}</p><p lang="en">{t.en.notFoundText}</p><a class="btn acc" href={home('de')}>{s.back}</a></div>
+    <VaultDoor />
+  </div>
+</Base>
+<style>
+  .nf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; min-height: 70vh; }
+  .nf p { color: var(--soft); margin-top: 14px; max-width: 46ch; } .btn { margin-top: 26px; }
+  @media (max-width: 760px) { .nf { grid-template-columns: minmax(0, 1fr); } }
+</style>

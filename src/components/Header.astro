@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { config } from '../config';
+import { t, home, aboutUrl, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+const s = t[lang];
+const here = Astro.url.pathname;
+const nav = [
+  { href: home(lang), label: s.projects, icon: 'vault', cur: here === home(lang) },
+  { href: aboutUrl(lang), label: s.about, icon: 'user-circle', cur: here === aboutUrl(lang) },
+  { href: config.github, label: 'GitHub', icon: 'github-logo', cur: false },
+];
+---
+<header>
+  <div class="wrap bar">
+    <a class="home" href={home(lang)} aria-label={config.name}><Logo /></a>
+    <button class="iconbtn" id="menu-open" type="button" aria-label={s.menu} aria-haspopup="dialog"><Icon name="list" /></button>
+  </div>
+</header>
+<dialog id="menu" aria-label={s.menu}>
+  <div class="head">
+    <span class="label"><span class="p">$</span> cd</span>
+    <button class="iconbtn" id="menu-close" type="button" aria-label={s.close}><Icon name="x" /></button>
+  </div>
+  <nav>
+    {nav.map(n => <a href={n.href} aria-current={n.cur ? 'page' : undefined}><Icon name={n.icon} />{n.label}</a>)}
+  </nav>
+  <div class="foot">
+    <button class="btn" type="button" id="theme"><Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" />{s.theme}</button>
+    <a class="btn" href={alt} hreflang={lang === 'de' ? 'en' : 'de'}><Icon name="translate" />{s.language}</a>
+  </div>
+</dialog>
+<style>
+  header { position: sticky; top: 0; z-index: 50; padding-block: 14px; background: linear-gradient(var(--bg) 62%, transparent); }
+  .bar { display: flex; align-items: center; justify-content: space-between; }
+  .home { text-decoration: none; }
+  dialog {
+    margin: 12px 12px auto auto; width: min(420px, calc(100vw - 24px)); max-width: none;
+    padding: 20px; border: 1px solid var(--line2); border-radius: 22px;
+    background: var(--tile); color: var(--ink); box-shadow: var(--shadow-hi);
+  }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+  dialog[open] { animation: in .28s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  nav { display: grid; margin-block: 14px 22px; }
+  nav a {
+    display: flex; align-items: center; gap: 16px; padding: 13px 10px; border-radius: 12px;
+    font: 700 28px/1.1 var(--f-display); text-decoration: none; transition: background .2s;
+  }
+  nav a :global(.ic) { width: 30px; height: 30px; }
+  nav a:hover { background: var(--raise); }
+  nav a[aria-current] { color: var(--acc-ink); }
+  .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .foot .btn { justify-content: center; padding-inline: 10px; }
+  :global([data-theme='dark'] .i-moon), :global([data-theme='light'] .i-sun) { display: none; }
+</style>

@@ -1,0 +1,78 @@
+---
+// Ein Projekt als Schließfach: Tür mit Nummernschild, Icon, Text und Schlüsselloch.
+import Icon from './Icon.astro';
+import { t, loc, fachUrl, pad, date, type Lang } from '../lib/i18n';
+import type { Project } from '../lib/data';
+interface Props { p: Project; lang: Lang; big?: boolean }
+const { p, lang, big = false } = Astro.props;
+const s = t[lang];
+const type = p.kind === 'web' ? s.web : p.kind === 'program' ? s.program : s.other;
+const led = p.status !== 'done' ? p.status : p.kind === 'web' ? 'web' : '';
+---
+<a class:list={['locker', { big }]} href={fachUrl(lang, p.slug)}
+  data-title={loc(p.title, lang).toLowerCase()} data-kind={p.kind}
+  data-text={[loc(p.title, lang), loc(p.description, lang), ...p.tags, p.slug, s.status[p.status], type].join(' ').toLowerCase()}
+  data-updated={p.updated} data-created={p.created}>
+  <span class="cavity" aria-hidden="true"></span>
+  <span class="door">
+    <span class="top">
+      <span class="plate"><span class="vh">{s.fach} </span>{pad(p.number)}</span>
+      <span class="state"><span class:list={['led', led]}></span>{p.status === 'done' ? type : s.status[p.status]}</span>
+    </span>
+    <span class="body">
+      <span class="ico" style={`view-transition-name: ico-${p.slug.replace(/[^a-z0-9-]/g, '-')}${big ? '-pin' : ''}`}><Icon name={p.icon} /></span>
+      <span class="txt">
+        <strong>{loc(p.title, lang)}</strong>
+        <span class="desc">{loc(p.description, lang) || p.slug}</span>
+      </span>
+    </span>
+    <span class="bottom">
+      <span class="tags">{(p.example ? [s.example, ...p.tags] : p.tags).slice(0, big ? 5 : 3).join(' · ') || date(p.updated, lang)}</span>
+      <svg class="key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" /><path d="M12 7.5a2.6 2.6 0 0 1 1.3 4.85L14 17h-4l.7-4.65A2.6 2.6 0 0 1 12 7.5Z" /></svg>
+    </span>
+  </span>
+</a>
+<style>
+  .locker {
+    display: block; position: relative; text-decoration: none; color: inherit;
+    border-radius: var(--r); perspective: 900px; min-height: 236px;
+  }
+  /* Innenraum, der sichtbar wird, wenn die Tür aufgeht */
+  .cavity {
+    position: absolute; inset: 0; border-radius: var(--r);
+    background: radial-gradient(120% 90% at 85% 50%, var(--acc-glow), transparent 60%), var(--inside);
+    border: 1px solid var(--line); opacity: 0; transition: opacity .3s;
+  }
+  .door {
+    position: relative; display: flex; flex-direction: column; height: 100%;
+    background: linear-gradient(145deg, color-mix(in oklab, var(--tile), var(--ink) 2.5%), var(--tile) 55%);
+    border: 1px solid var(--line); border-radius: var(--r); padding: 18px;
+    box-shadow: var(--shadow);
+    transform-origin: left center; transition: transform .45s var(--ease), box-shadow .45s;
+  }
+  .door::before { /* innere Fräskante */
+    content: ''; position: absolute; inset: 6px; border-radius: 11px; border: 1px solid var(--line); pointer-events: none;
+  }
+  .locker:hover .cavity, .locker:focus-visible .cavity { opacity: 1; }
+  .locker:hover .door, .locker:focus-visible .door { transform: rotateY(-9deg); box-shadow: var(--shadow-hi); }
+  @media (prefers-reduced-motion: reduce) { .locker:hover .door, .locker:focus-visible .door { transform: none; border-color: var(--acc-ink); } }
+  .top, .bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .plate {
+    font: 700 13px/1 var(--f-mono); padding: 6px 9px; border-radius: 7px;
+    background: linear-gradient(var(--metal-1), var(--metal-2)); border: 1px solid var(--line2); color: var(--ink);
+  }
+  .state { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1 var(--f-mono); color: var(--soft); }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 14px; justify-content: center; padding-block: 18px 14px; }
+  .ico { display: inline-grid; width: max-content; }
+  .ico :global(.ic) { width: 40px; height: 40px; }
+  strong { display: block; font: 700 20px/1.15 var(--f-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .desc { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--soft); font-size: 14.5px; line-height: 1.45; margin-top: 5px; }
+  .tags { font: 500 12.5px/1.3 var(--f-mono); color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .key { width: 24px; height: 24px; flex: none; }
+  .key circle { fill: var(--raise); stroke: var(--line2); }
+  .key path { fill: var(--ink); opacity: .75; }
+  .locker:hover .key path { fill: var(--acc-ink); opacity: 1; }
+  .big { min-height: 0; height: 100%; }
+  .big strong { font-size: 26px; }
+  .big .ico :global(.ic) { width: 52px; height: 52px; }
+</style>
