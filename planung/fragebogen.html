@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultHub Fragebogen</title>
+<meta name="claude:search" content="Ein ausführlicher Fragebogen zur Planung einer GitHub-Pages-Seite, die viele kleine Projekte in einem einzigen Repository sammelt und hostet. Man stuft Features als Muss, Soll, Kann oder Nein ein, wählt Optionen für statische und serverbasierte Projekte und legt das Design mit einer Live-Vorschau fest. Steinfarbener Grund, weiße Felder, ziegelrote Akzente, wie ein Lastenheft oder Anforderungskatalog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Inter:wght@400;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&family=Fraunces:opsz,wght@9..144,600&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--soft:light-dark(#5b5650,#a9a29a);--panel:light-dark(#fff,#221f1c);--line:light-dark(#cfc9c0,#3a3530);--br:light-dark(#c8371e,#e85a3f);--brs:light-dark(#f7e1dc,#3a1e18);--sel:light-dark(#fbefec,#2c1a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0}
+.lead{font-size:18px;max-width:62ch;margin-top:14px;color:var(--soft)}
+header.band{background:var(--ink);color:var(--bg);padding-bottom:0}
+header .lead{color:color-mix(in oklab,var(--bg) 78%,var(--ink))}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.meter{background:var(--panel);color:var(--ink);padding:20px;border-radius:4px 4px 0 0}
+.meter .big{font-size:52px;font-weight:800;line-height:1}
+.meter .big small{font-size:20px;color:var(--soft);font-weight:500}
+.rows{display:grid;gap:7px;margin-top:14px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row a{color:inherit;text-decoration:none}.row a:hover{color:var(--br)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--br);width:0;transition:width .3s}
+.row span:last-child{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:5}
+nav.scroll a{flex:none;padding:8px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav.scroll a:hover{background:var(--sel)}
+nav .st{margin-left:auto;flex:none;align-self:center;font-size:14px;color:var(--soft);padding-left:12px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+section.band{border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:24px;max-width:70ch}
+.sh p{color:var(--soft)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,2.4vw,24px);margin-bottom:16px}
+.q>p.h{color:var(--soft);margin-top:4px;font-size:15px;max-width:70ch}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:14px}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--soft)}
+.opt:has(input:checked){border-color:var(--br);background:var(--sel)}
+.opt:has(input:focus-visible){outline:3px solid var(--br);outline-offset:2px}
+.opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--br)}
+.opt b{font-weight:600;display:block;line-height:1.3}
+.opt small{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:3px}
+.rec{display:inline-block;font-size:12px;font-weight:600;color:var(--br);border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;margin-top:12px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+details.note{margin-top:12px}
+details.note summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+details.note summary:hover{color:var(--br)}
+details.note[open] summary,details.note.has summary{color:var(--br)}
+details.note textarea{min-height:70px;margin-top:4px}
+/* Prioritäten-Tabelle */
+.pt{margin-top:14px;border-top:2px solid var(--ink)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pr b{font-weight:600;display:block;line-height:1.3}
+.pr small{display:block;color:var(--soft);font-size:14px;line-height:1.4}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(56px,1fr));border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 6px;font-size:14px;font-weight:500;cursor:pointer;border-left:1px solid var(--line)}
+.seg label:first-child{border-left:0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:focus-visible){outline:3px solid var(--br);outline-offset:-3px}
+.seg label:has(input:checked){color:#fff}
+.seg label.m:has(input:checked){background:var(--br)}
+.seg label.s:has(input:checked){background:light-dark(#8a4a3c,#b0705f)}
+.seg label.k:has(input:checked){background:light-dark(#76706a,#6d665f)}
+.seg label.n:has(input:checked){background:light-dark(#2b2724,#4a4440)}
+.pthead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:var(--soft)}
+.pthead button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+@media(max-width:640px){.pr{grid-template-columns:minmax(0,1fr)}.seg{width:100%}}
+/* Stil-Karten */
+.moods{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.mood{grid-template-columns:minmax(0,1fr);padding:10px;gap:8px}
+.mood input{position:absolute;opacity:0;pointer-events:none}
+.mood{position:relative}
+.mood .tick{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;background:var(--br);color:#fff;display:none;place-items:center;font-size:13px;font-weight:700;z-index:2}
+.mood:has(input:checked) .tick{display:grid}
+.mv{height:104px;border-radius:4px;overflow:hidden;position:relative;display:grid;gap:6px;padding:10px;grid-template-rows:12px 1fr}
+.mv i,.mv u{display:block;text-decoration:none}
+.mv .k{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mv-minimal{background:#fafafa}.mv-minimal i{background:#111;width:40%;height:6px;margin-top:3px}.mv-minimal u{border:1px solid #e4e4e4;background:#fff}
+.mv-terminal{background:#0b0f0b;font:10px/1.4 "JetBrains Mono",monospace;color:#5dff8f;grid-template-rows:1fr;align-content:start}
+.mv-editorial{background:#f4f0e8;grid-template-rows:26px 1fr}.mv-editorial i{font:700 20px/1 "Playfair Display",serif;color:#111;border-bottom:2px solid #111}.mv-editorial u{border-top:1px solid #111}
+.mv-brutal{background:#ffe600}.mv-brutal i{background:#000;width:60%}.mv-brutal u{background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000}
+.mv-retro{background:#008080;padding:8px}.mv-retro i{background:#000080;border:2px outset #c0c0c0}.mv-retro u{background:#c0c0c0;border:2px outset #fff}
+.mv-futur{background:radial-gradient(circle at 70% 30%,#123a5a,#05080f)}.mv-futur i{border-bottom:1px solid #3ee0ff;width:70%}.mv-futur u{border:1px solid #3ee0ff;background:rgba(62,224,255,.08);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.mv-glass{background:linear-gradient(135deg,#ff7eb3,#7a5cff 55%,#2ad0ff)}.mv-glass i{background:rgba(255,255,255,.5);border-radius:6px;width:50%}.mv-glass u{background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.6);border-radius:10px}
+.mv-bento{background:#f2f2f4;grid-template-rows:1fr}.mv-bento .k{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.mv-bento u{background:#fff;border-radius:12px}.mv-bento u:first-child{grid-row:span 2;background:#1d1d1f}
+.mv-playful{background:#fff4d6}.mv-playful i{background:#ff5d8f;border-radius:999px;width:55%}.mv-playful u{border-radius:16px;background:#6bd0ff;border:2px solid #222}.mv-playful u+u{background:#ffd23f;transform:rotate(3deg)}
+.mv-organic{background:#ece4d6}.mv-organic i{background:#5f7a52;border-radius:999px;width:35%}.mv-organic u{background:#d7c4a6;border-radius:40% 60% 55% 45%/50% 45% 55% 50%}
+.mv-luxury{background:#0e0d0c}.mv-luxury i{font:600 15px/1 "Fraunces",serif;color:#e8dcc2;letter-spacing:.04em}.mv-luxury u{border:1px solid #6d5f45}
+.mv-os{background:linear-gradient(#5aa0e8,#2f6db5);grid-template-rows:1fr}.mv-os .k{grid-template-columns:16px 1fr;gap:6px}.mv-os .k>b{display:grid;gap:5px;align-content:start}.mv-os .k>b>s{display:block;width:16px;height:16px;background:#ffd04a;border-radius:3px}.mv-os u{background:#fff;border-radius:5px;border-top:9px solid #ddd;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+/* Schrift-Karten */
+.fonts{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.fs{font-size:30px;line-height:1.1;display:block;margin:4px 0 2px;color:var(--ink)}
+/* Farben */
+.colrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.sw{width:44px;height:44px;border-radius:6px;border:2px solid var(--panel);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--br)}
+input[type=color]{width:64px;height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:3px;cursor:pointer}
+.colrow output{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--br);margin-top:16px;height:32px}
+.rl{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+/* Design-Bereich mit Vorschau */
+.dz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:start}
+.pvw{position:sticky;top:76px}
+.pvw>p{font-size:14px;color:var(--soft);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pvw button{font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+@media(max-width:980px){.dz{grid-template-columns:minmax(0,1fr)}.pvw{position:static;order:-1}}
+.pv{--p:#c8371e;--a:#ffb400;--pr:10px;--pg:12px;--pf:Inter;--pb:#18181b;--pi:#f4f4f5;background:var(--pb);color:var(--pi);border-radius:8px;padding:calc(var(--pg) + 4px);font-family:var(--pf2,Inter),system-ui,sans-serif;overflow:hidden;position:relative;border:1px solid var(--line);transition:background .25s,color .25s}
+.pv *{position:relative}
+.pv.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,var(--p),transparent 45%),radial-gradient(circle at 85% 75%,var(--a),transparent 45%);opacity:.55}
+.pvbar{display:flex;gap:14px;align-items:center;font-size:13px;opacity:.95;flex-wrap:wrap}
+.pvlogo{display:flex;gap:7px;align-items:center;font-family:var(--pf),system-ui;font-weight:700;font-size:15px;margin-right:auto}
+.pvlogo svg{width:18px;height:18px;color:var(--p)}
+.pvh{font-family:var(--pf),system-ui;font-size:30px;line-height:1.05;margin:calc(var(--pg)*1.6) 0 6px;font-weight:700}
+.pvp{font-size:13px;opacity:.75}
+.pvg{display:grid;grid-template-columns:1fr 1fr;gap:var(--pg);margin-top:calc(var(--pg)*1.4)}
+.pvc{background:var(--pc);border-radius:var(--pr);overflow:hidden;box-shadow:var(--psh);border:var(--pbd);backdrop-filter:var(--pbf)}
+.pvt{height:68px;background:linear-gradient(135deg,var(--p),color-mix(in oklab,var(--p),var(--a) 55%))}
+.pvc:nth-child(2) .pvt{background:repeating-linear-gradient(45deg,color-mix(in oklab,var(--pi) 12%,transparent) 0 6px,transparent 6px 12px),color-mix(in oklab,var(--pb),var(--pi) 12%)}
+.pvb{padding:calc(var(--pg) - 2px)}
+.pvb b{display:block;font-family:var(--pf),system-ui;font-size:14px;line-height:1.2}
+.tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.tags span{font-size:11px;padding:1px 7px;border-radius:calc(var(--pr)/2 + 2px);background:color-mix(in oklab,var(--p) 22%,transparent)}
+.pvbtn{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:calc(var(--pr)*.7);background:var(--a);color:#111}
+/* Abschluss */
+.final{background:var(--ink);color:var(--bg);border-bottom:0}
+.final .sh p{color:color-mix(in oklab,var(--bg) 75%,var(--ink))}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:6px;padding:0 20px;min-height:48px;cursor:pointer;background:var(--br);color:#fff}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+#msg{margin-top:16px;font-size:16px;min-height:1.5em}
+#out{display:none;width:100%;min-height:260px;margin-top:16px;font:13px/1.5 "JetBrains Mono",monospace;background:var(--panel);color:var(--ink)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:20;padding:16px}
+.dlg div{background:var(--panel);color:var(--ink);border-radius:8px;padding:24px;max-width:420px}
+.dlg .acts{margin-top:18px}
+.dlg .btn.alt{color:var(--ink)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div style="padding-bottom:28px">
+   <h1>VaultHub: Features und Design festlegen</h1>
+   <p class="lead">Eine Seite auf GitHub Pages, die alle deine Mini-Projekte als Unterseiten hostet, ohne ein eigenes Repo pro Projekt. Kreuze an, was du willst, und stufe Features ein. Alles wird automatisch gespeichert. Am Ende auf „Antworten an Claude übergeben“ klicken.</p>
+  </div>
+  <div class="meter" aria-live="polite">
+   <div class="big"><span id="cnt">0</span> <small>von <span id="tot">0</span> beantwortet</small></div>
+   <div class="rows" id="rows"></div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" id="nav" aria-label="Abschnitte"></nav>
+<form id="f" autocomplete="off"></form>
+<section class="band final" id="ende">
+ <div class="wrap">
+  <div class="sh"><h2>Fertig? Übergeben.</h2><p>„Übergeben“ speichert alles so, dass ich es direkt lesen kann. Sag mir danach im Chat einfach Bescheid. Alternativ kannst du die Antworten als Text kopieren und einfügen.</p></div>
+  <div class="acts">
+   <button class="btn" type="button" id="send">Antworten an Claude übergeben</button>
+   <button class="btn alt" type="button" id="copy">Als Text kopieren</button>
+   <button class="btn alt" type="button" id="reset">Alles zurücksetzen</button>
+  </div>
+  <p id="msg"></p>
+  <textarea id="out" readonly aria-label="Antworten als Text"></textarea>
+ </div>
+</section>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div><h3 id="dlgt">Alle Antworten löschen?</h3><p style="margin-top:8px;color:var(--soft)">Das setzt den ganzen Fragebogen zurück.</p><div class="acts"><button class="btn" type="button" id="dlgy">Ja, löschen</button><button class="btn alt" type="button" id="dlgn">Abbrechen</button></div></div></div>
+
+<script>
+{
+const R='Empfehlung';
+// Typen: one, many, prio, text, area, num, color, range, mood, font
+const S=[
+{id:'g',t:'Grundlagen',d:'Wo die Seite liegt, womit sie gebaut wird und was du schon hast.',q:[
+ {id:'g_url',type:'one',t:'Unter welcher Adresse soll VaultHub erreichbar sein?',o:[
+  ['user','benutzername.github.io','Hauptadresse deines Accounts. Repo muss dafür <name>.github.io heißen. Projekte dann unter /projektname/.',1],
+  ['proj','benutzername.github.io/VaultHub/','Dieses Repo bleibt, wie es ist. Projekte unter /VaultHub/projektname/.'],
+  ['domain','Eigene Domain','z. B. projekte.deinname.de, kostet ca. 1–15 € im Jahr.'],
+  ['open','Weiß ich nicht, empfiehl mir was','']]},
+ {id:'g_domain',type:'text',t:'Falls eigene Domain: welche (oder Wunschname)?',ph:'z. B. vault.meinname.de'},
+ {id:'g_tech',type:'one',t:'Technische Basis der Hauptseite',h:'Bestimmt, wie die Projektliste entsteht und wie viel Automatik möglich ist.',o:[
+  ['plain','Reines HTML/CSS/JS, kein Build','Maximal simpel. Projektliste wird per JavaScript aus einer JSON-Datei geladen.'],
+  ['ssg','Static-Site-Generator + GitHub Actions','z. B. Astro oder Eleventy. Projektliste, Vorschaubilder und Startskripte werden bei jedem Push automatisch erzeugt.',1],
+  ['spa','Single-Page-App (React, Vue oder Svelte)','App-artiges Gefühl, mehr Aufwand.'],
+  ['any','Egal, du entscheidest','']]},
+ {id:'g_lang',type:'one',t:'Sprache der Seite',o:[['de','Deutsch',''],['en','Englisch',''],['both','Beides, umschaltbar','']]},
+ {id:'g_aud',type:'many',t:'Wer soll sich die Seite anschauen?',o:[
+  ['me','Nur ich','Ablage und Hosting für mich selbst.'],['friends','Freunde, Mitschüler, Kollegen',''],['school','Lehrer / Abgaben','Projekte für Schule oder Ausbildung vorzeigen.'],['job','Bewerbungen / Portfolio',''],['public','Öffentlichkeit allgemein','']]},
+ {id:'g_count',type:'num',t:'Wie viele Projekte hast du ungefähr jetzt schon?',ph:'z. B. 15'},
+ {id:'g_list',type:'area',t:'Liste deine bestehenden Projekte',h:'Pro Zeile: Name, Art (HTML-Seite, Python-Skript, Node-Server …), Repo-Link falls vorhanden.',ph:'Wetter-App – HTML/JS – github.com/…/wetter\nTodo-Bot – Python, Discord – kein Repo'}
+]},
+{id:'s',t:'Statische Projekte',d:'HTML-, CSS- und JS-Projekte, die direkt als Unterseite laufen.',q:[
+ {id:'s_add',type:'many',t:'Wie willst du neue Projekte hinzufügen?',h:'Mehrfachauswahl. Jede Variante landet am Ende als Ordner im selben Repo.',o:[
+  ['folder','Ordner ins Repo legen','projects/projektname/ anlegen, pushen, fertig. Wird automatisch erkannt.',1],
+  ['web','Upload-Bereich auf der Seite','Admin-Panel im Browser, committet mit deinem GitHub-Token über die API. Kein Git nötig.'],
+  ['zip','ZIP hochladen','Wird automatisch entpackt und als Projekt angelegt.'],
+  ['paste','HTML direkt einfügen','Code-Editor auf der Seite: einfügen, Namen geben, speichern.'],
+  ['import','Bestehendes Repo importieren','Per Skript oder Action, optional mit Git-Historie.'],
+  ['cli','Kommandozeilen-Tool','z. B. vault add ./ordner – legt Ordner und Infos an und pusht.']]},
+ {id:'s_embed',type:'one',t:'Wie sollen Projekte angezeigt werden?',o:[
+  ['direct','Als echte Unterseite','/projects/name/ – sieht genau aus wie vorher, ohne Rahmen.'],
+  ['frame','Eingebettet mit Rahmen','Innerhalb der Hauptseite (iframe) mit Kopfleiste, Zurück-Button und Infos.'],
+  ['both','Beides','Rahmen-Ansicht mit Knopf „Direkt öffnen / Vollbild“.',1]]},
+ {id:'s_meta',type:'one',t:'Projekt-Infos (Titel, Beschreibung, Tags, Datum) pflegen über …',o:[
+  ['file','Eine Datei im Projektordner','project.json oder project.yml neben der index.html.'],
+  ['auto','Automatisch erkennen','Aus <title>, README und Screenshot, bei Bedarf per Datei überschreibbar.',1],
+  ['panel','Formular im Admin-Panel',''],
+  ['central','Eine zentrale Liste','Eine projects.json für alle Projekte.']]},
+ {id:'s_build',type:'one',t:'Hast du Projekte, die erst gebaut werden müssen?',h:'z. B. Vite, React, TypeScript, Sass.',o:[
+  ['auto','Ja, GitHub Actions soll sie bauen','Du pushst nur den Quellcode.'],
+  ['manual','Ja, aber ich lade das fertige Build hoch',''],
+  ['no','Nein, alles fertiges HTML/CSS/JS',''],
+  ['unsure','Weiß ich nicht','']]},
+ {id:'s_f',type:'prio',t:'Funktionen für statische Projekte',o:[
+  ['paths','Pfade automatisch reparieren','Projekte, die /style.css statt style.css nutzen, funktionieren trotzdem als Unterseite.'],
+  ['thumb','Automatische Vorschaubilder','Screenshot jedes Projekts, erzeugt bei jedem Push.'],
+  ['zip','Download als ZIP pro Projekt',''],
+  ['src','Quellcode ansehen','Dateibaum und Code mit Syntax-Highlighting direkt auf der Seite.'],
+  ['dev','Geräte-Vorschau','Umschalten zwischen Desktop-, Tablet- und Handy-Breite.'],
+  ['ver','Versionen und Changelog pro Projekt',''],
+  ['check','Automatische Prüfung bei jedem Push','Kaputte Links, fehlende Dateien, HTML-Fehler.'],
+  ['hide','Ungelistete Projekte','Nicht in der Übersicht, nur per Link. GitHub Pages ist trotzdem öffentlich.'],
+  ['status','Status pro Projekt','fertig, in Arbeit, archiviert.'],
+  ['iso','Projekte voneinander abschotten','Gemeinsamer Speicher (localStorage) der Projekte stört sich nicht gegenseitig.']]}
+]},
+{id:'x',t:'Server und Programme',d:'Projekte, die einen Server oder ein ausführbares Programm brauchen. GitHub Pages kann die nicht selbst ausführen, also bekommt jedes eine Projektseite mit Startskript.',q:[
+ {id:'x_kind',type:'many',t:'Welche Arten von Programmen hast du oder planst du?',o:[
+  ['pycli','Python-Skripte (Konsole)',''],['pyweb','Python-Webapps','Flask, Django, FastAPI'],['node','Node.js','Express, Next.js …'],['java','Java',''],['c','C, C++ oder C#',''],['gorust','Go oder Rust',''],['php','PHP',''],['db','Mit Datenbank','MySQL, PostgreSQL, SQLite'],['docker','Docker-Projekte',''],['exe','Fertige Programme (.exe, .jar …)',''],['bot','Bots','Discord, Telegram'],['iot','Mikrocontroller','Arduino, ESP32, Raspberry Pi']]},
+ {id:'x_os',type:'many',t:'Auf welchen Systemen soll das Startskript laufen?',o:[['win','Windows','PowerShell oder .bat'],['mac','macOS',''],['linux','Linux',''],['pi','Raspberry Pi','']]},
+ {id:'x_run',type:'many',t:'Wie soll „Ausführen“ auf der Projektseite funktionieren?',h:'Mehrfachauswahl. Pro Projekt kann später entschieden werden, was davon angeboten wird.',o:[
+  ['script','Startskript zum Herunterladen','run.bat / run.sh: lädt nur diesen Projektordner, installiert Abhängigkeiten, startet.',1],
+  ['oneliner','Ein Befehl zum Kopieren','z. B. irm …/run.ps1 | iex oder curl … | bash. Kopieren, einfügen, läuft.',1],
+  ['docker','Docker-Befehl / docker-compose',''],
+  ['browser','Direkt im Browser, wo möglich','Python per Pyodide, kleine Node-Projekte per WebContainer. Kein Download.'],
+  ['codespace','„In Codespaces öffnen“-Button','Startet eine Cloud-Entwicklungsumgebung auf GitHub.'],
+  ['release','Fertige Programme als Download','Automatisch gebaut über GitHub Releases.'],
+  ['host','Link zu externem Hosting','Render, Railway, Fly.io … für Server, die dauerhaft laufen sollen.']]},
+ {id:'x_deps',type:'one',t:'Wie soll das Skript mit Abhängigkeiten umgehen?',h:'z. B. Python, Node, Pakete.',o:[
+  ['install','Fehlendes automatisch installieren','z. B. per winget, brew oder apt, nach Rückfrage.'],
+  ['check','Nur prüfen und Anleitung zeigen','Installiert nichts selbst.'],
+  ['local','Alles lokal im Projektordner','venv, node_modules – nichts global. Löschen = weg.',1],
+  ['dockeronly','Nur über Docker','']]},
+ {id:'x_gen',type:'one',t:'Wer schreibt die Startskripte?',o:[
+  ['auto','Automatisch erzeugt','Aus einer kleinen run.json: Sprache, Startdatei, Port.'],
+  ['self','Ich schreibe sie selbst',''],
+  ['mix','Automatisch, eigene Skripte überschreiben das','',1]]},
+ {id:'x_f',type:'prio',t:'Funktionen für Programm-Projekte',o:[
+  ['readme','README schön dargestellt',''],
+  ['req','Systemanforderungen anzeigen','z. B. Python 3.11+, 200 MB, Port 5000.'],
+  ['demo','Konsolen-Demo im Browser','Aufgezeichnete Terminal-Ausgabe, damit man sieht, was passiert.'],
+  ['env','Konfigurations-Assistent','Skript fragt beim ersten Start API-Keys oder Einstellungen ab und legt eine .env an.'],
+  ['open','Browser automatisch öffnen','Bei Webservern startet localhost:PORT von selbst.'],
+  ['upd','Update-Funktion','Skript holt bei erneutem Start die neueste Version.'],
+  ['rm','Aufräumen / Deinstallieren per Skript',''],
+  ['sum','Prüfsumme des Skripts anzeigen','Damit man sieht, dass es nicht verändert wurde.'],
+  ['preview','Skript vor dem Ausführen ansehen','Inhalt direkt auf der Seite lesbar.']]}
+]},
+{id:'m',t:'Hauptseite',d:'Was die Seite selbst kann, über die Projektliste hinaus.',q:[
+ {id:'m_f',type:'prio',t:'Funktionen der Hauptseite',o:[
+  ['search','Suche',''],['filter','Filter','nach Tags, Sprache, Typ (statisch / Programm).'],['sort','Sortierung','neu, alphabetisch, zuletzt geändert.'],['pin','Hervorgehobene Projekte','Angepinnt oder „Featured“ ganz oben.'],
+  ['cmd','Befehlspalette und Tastenkürzel','Strg+K zum schnellen Springen.'],['about','Über-mich-Seite',''],['cv','Lebenslauf und Skills',''],['contact','Kontakt','Ohne eigenen Server: über einen Formular-Dienst oder E-Mail-Link.'],
+  ['blog','Blog, Notizen, Devlog',''],['stats','Statistiken','Anzahl Projekte, Sprachen, Aktivität.'],['gh','GitHub-Aktivität einbinden',''],['rss','RSS-Feed für neue Projekte',''],
+  ['pwa','Als App installierbar, offline nutzbar',''],['comm','Kommentare pro Projekt','z. B. über GitHub Discussions (giscus).'],['likes','Likes oder Aufrufzähler','Braucht einen externen Dienst.'],['ana','Besucherstatistik','datenschutzfreundlich, ohne Cookie-Banner.'],
+  ['seo','Link-Vorschaubilder pro Projekt','Schöne Vorschau beim Teilen in WhatsApp, Discord usw.'],['egg','Easter Eggs',''],['legal','Impressum und Datenschutz','In Deutschland bei öffentlicher, nicht rein privater Seite meist Pflicht.']]},
+ {id:'m_more',type:'area',t:'Welche Funktionen fehlen hier noch?',ph:'Alles, was dir zusätzlich einfällt …'}
+]},
+{id:'w',t:'Verwaltung',d:'Wie du mit der Seite arbeitest und wie viel automatisch laufen soll.',q:[
+ {id:'w_where',type:'many',t:'Wo arbeitest du hauptsächlich an Projekten?',o:[['vscode','Lokal, z. B. VS Code',''],['ghweb','GitHub-Weboberfläche',''],['mobile','Handy oder Tablet',''],['foreign','Fremde PCs','Schule, Arbeit – dort kann ich nichts installieren.'],['claude','Mit Claude Code','']]},
+ {id:'w_admin',type:'one',t:'Soll es ein Admin-Panel im Browser geben?',o:[
+  ['full','Ja, vollwertig','Hochladen, Infos bearbeiten, sortieren, löschen.'],
+  ['min','Nur zum Hochladen',''],
+  ['none','Nein, alles über Git','',1]]},
+ {id:'w_mig',type:'one',t:'Was passiert mit deinen bestehenden Mini-Repos?',o:[
+  ['archive','Importieren, alte Repos archivieren',''],
+  ['keep','Importieren, alte Repos bleiben',''],
+  ['history','Importieren mit kompletter Git-Historie','per git subtree, die Commits bleiben erhalten.'],
+  ['new','Nur neue Projekte kommen rein','']]},
+ {id:'w_auto',type:'many',t:'Was soll automatisch passieren?',o:[
+  ['deploy','Bei jedem Push neu veröffentlichen','',1],['prev','Vorschau für Branches','Änderungen erst testen, bevor sie live gehen.'],['links','Wöchentliche Prüfung auf kaputte Links',''],['notify','Benachrichtigung bei Fehlern',''],['dates','„Zuletzt geändert“ automatisch aus Git','']]},
+ {id:'w_lvl',type:'one',t:'Wie sicher bist du mit Git und GitHub?',h:'Damit Anleitung und Workflow passend einfach werden.',o:[['beg','Anfänger',''],['basic','Grundlagen','add, commit, push'],['good','Sicher','Branches, Merges'],['pro','Profi','Actions, Rebase, Submodules']]},
+ {id:'w_doc',type:'one',t:'Dokumentation für dich selbst',o:[['short','Kurze Anleitung im README',''],['full','Ausführliche Doku-Seite',''],['none','Nicht nötig','']]}
+]},
+{id:'d',t:'Design',d:'Je genauer, desto besser. Die Vorschau rechts reagiert auf Farbe, Schrift, Ecken, Tiefe und Dichte.',q:[
+ {id:'d_mood',type:'mood',t:'Grundcharakter',h:'Bis zu drei Stile, die gemischt werden sollen.',o:[
+  ['minimal','Minimal','Viel Weißraum, ruhig'],['terminal','Terminal','Konsole, Monospace, Hacker'],['editorial','Editorial','Magazin, große Serifen'],['brutal','Brutalistisch','Hart, laut, dicke Linien'],
+  ['retro','Retro-OS','90er-Fenster, Pixel'],['futur','Sci-Fi / HUD','Leuchtlinien, Technik'],['glass','Glas','Verläufe, Unschärfe'],['bento','Bento-Raster','Kacheln wie bei Apple'],
+  ['playful','Verspielt','Bunt, rund, frech'],['organic','Natürlich','Warme Töne, weiche Formen'],['luxury','Edel','Dunkel, fein, Premium'],['os','Desktop-Metapher','Icons und Fenster wie ein Betriebssystem']]},
+ {id:'d_vault',type:'one',t:'Soll das Tresor-Thema („Vault“) sichtbar sein?',o:[
+  ['none','Gar nicht','Nur der Name.'],['subtle','Dezent','Logo und ein paar Icons.'],['strong','Deutlich','Projekte als Schließfächer, Tresortür als Einstieg.'],['anim','Mit Animation','Projekte „entriegeln“ sich beim Öffnen.']]},
+ {id:'d_mode',type:'one',t:'Hell oder dunkel?',o:[['dark','Nur dunkel',''],['light','Nur hell',''],['both','Beides, mit Umschalter',''],['sys','Beides, folgt der Systemeinstellung','']]},
+ {id:'d_p',type:'color',t:'Hauptfarbe',def:'#c8371e',sw:['#c8371e','#ff5a1f','#ffb400','#16a34a','#0ea5a4','#0a5cff','#6d28d9','#db2777','#111111','#f5f5f4']},
+ {id:'d_a',type:'color',t:'Akzentfarbe',h:'Für Buttons wie „Startskript“ und Hervorhebungen.',def:'#ffb400',sw:['#ffb400','#3ee0ff','#a3e635','#ff6f59','#ffffff','#f472b6','#facc15','#22d3ee']},
+ {id:'d_bg',type:'one',t:'Hintergrund',o:[
+  ['black','Reines Schwarz / Weiß',''],['anth','Anthrazit / Hellgrau','',1],['tint','Leicht in der Hauptfarbe getönt',''],['warm','Warm','Papier, Sand'],['cool','Kühl','Stahl, Eis'],['color','Kräftige Farbfläche','Hauptfarbe als Grund']]},
+ {id:'d_con',type:'one',t:'Kontrast',o:[['high','Hoch','Klares Schwarz-Weiß'],['mid','Ausgewogen','',1],['low','Gedämpft','Weich, wenig Kontrast']]},
+ {id:'d_hf',type:'font',t:'Schrift für Überschriften',o:[
+  ['Inter','Inter','Neutrale Grotesk'],['Space Grotesk','Space Grotesk','Technisch, eigen'],['Syne','Syne','Expressiv, breit'],['Fraunces','Fraunces','Moderne Serif'],
+  ['Playfair Display','Playfair','Klassische Serif'],['JetBrains Mono','JetBrains Mono','Code, Monospace'],['Nunito','Nunito','Rund, freundlich'],['Press Start 2P','Press Start','Pixel, Retro-Game']]},
+ {id:'d_bf',type:'one',t:'Schrift für Fließtext',o:[['same','Wie die Überschrift',''],['sans','Neutrale Grotesk','Am besten lesbar',1],['serif','Serif',''],['mono','Monospace','']]},
+ {id:'d_den',type:'one',t:'Dichte',o:[['compact','Kompakt','Viel auf einen Blick'],['mid','Ausgewogen',''],['airy','Luftig','Viel Abstand, groß']]},
+ {id:'d_rad',type:'range',t:'Ecken-Rundung',def:'10',min:0,max:28,lab:['Eckig','Leicht','Rund','Sehr rund']},
+ {id:'d_dep',type:'one',t:'Tiefe und Kanten',o:[['flat','Flach','Keine Schatten, keine Linien'],['line','Feine Linien','Rahmen statt Schatten'],['soft','Weiche Schatten','Karten schweben leicht'],['hard','Harte Schatten','Versetzter Schatten, dicker Rand'],['glass','Glas','Durchscheinend mit Unschärfe']]},
+ {id:'d_home',type:'one',t:'Aufbau der Startseite',o:[
+  ['hero','Großer Einstieg + Projekt-Raster','Titel, kurzer Text, darunter Karten.'],['grid','Direkt das Projekt-Raster','Keine Einleitung.'],['list','Liste / Tabelle','Kompakt, sortierbar.'],['bento','Bento-Kacheln','Unterschiedlich große Kacheln.'],
+  ['desktop','Desktop mit Icons und Fenstern',''],['term','Terminal-Oberfläche','Navigation per Befehl, mit Klick-Alternative.'],['canvas','Frei bewegliche Fläche','Projekte als Karten auf einem Canvas.']]},
+ {id:'d_nav',type:'one',t:'Navigation',o:[['top','Leiste oben',''],['side','Seitenleiste',''],['dock','Dock unten','wie macOS oder ein Handy'],['cmd','Nur Befehlspalette',''],['burger','Menü-Knopf','']]},
+ {id:'d_card',type:'one',t:'Projektkarten',o:[['shot','Großer Screenshot',''],['icon','Icon + Text',''],['text','Nur Text, kompakt',''],['live','Live-Vorschau beim Hovern','Projekt läuft klein in der Karte.']]},
+ {id:'d_cols',type:'one',t:'Karten pro Reihe am Desktop',o:[['2','2',''],['3','3',''],['4','4',''],['auto','Automatisch nach Breite','']]},
+ {id:'d_frame',type:'one',t:'Rahmen um eingebettete Projekte',o:[['browser','Browserfenster-Optik',''],['bar','Schmale Leiste oben','Name, Zurück, Vollbild.'],['none','Gar kein Rahmen',''],['device','Geräte-Rahmen','Laptop- oder Handy-Mockup.']]},
+ {id:'d_mot',type:'one',t:'Animationen insgesamt',h:'Wird bei „Bewegung reduzieren“ im System immer abgeschaltet.',o:[['none','Keine',''],['subtle','Dezent','',1],['strong','Ausgeprägt','']]},
+ {id:'d_fx',type:'many',t:'Effekte',o:[['trans','Seitenübergänge',''],['hover','Hover-Effekte','Kippen, Leuchten, Anheben'],['scroll','Einblenden beim Scrollen',''],['cursor','Eigener Mauszeiger',''],['bgfx','Animierter Hintergrund','Partikel, Verlauf, Raster'],['grain','Körnung / Noise-Textur',''],['sound','Klänge bei Klicks',''],['intro','Intro-Animation beim ersten Besuch','']]},
+ {id:'d_ico',type:'one',t:'Icons',o:[['outline','Linien-Icons','z. B. Lucide'],['duo','Zweifarbig','z. B. Phosphor Duotone'],['filled','Gefüllt',''],['pixel','Pixel-Icons',''],['none','Keine Icons','']]},
+ {id:'d_gfx',type:'many',t:'Grafische Elemente',o:[['shapes','Abstrakte Formen',''],['grad','Farbverläufe',''],['3d','3D-Objekte',''],['pixel','Pixel-Art',''],['illu','Illustrationen',''],['photo','Fotos',''],['nogfx','Keine, nur Typo und Fläche','']]},
+ {id:'d_logo',type:'one',t:'Logo',o:[['have','Habe schon eins','Bitte in der Anmerkung beschreiben.'],['word','Wortmarke','Nur „VaultHub“, gut gesetzt.'],['sym','Symbol + Wortmarke',''],['text','Einfacher Text reicht','']]},
+ {id:'d_resp',type:'one',t:'Wichtigstes Gerät',o:[['desk','Desktop zuerst',''],['mob','Handy zuerst',''],['eq','Beides gleich wichtig','',1]]},
+ {id:'d_a11y',type:'many',t:'Barrierefreiheit',o:[['contrast','Kontraste nach WCAG AA','',1],['motion','„Bewegung reduzieren“ beachten','',1],['kbd','Komplett per Tastatur bedienbar',''],['sr','Screenreader-tauglich','']]},
+ {id:'d_refs',type:'area',t:'Seiten, die dir gefallen',h:'Links und was genau dir daran gefällt: Farben, Schrift, Animation, Aufbau …',ph:'https://… – mag die Kartenanimation\nhttps://… – Farben und Schrift'},
+ {id:'d_no',type:'area',t:'Was du auf keinen Fall willst',ph:'z. B. kein Lila, keine Cookie-Banner, keine Autoplay-Videos'},
+ {id:'d_more',type:'area',t:'Weitere Design-Wünsche im Detail',ph:'Alles, was oben fehlt …'}
+]},
+{id:'z',t:'Prioritäten',d:'Damit klar ist, womit begonnen wird.',q:[
+ {id:'z_top',type:'one',t:'Was ist dir am wichtigsten?',o:[['fast','Schnell online','Erst simpel, dann ausbauen.'],['design','Perfektes Design',''],['feat','Viele Funktionen',''],['easy','Einfach zu pflegen','']]},
+ {id:'z_time',type:'one',t:'Zeitrahmen',o:[['now','So schnell wie möglich',''],['weeks','In den nächsten Wochen',''],['relax','Kein Druck','']]},
+ {id:'z_more',type:'area',t:'Sonst noch etwas?',ph:'Fragen, Ideen, Bedenken …'}
+]}];
+
+const PL=[['m','Muss'],['s','Soll'],['k','Kann'],['n','Nein']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+const tick='<span class="tick" aria-hidden="true">✓</span>';
+const mvInner={
+ terminal:'<div>$ vault ls<br>wetter/ bot/<br>$ _</div>',
+ bento:'<div class="k"><u></u><u></u><u></u></div>',
+ os:'<div class="k"><b><s></s><s></s><s></s></b><u></u></div>',
+ editorial:'<i>Projekte</i><div class="k"><u></u><u></u></div>',
+ luxury:'<i>VAULT</i><div class="k"><u></u><u></u></div>'
+};
+const opt=(q,o,kind)=>{
+ const [v,l,d,rec]=o,id=q.id+'-'+v;
+ if(kind==='mood') return `<label class="opt mood"><input type="checkbox" name="${q.id}" id="${id}" value="${v}">${tick}<div class="mv mv-${v}">${mvInner[v]||'<i></i><div class="k"><u></u><u></u></div>'}</div><span><b>${esc(l)}</b><small>${esc(d)}</small></span></label>`;
+ if(kind==='font') return `<label class="opt"><input type="radio" name="${q.id}" id="${id}" value="${v}"><span><span class="fs" style="font-family:'${v}',system-ui${v==='Press Start 2P'?';font-size:18px':''}">Projekte</span><b>${esc(l)}</b><small>${esc(d)}</small></span></label>`;
+ return `<label class="opt"><input type="${kind==='many'?'checkbox':'radio'}" name="${q.id}" id="${id}" value="${v}"><span><b>${esc(l)}${rec?`<span class="rec">${R}</span>`:''}</b>${d?`<small>${esc(d)}</small>`:''}</span></label>`;
+};
+const note=q=>`<details class="note"><summary>Anmerkung hinzufügen</summary><textarea id="${q.id}__n" aria-label="Anmerkung zu: ${esc(q.t)}" placeholder="Details, Wünsche, Ausnahmen …"></textarea></details>`;
+const qHTML=q=>{
+ let b='';
+ if(q.type==='one'||q.type==='many') b=`<div class="opts">${q.o.map(o=>opt(q,o,q.type)).join('')}</div>`;
+ if(q.type==='mood') b=`<div class="opts moods">${q.o.map(o=>opt(q,o,'mood')).join('')}</div>`;
+ if(q.type==='font') b=`<div class="opts fonts">${q.o.map(o=>opt(q,o,'font')).join('')}</div>`;
+ if(q.type==='text') b=`<input type="text" id="${q.id}" placeholder="${esc(q.ph||'')}" aria-label="${esc(q.t)}">`;
+ if(q.type==='num') b=`<input type="number" id="${q.id}" min="0" inputmode="numeric" placeholder="${esc(q.ph||'')}" aria-label="${esc(q.t)}" style="max-width:200px">`;
+ if(q.type==='area') b=`<textarea id="${q.id}" placeholder="${esc(q.ph||'')}" aria-label="${esc(q.t)}"></textarea>`;
+ if(q.type==='color') b=`<div class="colrow">${q.sw.map(c=>`<button type="button" class="sw" data-for="${q.id}" data-c="${c}" style="background:${c}" aria-label="Farbe ${c}" aria-pressed="false"></button>`).join('')}<input type="color" id="${q.id}" value="${q.def}" data-def="${q.def}" aria-label="${esc(q.t)} frei wählen"><output id="${q.id}_o">${q.def}</output></div>`;
+ if(q.type==='range') b=`<input type="range" id="${q.id}" min="${q.min}" max="${q.max}" value="${q.def}" data-def="${q.def}" aria-label="${esc(q.t)}"><div class="rl">${q.lab.map(l=>`<span>${l}</span>`).join('')}</div>`;
+ if(q.type==='prio') b=`<div class="pthead"><span>${q.o.length} Funktionen · Muss / Soll / Kann / Nein</span><button type="button" data-clear="${q.id}">Auswahl leeren</button></div><div class="pt">${q.o.map(([v,l,d])=>`<div class="pr" role="radiogroup" aria-label="${esc(l)}"><div><b>${esc(l)}</b>${d?`<small>${esc(d)}</small>`:''}</div><div class="seg">${PL.map(([k,n])=>`<label class="${k}"><input type="radio" name="${q.id}.${v}" id="${q.id}.${v}-${k}" value="${k}">${n}</label>`).join('')}</div></div>`).join('')}</div>`;
+ return `<div class="q" id="q-${q.id}"><h3>${esc(q.t)}</h3>${q.h?`<p class="h">${esc(q.h)}</p>`:''}${b}${note(q)}</div>`;
+};
+const pvHTML=`<div class="pvw"><p><span>Live-Vorschau</span><button type="button" id="pvt">Hell / Dunkel</button></p>
+<div class="pv" id="pv"><div class="pvbar"><span class="pvlogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v1M12 15v1M8 12h1M15 12h1"/></svg>VaultHub</span><span>Projekte</span><span>Über mich</span></div>
+<div class="pvh">Meine Projekte</div><p class="pvp">12 Projekte · 4 mit Startskript</p>
+<div class="pvg"><div class="pvc"><div class="pvt"></div><div class="pvb"><b>Wetter-Dashboard</b><div class="tags"><span>HTML</span><span>JS</span></div></div></div>
+<div class="pvc"><div class="pvt"></div><div class="pvb"><b>Discord-Bot</b><div class="tags"><span>Python</span></div><span class="pvbtn">Startskript</span></div></div></div></div></div>`;
+
+$('f').innerHTML=S.map(s=>{
+ const qs=s.q.map(qHTML).join('');
+ return `<section class="band" id="${s.id==='g'?'grundlagen':s.id==='s'?'statisch':s.id==='x'?'programme':s.id==='m'?'hauptseite':s.id==='w'?'verwaltung':s.id==='d'?'design':'prioritaeten'}"><div class="wrap"><div class="sh"><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div>${s.id==='d'?`<div class="dz"><div>${qs}</div>${pvHTML}</div>`:qs}</div></section>`;
+}).join('');
+const secId=s=>({g:'grundlagen',s:'statisch',x:'programme',m:'hauptseite',w:'verwaltung',d:'design',z:'prioritaeten'})[s.id];
+$('nav').innerHTML=S.map(s=>`<a href="#${secId(s)}">${esc(s.t)}</a>`).join('')+'<a href="#ende">Abschluss</a><span class="st" id="st">Noch nichts gespeichert</span>';
+$('rows').innerHTML=S.map(s=>`<div class="row"><a href="#${secId(s)}">${esc(s.t)}</a><div class="bar"><i id="b-${s.id}"></i></div><span id="c-${s.id}"></span></div>`).join('');
+
+// Zustand
+const els=()=>document.querySelectorAll('#f input,#f textarea');
+const collect=()=>{const st={};els().forEach(e=>{
+ if(e.type==='radio'){if(e.checked)st[e.name]=e.value}
+ else if(e.type==='checkbox'){if(e.checked)(st[e.name]=st[e.name]||[]).push(e.value)}
+ else if(e.value!==''&&e.value!==(e.dataset.def??''))st[e.id]=e.value});return st};
+const apply=st=>{els().forEach(e=>{
+ if(e.type==='radio')e.checked=st[e.name]===e.value;
+ else if(e.type==='checkbox')e.checked=(st[e.name]||[]).includes(e.value);
+ else e.value=st[e.id]??(e.dataset.def??'')});
+ document.querySelectorAll('details.note').forEach(d=>{const t=d.querySelector('textarea');d.classList.toggle('has',!!t.value);if(t.value)d.open=true});
+ refresh()};
+const answered=(q,st)=>q.type==='prio'?q.o.some(([v])=>st[q.id+'.'+v]):(st[q.id]!=null);
+const refresh=()=>{
+ const st=collect();let a=0,t=0;
+ S.forEach(s=>{const n=s.q.filter(q=>answered(q,st)).length;a+=n;t+=s.q.length;$('b-'+s.id).style.width=(n/s.q.length*100)+'%';$('c-'+s.id).textContent=n+'/'+s.q.length});
+ $('cnt').textContent=a;$('tot').textContent=t;
+ document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String($(b.dataset.for).value.toLowerCase()===b.dataset.c)));
+ ['d_p','d_a'].forEach(i=>$(i+'_o').textContent=$(i).value);
+ preview(st);
+};
+
+// Vorschau
+let pvDark=matchMedia('(prefers-color-scheme: dark)').matches;
+const preview=st=>{
+ const pv=$('pv');if(!pv)return;
+ const mode=st.d_mode;const dark=mode==='dark'?true:mode==='light'?false:pvDark;
+ $('pvt').disabled=mode==='dark'||mode==='light';$('pvt').style.opacity=$('pvt').disabled?.45:1;
+ const p=$('d_p').value,a=$('d_a').value;
+ const bgm={black:['#ffffff','#000000'],anth:['#f4f4f5','#18181b'],tint:[`color-mix(in oklab,${p} 9%,#fff)`,`color-mix(in oklab,${p} 16%,#07070a)`],warm:['#f5efe4','#1c1915'],cool:['#eef2f6','#11161c'],color:[`color-mix(in oklab,${p} 38%,#fff)`,`color-mix(in oklab,${p} 50%,#000)`]};
+ const bg=(bgm[st.d_bg]||bgm.anth)[dark?1:0];
+ const con=st.d_con||'mid';
+ const ink=dark?(con==='high'?'#ffffff':con==='low'?'#b9b6b0':'#ececec'):(con==='high'?'#000000':con==='low'?'#5a5650':'#18181b');
+ const den={compact:8,mid:12,airy:20}[st.d_den||'mid'];
+ const dep=st.d_dep||'soft';
+ const card=dep==='glass'?(dark?'rgba(255,255,255,.08)':'rgba(255,255,255,.45)'):`color-mix(in oklab,${bg},${dark?'#fff 7%':'#fff 70%'})`;
+ const line=`1px solid color-mix(in oklab,${ink} ${dark?18:14}%,transparent)`;
+ const set={'--p':p,'--a':a,'--pb':bg,'--pi':ink,'--pg':den+'px','--pr':$('d_rad').value+'px','--pc':card,
+  '--psh':dep==='soft'?`0 10px 26px rgba(0,0,0,${dark?.45:.12})`:dep==='hard'?`4px 4px 0 ${ink}`:'none',
+  '--pbd':dep==='line'?line:dep==='hard'?`2px solid ${ink}`:dep==='glass'?'1px solid rgba(255,255,255,.35)':'0',
+  '--pbf':dep==='glass'?'blur(10px)':'none'};
+ for(const k in set)pv.style.setProperty(k,set[k]);
+ pv.classList.toggle('glass',dep==='glass');
+ const hf=st.d_hf||'Inter';pv.style.setProperty('--pf',`'${hf}'`);
+ const bf={same:`'${hf}'`,sans:'Inter',serif:"'Fraunces'",mono:"'JetBrains Mono'"}[st.d_bf||'sans'];pv.style.setProperty('--pf2',bf);
+ pv.querySelector('.pvh').style.fontSize=hf==='Press Start 2P'?'19px':'30px';
+};
+
+// Speichern
+const KEY='vaulthub-fragebogen-v1';
+let db=null,dbRead=false,pend=null,busy=false,tmr=0;
+const status=t=>{$('st').textContent=t};
+const local=st=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const push=async(extra)=>{
+ if(!db||!dbRead)return false;
+ if(busy){pend=extra||pend||{};return true}
+ busy=true;
+ try{await db.doc('antworten/aktuell').set({antworten:collect(),aktualisiert:Date.now(),...(extra||{})});status('Gespeichert');}
+ catch(e){status('Lokal gespeichert')}
+ busy=false;
+ if(pend){const p=pend;pend=null;return push(p)}
+ return true;
+};
+const changed=()=>{refresh();const st=collect();local(st);status(db&&dbRead?'Speichert …':'Lokal gespeichert');clearTimeout(tmr);tmr=setTimeout(()=>push(),900)};
+$('f').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.name==='d_mood'&&t.checked&&document.querySelectorAll('input[name=d_mood]:checked').length>3){t.checked=false;status('Höchstens drei Stile');return}
+ if(t.closest('details.note'))t.closest('details.note').classList.toggle('has',!!t.value);
+ changed()});
+$('f').addEventListener('click',e=>{
+ const sw=e.target.closest('.sw');if(sw){$(sw.dataset.for).value=sw.dataset.c;changed();return}
+ const cl=e.target.closest('[data-clear]');if(cl){document.querySelectorAll(`#q-${cl.dataset.clear} input`).forEach(i=>i.checked=false);changed();return}
+ if(e.target.id==='pvt'){pvDark=!pvDark;refresh()}
+});
+$('f').addEventListener('submit',e=>e.preventDefault());
+
+// Export
+const label=(q,v)=>(q.o.find(o=>o[0]===v)||[v,v])[1];
+const md=()=>{
+ const st=collect();let out='# VaultHub – Antworten\n';
+ S.forEach(s=>{out+=`\n## ${s.t}\n`;s.q.forEach(q=>{
+  let a='';
+  if(q.type==='prio'){a='\n'+PL.map(([k,n])=>{const l=q.o.filter(([v])=>st[q.id+'.'+v]===k).map(o=>o[1]);return l.length?`  - ${n}: ${l.join(', ')}`:''}).filter(Boolean).join('\n');if(a==='\n')a='';}
+  else if(q.type==='many'||q.type==='mood')a=(st[q.id]||[]).map(v=>label(q,v)).join(', ');
+  else if(q.type==='one'||q.type==='font')a=st[q.id]?label(q,st[q.id]):'';
+  else if(q.type==='range')a=$(q.id).value+' px';
+  else if(q.type==='color')a=$(q.id).value;
+  else a=st[q.id]||'';
+  if(q.type==='area'&&a)a='\n  '+a.replace(/\n/g,'\n  ');
+  out+=`- **${q.t}**: ${a||'–'}\n`;
+  if(st[q.id+'__n'])out+=`  - Anmerkung: ${st[q.id+'__n'].replace(/\n/g,' ')}\n`;
+ })});
+ return out};
+$('copy').addEventListener('click',async()=>{
+ const t=md(),o=$('out');o.value=t;o.style.display='block';
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Kopiert. Füge den Text einfach im Chat ein.'}
+ catch(e){o.focus();o.select();$('msg').textContent='Kopieren wurde blockiert – der Text ist unten markiert, kopiere ihn mit Strg+C.'}
+});
+$('send').addEventListener('click',async()=>{
+ local(collect());
+ $('msg').textContent='Wird übergeben …';
+ const ok=db&&dbRead&&await push({fertig:true,markdown:md()});
+ $('msg').textContent=ok?'Übergeben. Schreib mir im Chat „fertig“, dann lese ich deine Antworten direkt aus.':'Direkte Übergabe geht in dieser Ansicht nicht. Nutze „Als Text kopieren“ und füge den Text im Chat ein.';
+});
+$('reset').addEventListener('click',()=>{$('dlg').style.display='grid';$('dlgn').focus()});
+$('dlgn').addEventListener('click',()=>{$('dlg').style.display='none'});
+$('dlgy').addEventListener('click',()=>{$('dlg').style.display='none';apply({});changed();$('out').style.display='none';$('msg').textContent='Zurückgesetzt.'});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').style.display='none'});
+
+// Start
+const start=d=>{
+ let st=d&&d.antworten?d.antworten:null;
+ if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ apply(st||{});
+ window.claude?.hot?.snapshot?.(()=>({antworten:collect()}));
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+refresh();
+
+(async()=>{
+ if(!window.claude?.use)return;
+ const t=setTimeout(()=>{dbRead=false},10000);
+ try{
+  db=await window.claude.use('db');if(!db){clearTimeout(t);return}
+  const snap=await db.doc('antworten/aktuell').get();
+  clearTimeout(t);
+  const mine=collect();
+  if(snap.exists&&!Object.keys(mine).length){apply(snap.data().antworten||{});local(collect())}
+  dbRead=true;
+  if(Object.keys(mine).length)push();
+  status('Gespeichert');
+ }catch(e){clearTimeout(t)}
+})();
+}
+</script>
+</body>
+</html>
